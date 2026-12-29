@@ -25,14 +25,17 @@ Haptics are the v1 default: slow vibration when far, faster when near, and a dis
 
 ## Repository Layout
 
-- `cad/cadquery/`: parametric enclosure models (`top_cover.py`, `backplate.py`, `assembly.py`).
+- `cad/cadquery/`: parametric enclosure models. Wall tag: `dimensions.py`, `top_cover.py`, `backplate.py`, `assembly.py`. Receiver: `receiver.py`.
 - `cad/exports/`: generated STEP/STL artifacts; regenerate rather than hand-edit.
 - `docs/`: CAD, accessibility, installation, electrical, and test documentation.
 - `protocol/`: BLE advertisement and tag-type specifications.
-- Future directories: `hardware/`, `firmware/`, `app/`, and `tests/` follow the same device-oriented separation.
+- `hardware/`: KiCad project of the tag and wiring of the receiver.
+- `firmware/`: Zephyr applications `tag` and `receiver`, plus the shared `common` protocol header.
+- `site/`: public website, including `setup.html` and the published firmware files.
+- `tests/`: automated tests. Future `app/` follows the same device-oriented separation.
 
 ## Contribution Rules
 
-Prefer an MVP: offline, open-source, practical, low-power, and low-cost. Keep CAD parametric and dimensions in millimeters. Respect BLE antenna keep-out zones. The tag uses **one CR2032**, never two in series. A receiver vibration motor must use a MOSFET/driver, never a GPIO directly.
+Prefer an MVP: offline, open-source, practical, low-power, and low-cost. Keep CAD parametric and dimensions in millimeters. Respect BLE antenna keep-out zones. The tag uses **two AAA alkaline or NiMH cells in series** (3 V); never use fresh 1.5 V lithium AAA cells, which reach the 3.6 V limit, and never two CR2032 in series. A receiver vibration motor must use a MOSFET/driver, never a GPIO directly.
 
 Use descriptive lowercase file names such as `backplate.py` and concise Markdown documents such as `protocol-v0.1.md`. Test CAD exports and document physical-fit assumptions before treating a design as production-ready.

@@ -1,0 +1,6 @@
+board:
+  name: obb_tag
+  full_name: Open Braille Beacon Wall Tag
+  vendor: others
+  socs:
+    - name: nrf52832

@@ -1,0 +1,9 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+ * Try the receiver without its hardware: button 1, and LED 2 as the motor.
+ */
+/ {
+	aliases {
+		button = &button0;
+		motor = &led1;
+	};
+};

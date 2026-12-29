@@ -1,76 +1,70 @@
 """
-Open Braille Beacon - conceptual wall tag assembly.
+Open Braille Beacon - wall tag assembly and fit check.
 
-This combines the top cover and backplate with simple placeholders for the
-PCB, CR2032 cell, reed switch, LED light pipe, and adhesive pad.
+Puts the printed parts around the real PCB (hardware/tag/obb-tag.step), stops
+with an error if anything collides, and exports the assembly.
+Run: python assembly.py
 """
 
-from pathlib import Path
+import cadquery as cq
 
-from backplate import BackplateParams, build_backplate
-from top_cover import TopCoverParams, build_top_cover
-
-
-def build_assembly():
-    import cadquery as cq
-
-    top_p = TopCoverParams()
-    base_p = BackplateParams()
-
-    top = build_top_cover(top_p).translate((0, 0, base_p.thickness + base_p.rim_height + 0.2))
-    base = build_backplate(base_p)
-
-    pcb = (
-        cq.Workplane("XY")
-        .box(base_p.pcb_length, base_p.pcb_width, base_p.pcb_thickness, centered=(True, True, False))
-        .translate((0, 0, base_p.thickness + 2.0))
-    )
-    battery = (
-        cq.Workplane("XY")
-        .circle(base_p.battery_diameter / 2)
-        .extrude(3.2)
-        .translate((0, 0, base_p.thickness + 2.2))
-    )
-    reed = (
-        cq.Workplane("XY")
-        .box(base_p.reed_pocket_width, base_p.reed_pocket_length, base_p.reed_pocket_height, centered=(True, True, False))
-        .translate((base_p.reed_x, base_p.reed_y, base_p.thickness + 1.2))
-    )
-    light_pipe = (
-        cq.Workplane("XY")
-        .box(top_p.led_window_length - 0.4, top_p.led_window_width - 0.3, 0.8, centered=(True, True, False))
-        .translate((0, top_p.width / 2 - top_p.led_window_from_top_edge, base_p.thickness + base_p.rim_height + top_p.height - 0.6))
-    )
-    adhesive = (
-        cq.Workplane("XY")
-        .box(base_p.vhb_length, base_p.vhb_width, 0.6, centered=(True, True, False))
-        .translate((0, 0, -0.6))
-    )
-
-    return (
-        cq.Assembly(name="open_braille_beacon_wall_tag_v1")
-        .add(base, name="backplate_abs_asa")
-        .add(top, name="top_cover_abs_asa")
-        .add(pcb, name="pcb_placeholder_32x26x1p6", color=cq.Color(0.05, 0.25, 0.12, 1))
-        .add(battery, name="cr2032_placeholder", color=cq.Color(0.55, 0.55, 0.55, 1))
-        .add(reed, name="reed_switch_placeholder", color=cq.Color(0.1, 0.1, 0.1, 1))
-        .add(light_pipe, name="led_light_pipe_placeholder", color=cq.Color(0.4, 1.0, 0.75, 0.8))
-        .add(adhesive, name="3m_vhb_pad_placeholder", color=cq.Color(0.8, 0.05, 0.05, 1))
-    )
+import dimensions as d
+from backplate import build_backplate
+from top_cover import build_top_cover
 
 
-def export_model():
-    import cadquery as cq
+def overlap(a, b):
+    """Volume shared by two shapes, in cubic millimeters."""
+    return sum(s.Volume() for s in a.intersect(b).solids().vals())
 
-    assembly = build_assembly()
-    root = Path(__file__).resolve().parents[1]
-    step_path = root / "exports" / "step" / "wall_tag_assembly.step"
-    step_path.parent.mkdir(parents=True, exist_ok=True)
-    assembly.save(str(step_path), exportType="STEP")
-    print("assembly exported")
-    print(f"STEP: {step_path}")
-    print("Nominal exterior: 40.00 x 35.00 x about 12.20 mm")
+
+def cells():
+    """Two AAA cells in the holder, 44.5 mm long and 10.5 mm thick."""
+    z = d.PCB_TOP + d.PARTS_H - 5.25
+    one = cq.Workplane("XZ", origin=(0, 56.55, z)).circle(5.25).extrude(44.5)
+    return one.translate((8.65, 0, 0)).union(one.translate((21.35, 0, 0)))
+
+
+def check(base, cover, pcb):
+    results = {
+        "base / cover": overlap(base, cover),
+        "base / PCB": sum(overlap(base, cq.Workplane(obj=s)) for s in pcb),
+        "cover / PCB": sum(overlap(cover, cq.Workplane(obj=s)) for s in pcb),
+        "cover / AAA cells": overlap(cover, cells()),
+    }
+    # Lifting the cover must be stopped by the hook
+    lifted = overlap(base, cover.translate((0, 0, 0.8)))
+    # Assembly motion: tilted 3 degrees, the cover must reach under the hook
+    edge = d.CY + d.IN_Y / 2
+    tilted = cover.rotate((0, edge, d.BASE_T), (1, edge, d.BASE_T), -3)
+    for shift in (0.9, 0.0):
+        moved = tilted.translate((0, shift, 0.15))
+        results[f"tilted cover, {shift} mm before the hook"] = overlap(moved, base) + sum(
+            overlap(moved, cq.Workplane(obj=s)) for s in pcb
+        )
+    for name, volume in results.items():
+        print(f"{'OK  ' if volume < 0.01 else 'FAIL'} {name}: {volume:.3f} mm3 overlap")
+    print(f"{'OK  ' if lifted > 0.5 else 'FAIL'} hook blocks a 0.8 mm lift: {lifted:.2f} mm3")
+    print(f"screw thread in plastic: {d.PCB_Z - d.SCREW_TIP_Z:.1f} mm")
+    if any(v >= 0.01 for v in results.values()) or lifted <= 0.5:
+        raise SystemExit("Fit check failed")
 
 
 if __name__ == "__main__":
-    export_model()
+    base, cover = build_backplate(), build_top_cover()
+    for name, part in (("backplate", base), ("top_cover", cover)):
+        if len(part.solids().vals()) != 1 or not part.val().isValid():
+            raise SystemExit(f"{name} is not one valid solid")
+    pcb = cq.importers.importStep(str(d.PCB_STEP)).translate((0, 0, d.PCB_Z))
+    check(base, cover, pcb.solids().vals())
+
+    assembly = (
+        cq.Assembly(name="obb_wall_tag")
+        .add(base, name="backplate", color=cq.Color(0.85, 0.83, 0.78))
+        .add(cover, name="top_cover", color=cq.Color(0.95, 0.94, 0.9, 0.5))
+        .add(pcb, name="pcb", color=cq.Color(0.05, 0.3, 0.15))
+        .add(cells(), name="aaa_cells", color=cq.Color(0.7, 0.7, 0.72))
+    )
+    (d.EXPORTS / "step").mkdir(parents=True, exist_ok=True)
+    assembly.save(str(d.EXPORTS / "step" / "wall_tag_assembly.step"))
+    print(f"Assembly: {d.OUT_X:.1f} x {d.OUT_Y:.1f} x {d.TOTAL_H:.1f} mm")

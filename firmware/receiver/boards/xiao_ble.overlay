@@ -1,0 +1,53 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+ * D1: button to GND. D2: gate of the motor MOSFET.
+ */
+#include <zephyr/dt-bindings/adc/nrf-saadc.h>
+
+/ {
+	receiver_button: receiver-button {
+		compatible = "gpio-keys";
+		button: button_0 {
+			gpios = <&xiao_d 1 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+		};
+	};
+
+	receiver_motor: receiver-motor {
+		compatible = "gpio-leds";
+		motor: motor_0 {
+			gpios = <&xiao_d 2 GPIO_ACTIVE_HIGH>;
+		};
+	};
+
+	/* Battery through the on-board divider (1M / 510k) on P0.31 */
+	battery: battery {
+		compatible = "voltage-divider";
+		io-channels = <&adc 7>;
+		output-ohms = <510000>;
+		full-ohms = <1510000>;
+		power-gpios = <&gpio0 14 GPIO_ACTIVE_LOW>;
+	};
+
+	aliases {
+		button = &button;
+		motor = &motor;
+	};
+};
+
+&adc {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	channel@7 {
+		reg = <7>;
+		zephyr,gain = "ADC_GAIN_1_6";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_MICROSECONDS, 40)>;
+		zephyr,input-positive = <NRF_SAADC_AIN7>;
+		zephyr,resolution = <12>;
+	};
+};
+
+&gpio0 {
+	sense-edge-mask = <0xffffffff>;
+};

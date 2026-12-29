@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Set up and update Open Braille Beacon wall tags and receivers from the browser.">
+    <title>Set up a device — Open Braille Beacon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="legal.css">
+    <link rel="stylesheet" href="setup.css">
+    <script type="module" src="setup.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content"><span lang="en">Skip to content</span><span lang="es">Saltar al contenido</span></a>
+
+    <header class="site-header" data-header>
+      <a class="brand" href="index.html" aria-label="Open Braille Beacon home">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/brand-logo-sheet.webp" alt=""></span>
+        <span class="brand-name"><span>Open</span><span>Braille</span><span>Beacon</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+        <a href="index.html#system">System</a>
+        <a href="index.html#progress">Progress</a>
+        <a href="index.html#contribute">Contribute</a>
+        <a class="nav-github" href="https://github.com/Lamdevelopper/Open-Braille_beacon" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="main-content" class="legal-page">
+      <button id="language" class="setup-language" type="button"><span lang="en">Español</span><span lang="es">English</span></button>
+      <h1><span lang="en">Set up a device</span><span lang="es">Preparar un dispositivo</span></h1>
+
+      <section aria-labelledby="tag-title">
+        <h2 id="tag-title"><span lang="en">Wall tag</span><span lang="es">Tag de pared</span></h2>
+        <p id="unsupported" class="setup-note" hidden><span lang="en">This browser cannot use Bluetooth. Open this page in Chrome or Edge on Android, Windows or Mac. On iPhone, use the Bluefy browser.</span><span lang="es">Este navegador no puede usar Bluetooth. Abre esta página en Chrome o Edge, en Android, Windows o Mac. En iPhone, usa el navegador Bluefy.</span></p>
+        <ol>
+          <li><span lang="en">Hold a magnet on the round mark at the side of the tag for 3 seconds. The light blinks 5 times.</span><span lang="es">Acerca un imán a la marca redonda del costado del tag durante 3 segundos. La luz parpadea 5 veces.</span></li>
+          <li><span lang="en">Take the magnet away and connect. You have 5 minutes.</span><span lang="es">Retira el imán y conecta. Tienes 5 minutos.</span></li>
+        </ol>
+        <button id="connect" class="setup-button" type="button"><span lang="en">Connect to a tag</span><span lang="es">Conectar con un tag</span></button>
+        <p id="status" class="setup-status" role="status"></p>
+
+        <div id="connected" hidden>
+          <form id="unlock" class="setup-form" hidden>
+            <label for="pin"><span lang="en">PIN of this tag</span><span lang="es">PIN de este tag</span></label>
+            <input id="pin" inputmode="numeric" pattern="[0-9]{4,9}" autocomplete="off" required>
+            <button class="setup-button" type="submit"><span lang="en">Unlock</span><span lang="es">Desbloquear</span></button>
+          </form>
+
+          <form id="settings" class="setup-form">
+            <label for="type"><span lang="en">What does it mark?</span><span lang="es">¿Qué señala?</span></label>
+            <select id="type"></select>
+            <label for="tag-id"><span lang="en">Tag number (0 to 65535)</span><span lang="es">Número de tag (0 a 65535)</span></label>
+            <input id="tag-id" type="number" min="0" max="65535" required>
+            <label for="site"><span lang="en">Building number (same for the whole building)</span><span lang="es">Número de edificio (el mismo en todo el edificio)</span></label>
+            <input id="site" type="number" min="0" max="65535" required>
+            <label for="zone"><span lang="en">Floor or zone (0 to 255)</span><span lang="es">Piso o zona (0 a 255)</span></label>
+            <input id="zone" type="number" min="0" max="255" required>
+            <details>
+              <summary><span lang="en">Advanced</span><span lang="es">Avanzado</span></summary>
+              <label for="interval"><span lang="en">Signal interval at rest, in ms</span><span lang="es">Intervalo de señal en reposo, en ms</span></label>
+              <input id="interval" type="number" min="250" max="5000" step="50" required>
+              <label for="rssi"><span lang="en">Signal measured at 1 m, in dBm (0 = not measured)</span><span lang="es">Señal medida a 1 m, en dBm (0 = sin medir)</span></label>
+              <input id="rssi" type="number" min="-100" max="0" required>
+              <label for="new-pin"><span lang="en">New PIN, 4 to 9 digits (empty = no change, 0 = remove)</span><span lang="es">PIN nuevo, de 4 a 9 cifras (vacío = no cambiar, 0 = quitar)</span></label>
+              <input id="new-pin" inputmode="numeric" pattern="0|[1-9][0-9]{3,8}" autocomplete="off">
+            </details>
+            <button class="setup-button" type="submit"><span lang="en">Save</span><span lang="es">Guardar</span></button>
+          </form>
+
+          <h3><span lang="en">Update</span><span lang="es">Actualizar</span></h3>
+          <button id="update" class="setup-button" type="button"></button>
+          <label class="setup-file"><span lang="en">Or choose a file (.bin)</span><span lang="es">O elige un archivo (.bin)</span><input id="file" type="file" accept=".bin"></label>
+          <progress id="progress" max="1" value="0" aria-label="Update progress" hidden></progress>
+        </div>
+      </section>
+
+      <section aria-labelledby="receiver-title">
+        <h2 id="receiver-title"><span lang="en">Receiver</span><span lang="es">Receptor</span></h2>
+        <ol>
+          <li><a id="receiver-file" href="#receiver-title"><span lang="en">Download the receiver firmware (.uf2)</span><span lang="es">Descarga el firmware del receptor (.uf2)</span></a></li>
+          <li><span lang="en">Connect the receiver to a computer with a USB-C data cable and switch it on.</span><span lang="es">Conecta el receptor a una computadora con un cable USB-C de datos y enciéndelo.</span></li>
+          <li><span lang="en">Hold the button for 10 seconds, until it vibrates 4 times. The first time, on a new XIAO board, press its reset button twice instead.</span><span lang="es">Mantén el botón 10 segundos, hasta que vibre 4 veces. La primera vez, con una placa XIAO nueva, pulsa dos veces su botón de reset.</span></li>
+          <li><span lang="en">A USB drive appears. Copy the file to it. The receiver restarts by itself.</span><span lang="es">Aparece una unidad USB. Copia ahí el archivo. El receptor se reinicia solo.</span></li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="first-title">
+        <h2 id="first-title"><span lang="en">First load of a tag you built</span><span lang="es">Primera carga de un tag hecho por ti</span></h2>
+        <p><span lang="en">A new board has no bootloader yet, so the first load needs a cable. A Raspberry Pi Pico works as the programmer.</span><span lang="es">Una placa nueva aún no tiene gestor de arranque, así que la primera carga necesita cable. Una Raspberry Pi Pico sirve de programador.</span> <a href="https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/firmware/README.md"><span lang="en">Step-by-step guide</span><span lang="es">Guía paso a paso (en inglés)</span></a>. <a id="tag-file" href="#first-title"><span lang="en">Complete tag file (.hex)</span><span lang="es">Archivo completo del tag (.hex)</span></a>.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <span class="footer-logo" aria-hidden="true"><img src="assets/brand-logo-sheet.webp" alt=""></span>
+        <span>Open Braille Beacon</span>
+      </div>
+      <div class="footer-center">
+        <p>Open-source project: software under <a href="license.html">GPLv3</a>, hardware under <a href="license.html">CERN-OHL-S</a>. Not certified indoor navigation.</p>
+
+        <nav class="footer-legal" aria-label="Legal notices"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="license.html">License</a><a href="accessibility.html">Accessibility</a></nav>
+      </div>
+      <a href="https://github.com/Lamdevelopper/Open-Braille_beacon" target="_blank" rel="noreferrer">GitHub</a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

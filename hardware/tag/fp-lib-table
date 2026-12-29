@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "obb-tag")(type "KiCad")(uri "${KIPRJMOD}/obb-tag.pretty")(options "")(descr "Open Braille Beacon tag footprints"))
+)

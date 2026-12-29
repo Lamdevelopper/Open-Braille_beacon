@@ -1,0 +1,120 @@
+[hidden] {
+  display: none !important;
+}
+
+/* The shared header is white, made for the dark landing page */
+.site-header:not(.is-scrolled) {
+  color: var(--ink);
+}
+
+html[lang="en"] span[lang="es"],
+html[lang="es"] span[lang="en"],
+html[lang="en"] option[lang="es"] {
+  display: none;
+}
+
+.legal-page ol {
+  margin: 0 0 1.5rem 1.4rem;
+  padding: 0;
+}
+
+.legal-page h3 {
+  font-size: 1.1rem;
+  margin: 2rem 0 1rem;
+}
+
+.setup-language {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  margin-bottom: 1.5rem;
+  min-height: 44px;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.setup-button {
+  background: var(--ink);
+  border: 0;
+  color: var(--paper);
+  cursor: pointer;
+  font: 600 1rem/1.2 inherit;
+  font-family: inherit;
+  min-height: 48px;
+  padding: .8rem 1.4rem;
+}
+
+.setup-button:disabled {
+  cursor: default;
+  opacity: .5;
+}
+
+.setup-status {
+  min-height: 1.65em;
+  margin-top: 1rem;
+}
+
+.setup-status.is-error,
+.setup-note {
+  border-left: 4px solid currentColor;
+  padding-left: .8rem;
+}
+
+.setup-status.is-error {
+  color: #a01818;
+}
+
+.setup-form {
+  display: grid;
+  gap: .5rem;
+  margin: 1.5rem 0;
+}
+
+.setup-form label,
+.setup-file {
+  font-weight: 600;
+  margin-top: .8rem;
+}
+
+.setup-form input,
+.setup-form select {
+  background: #fff;
+  border: 1px solid #6b6b6b;
+  border-radius: 0;
+  box-sizing: border-box;
+  color: var(--ink);
+  font: inherit;
+  min-height: 48px;
+  padding: .5rem .8rem;
+  width: 100%;
+}
+
+.setup-form details label {
+  display: block;
+  margin: 1.2rem 0 .5rem;
+}
+
+.setup-form summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-top: .8rem;
+}
+
+.setup-form .setup-button {
+  justify-self: start;
+  margin-top: 1rem;
+}
+
+.setup-file {
+  display: grid;
+  gap: .5rem;
+  margin-top: 1.5rem;
+}
+
+progress {
+  height: 1rem;
+  margin-top: 1rem;
+  width: 100%;
+}

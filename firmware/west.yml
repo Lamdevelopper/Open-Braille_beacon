@@ -1,0 +1,19 @@
+# Pins the exact Zephyr version and downloads only the modules the tag needs.
+manifest:
+  remotes:
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+  projects:
+    - name: zephyr
+      remote: zephyrproject-rtos
+      revision: v4.4.3
+      import:
+        name-allowlist:
+          - cmsis_6
+          - hal_nordic
+          - mbedtls
+          - mcuboot
+          - tf-psa-crypto
+          - zcbor
+  self:
+    path: Open-Braille_beacon

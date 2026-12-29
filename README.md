@@ -5,6 +5,12 @@ An open-source, low-cost, offline BLE system that helps blind and low-vision peo
 
 **V1 status:** hardware design & firmware in progress. See [Project Checklist](context/general/project-plan-checklist.md) for current progress.
 
+- [Wall tag PCB](hardware/tag/README.md) and [receiver wiring](hardware/receiver/README.md)
+- [3D-printed cases](cad/cadquery/README.md)
+- [Firmware: install, use and update](firmware/README.md)
+
+Nothing has been built or tested on real hardware yet.
+
 ---
 
 ## The Problem we solve
@@ -23,7 +29,7 @@ The system consists of two devices that communicate over Bluetooth Low Energy (B
 │   Wall Beacon Tag    │ ──────────────────────────────► │   Receiver Clip      │
 │                      │   compact ID + metadata         │   (wearable, haptic) │
 │ • BLE module (nRF52) │                                 │   • nRF52840 MCU     │
-│ • CR2032 battery     │                                 │ • LiPo battery       │
+│ • 2x AAA batteries   │                                 │ • LiPo battery       │
 │ • 3D-printed housing │                                 │ • Vibration motor    │
 │ • Reed switch        │                                 │ • Single button UI   │
 └──────────────────────┘                                 └──────────────────────┘

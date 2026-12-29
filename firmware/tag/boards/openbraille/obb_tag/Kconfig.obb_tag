@@ -1,0 +1,2 @@
+config BOARD_OBB_TAG
+	select SOC_NRF52832_QFAA
