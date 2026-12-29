@@ -5,7 +5,7 @@ An open-source, low-cost, offline BLE system that helps blind and low-vision peo
 
 **V1 status:** hardware design & firmware in progress. See [Project Checklist](context/general/project-plan-checklist.md) for current progress.
 
-- [Wall tag PCB](hardware/tag/README.md) and [receiver wiring](hardware/receiver/README.md)
+- [Wall tag PCB](hardware/tag/README.md) and [receiver board](hardware/receiver/README.md)
 - [3D-printed cases](cad/cadquery/README.md)
 - [Firmware: install, use and update](firmware/README.md)
 

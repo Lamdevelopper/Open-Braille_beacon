@@ -11,7 +11,7 @@ Parametric CadQuery models for the wall tag, designed around the real PCB in [`h
 - `top_cover.py`: outer shell with the LED window and the magnet mark.
 - `assembly.py`: places both parts around the PCB STEP file and fails if anything collides.
 - `fit_coupon.py`: small test piece to tune the printer.
-- `receiver.py`: receiver front, back, braille button and clip, with its own fit check.
+- `receiver.py`: receiver front, back, braille button and clip, around the board in [`hardware/receiver`](../../hardware/receiver/README.md), with its own fit check.
 
 ## Export
 
@@ -67,15 +67,15 @@ The front edge is chamfered instead of rounded, and the tape area is an outline 
 
 ![Receiver, front and back](../exports/receiver.png)
 
-Case: 30 x 64 x 17.6 mm, 28.4 mm with the clip. The original concept was 55 x 30 x 15 mm; it grew to fit a common 250 mAh battery and a button that works from any side. Wiring: [`hardware/receiver`](../../hardware/receiver/README.md).
+Case: 30 x 64 x 17.2 mm, 28 mm with the clip. The original concept was 55 x 30 x 15 mm; it grew to fit a common 250 mAh battery and a button that works from any side. Board and assembly steps: [`hardware/receiver`](../../hardware/receiver/README.md).
 
 - **Button:** 18 mm, with a full braille cell in relief: 0.6 mm dots, 2.5 mm apart.
-- **Clip:** a separate part, 26 mm wide with a 2.8 mm arm. It prints on its side, so the layers run along the arm and it does not split. A hook on top and two screws hold it.
+- **Clip:** a separate part, 26 mm wide with a 2.8 mm arm. It prints on its side, so the layers run along the arm and it does not split. A hook on top and two M2 x 16 countersunk screws hold it. The same screws close the case and clamp the board.
 - **USB-C:** on the right side, below the power switch.
 
 Print the clip in PETG with 5 walls. Do not print it standing up.
 
-The electronics in the fit check are simple blocks. Measure your slide switch, battery and tactile button before printing, and change the values at the top of `receiver.py` if they differ.
+The fit check uses the real board. The battery and the XIAO are simple blocks: measure yours before printing, and change the values at the top of `receiver.py` if they differ.
 
 ## Check on the first print
 

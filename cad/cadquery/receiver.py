@@ -3,7 +3,7 @@ Open Braille Beacon - wearable haptic receiver, in millimeters.
 
 Four printed parts: front, back, braille button and belt clip. All print
 without supports on a 0.4 mm nozzle. Running this file checks the fit against
-simple models of the electronics, then exports STEP and STL files.
+the real board (hardware/receiver/obb-receiver.step), then exports STEP and STL.
 Run: python receiver.py
 
 Origin: center of the back face. +Y is up, +Z points to the front button.
@@ -20,38 +20,37 @@ OUT_X, OUT_Y, OUT_R = 30.0, 64.0, 7.0
 IN_X, IN_Y, IN_R = OUT_X - 2 * WALL, OUT_Y - 2 * WALL, OUT_R - WALL
 
 # --- Electronics ------------------------------------------------------------
-XIAO_X, XIAO_Y, XIAO_T = 21.0, 17.8, 1.0  # Seeed XIAO nRF52840
-XIAO_Z = WALL + 1.2  # room for the BAT solder pads underneath
+PCB_STEP = d.ROOT / "hardware" / "receiver" / "obb-receiver.step"
+PCB_T = 1.6
+PCB_Y0, PCB_Y1 = -29.8, 7.5
+XIAO_T = 1.0  # Seeed XIAO nRF52840, soldered under the board, parts facing back
 XIAO_CY = -16.0
-XIAO_X1 = IN_X / 2 - 0.1  # USB edge against the right wall
-XIAO_X0 = XIAO_X1 - XIAO_X
-USB_W, USB_H, USB_OUT = 9.0, 3.2, 1.5
-USB_Z = XIAO_Z + XIAO_T + USB_H / 2
-SHIELD_H = 1.8
+XIAO_X0, XIAO_X1 = -8.1, 12.9
+XIAO_HALF_Y = 9.6  # including its solder joints
+USB_W, USB_H = 9.0, 3.2
+USB_GAP = 1.8  # USB port to back wall; also gives the battery room to swell
 BATTERY = (20.5, 30.5, 5.3)  # 502030 protected LiPo, 250 mAh
 BATTERY_Y0 = -2.4
-BOARD_X, BOARD_Y, BOARD_T = 11.0, 26.8, 1.6  # perfboard for button and driver
-BOARD_CX = 0.0
-BOARD_Z = XIAO_Z + XIAO_T + SHIELD_H + 1.7  # solder joints above the XIAO
-BOARD_SCREWS = [(BOARD_CX, XIAO_CY - 11.2), (BOARD_CX, XIAO_CY + 11.2)]
-TACT_H = 5.0  # 6 x 6 x 5 mm tactile switch
-MOTOR_D, MOTOR_T, MOTOR = 10.0, 3.0, (-5.0, 12.0)
-SWITCH_Y, SWITCH_H, SWITCH_D = 8.8, 3.9, 3.7  # SS-12D00 slide switch body
-SWITCH_CY = 14.0
+TACT_H = 4.3  # PTS645SM43
+MOTOR_D, MOTOR_T, MOTOR = 10.0, 3.0, (-5.0, 14.5)
+SWITCH_CY = 0.5  # PCM12 slide switch, on a tab of the board
+SWITCH_TAB = (5.6, -4.6)
 
 # --- Stack-up ---------------------------------------------------------------
-SPLIT_Z = USB_Z  # the case opens across the middle of the USB port
-CAP_Z = BOARD_Z + BOARD_T + TACT_H + 0.1
+USB_Z = WALL + USB_GAP + USB_H / 2
+PCB_Z = WALL + USB_GAP + USB_H + XIAO_T
+PCB_TOP = PCB_Z + PCB_T
+SPLIT_Z = PCB_Z  # the board rests on the back part, the front closes over it
+CAP_Z = PCB_TOP + TACT_H + 0.1
 CAP_FLANGE = 1.0
 FRONT_IN = CAP_Z + CAP_FLANGE + 0.2
 FRONT_Z = FRONT_IN + WALL
-SWITCH_CZ = WALL + BATTERY[2] + 0.8 + SWITCH_H / 2
 
-BUTTON = (0.0, XIAO_CY)
+BUTTON = (0.0, -15.8)
 BUTTON_D, BUTTON_HOLE, BUTTON_FLANGE, BUTTON_RISE = 18.0, 18.7, 20.2, 1.0
 DOT_PITCH = 2.5  # standard braille cell
 
-SCREWS = [(-10.8, -27.7), (10.8, -27.7)]  # M2x12 countersunk, through the clip
+SCREWS = [(-10.1, -27.2), (10.1, -27.2)]  # M2x16 countersunk, through clip and board
 CLIP_X, CLIP_T, ARM_T, BELT_GAP = 26.0, 3.0, 2.8, 5.0
 HOOK_LEN, HOOK_OUT = 16.0, 0.6
 
@@ -79,42 +78,42 @@ def braille_cell(x, y):
 
 
 def usb_cut():
-    plug = cq.Workplane("YZ", origin=(IN_X / 2 - 1, XIAO_CY, USB_Z)).rect(USB_W + 0.8, USB_H + 0.8).extrude(5).edges("|X").fillet(1.2)
-    recess = cq.Workplane("YZ", origin=(OUT_X / 2 - 1, XIAO_CY, USB_Z)).rect(13, 7.5).extrude(3).edges("|X").fillet(3)
-    return plug.union(recess)
+    """Slot open towards the front, so the board with the USB port drops in."""
+    slot = block(IN_X / 2 - 1, OUT_X, XIAO_CY - USB_W / 2 - 0.4, XIAO_CY + USB_W / 2 + 0.4, USB_Z - USB_H / 2 - 0.4, SPLIT_Z + 1)
+    recess = cq.Workplane("YZ", origin=(OUT_X / 2 - 1, XIAO_CY, USB_Z)).rect(13, 7).extrude(3).edges("|X").fillet(3)
+    return slot.union(recess)
+
+
+def switch_cut():
+    """Room for the switch tab, and a finger pocket around the lever."""
+    y0, y1 = SWITCH_TAB[1] - 0.3, SWITCH_TAB[0] + 0.3
+    tab = block(IN_X / 2 - 1, IN_X / 2 + 1.15, y0, y1, SPLIT_Z - 0.1, PCB_TOP + 1.9)
+    lever = block(IN_X / 2, OUT_X, SWITCH_CY - 2.6, SWITCH_CY + 2.6, SPLIT_Z - 0.1, PCB_TOP + 1.9)  # open below: the front slides over it
+    z = PCB_TOP + 0.8
+    pocket = cq.Workplane("YZ", origin=(OUT_X / 2 - 0.8, SWITCH_CY, z)).rect(10, 5.5).workplane(offset=0.9).rect(12, 7.5).loft()
+    return tab.union(lever).union(pocket)
 
 
 def build_back():
     part = body(OUT_X, OUT_Y, OUT_R, 0, SPLIT_Z).faces("<Z").edges().chamfer(1.0)
     part = part.cut(body(IN_X, IN_Y, IN_R, WALL, SPLIT_Z + 1))
 
-    # Rim that locates the front, with the hook on the top edge
+    # Inner ring: a shelf under the board, and above it a rim that locates the
+    # front, with the hook on the top edge
     x, y, r, t = IN_X - 2 * FIT, IN_Y - 2 * FIT, IN_R - FIT, 1.2
-    rim = body(x, y, r, WALL - 0.2, SPLIT_Z + 1.8).cut(body(x - 2 * t, y - 2 * t, r - t, 0, 20))
-    rim = rim.union(body(IN_X + 0.2, IN_Y + 0.2, IN_R, WALL - 0.2, SPLIT_Z - 0.2).cut(body(x - 2 * t, y - 2 * t, r - t, 0, 20)))
-    rim = rim.cut(block(0, 20, XIAO_CY - 9.6, XIAO_CY + 9.6, 0, 20))  # the XIAO drops in here
+    hole = body(x - 2 * t, y - 2 * t, r - t, 0, 20)
+    ring = body(IN_X + 0.2, IN_Y + 0.2, IN_R, WALL - 0.2, SPLIT_Z).cut(hole)
+    ring = ring.union(body(x, y, r, SPLIT_Z - 0.2, SPLIT_Z + 1.8).cut(hole).cut(block(-20, 20, -40, PCB_Y1 + 0.4, 0, 20)))
+    ring = ring.cut(block(-20, 20, -40, XIAO_CY + XIAO_HALF_Y + 0.3, 0, 20))
     bx, by, bz = BATTERY
-    rim = rim.cut(block(-bx / 2 - 0.3, bx / 2 + 0.3, 0, BATTERY_Y0 + by + 0.2, 0, WALL + bz + 0.5))
-    part = part.union(rim).union(ridge(y / 2, SPLIT_Z + 0.9, HOOK_OUT + FIT, HOOK_LEN))
+    ring = ring.cut(block(-bx / 2 - 0.3, bx / 2 + 0.3, 0, BATTERY_Y0 + by + 0.2, 0, WALL + bz + 0.8))
+    part = part.union(ring).union(ridge(y / 2, SPLIT_Z + 0.9, HOOK_OUT + FIT, HOOK_LEN))
+
+    # Screw posts, trimmed to clear the solder joints of the XIAO
     for sx, sy in SCREWS:
-        part = part.cut(cylinder(cq, sx, sy, SPLIT_Z, 20, 5.8))
-        part = part.union(cylinder(cq, sx, sy, WALL - 0.2, SPLIT_Z, 5.0))
-
-    # XIAO: two rails and an end stop that takes the push of the USB plug
-    for side in (-1, 1):
-        edge = XIAO_CY + side * XIAO_Y / 2
-        part = part.union(block(XIAO_X0, IN_X / 2 + 0.2, min(edge, edge - side), max(edge, edge - side), WALL - 0.2, XIAO_Z))
-    part = part.union(block(XIAO_X0 - 1.5, XIAO_X0 - 0.2, XIAO_CY - 6, XIAO_CY + 6, WALL - 0.2, XIAO_Z + XIAO_T))
-
-    # Perfboard posts
-    for px, py in BOARD_SCREWS:
-        part = part.union(cylinder(cq, px, py, WALL - 0.2, BOARD_Z, 3.8))
-        part = part.cut(cylinder(cq, px, py, WALL + 0.6, BOARD_Z + 1, 1.6))
-
-    # Battery side fences
-    for side in (-1, 1):
-        a, b = sorted((side * (BATTERY[0] / 2 + 0.3), side * (BATTERY[0] / 2 + 1.4)))
-        part = part.union(block(a, b, 3, 24, WALL - 0.2, SPLIT_Z))
+        part = part.union(cylinder(cq, sx, sy, WALL - 0.2, SPLIT_Z, 5.0).cut(block(-20, 20, XIAO_CY - XIAO_HALF_Y - 0.2, 0, 0, 20)))
+    # A post beside the antenna end takes the push of the button
+    part = part.union(block(-IN_X / 2 - 0.2, XIAO_X0 - 1.2, XIAO_CY - 3, XIAO_CY + 3, WALL - 0.2, SPLIT_Z))
 
     for sx, sy in SCREWS:
         part = part.cut(cylinder(cq, sx, sy, -1, SPLIT_Z + 1, 2.4))
@@ -130,37 +129,26 @@ def build_front():
     inside = part.union(cavity)
     top = FRONT_IN + 0.2
 
-    add = cylinder(cq, *SCREWS[0], SPLIT_Z + 0.05, top, 5.0).union(cylinder(cq, *SCREWS[1], SPLIT_Z + 0.05, top, 5.0))
-    # Fingers that hold the XIAO down
-    for x, y in ((XIAO_X0 - 0.3, XIAO_CY - 8.2), (XIAO_X0 - 0.3, XIAO_CY + 8.2), (XIAO_X1 - 1.3, XIAO_CY + 8.0)):
-        add = add.union(cylinder(cq, x, y, XIAO_Z + XIAO_T + 0.1, top, 2.4))
-        x0, x1 = sorted((x, IN_X / 2 + 0.2 if x > 0 else -IN_X / 2 - 0.2))
-        add = add.union(block(x0, x1, y - 0.8, y + 0.8, SPLIT_Z + 2.2, top))  # rib to the wall
+    add = cylinder(cq, *SCREWS[0], PCB_TOP + 0.05, top, 5.0).union(cylinder(cq, *SCREWS[1], PCB_TOP + 0.05, top, 5.0))
+    # Fingers that press the upper corners of the board, tied to the walls
+    for x in (-IN_X / 2, IN_X / 2 - 1.6):
+        add = add.union(block(x - 0.2, x + 1.8, 6.2, 7.4, PCB_TOP + 0.1, top))
     # Motor ring: glued against the front wall so the vibration reaches the hand
     ring = cylinder(cq, *MOTOR, FRONT_IN - 2, top, MOTOR_D + 2.3).cut(cylinder(cq, *MOTOR, 0, 40, MOTOR_D + 0.3))
     add = add.union(ring.cut(block(MOTOR[0] - 1.5, MOTOR[0] + 1.5, MOTOR[1] - 8, MOTOR[1], 0, 40)))
-    # Slide switch cradle
-    x0, z0 = IN_X / 2 - SWITCH_D, SWITCH_CZ - SWITCH_H / 2
-    half = SWITCH_Y / 2 + 0.2
-    add = add.union(block(x0, IN_X / 2, SWITCH_CY - half, SWITCH_CY + half, SWITCH_CZ + SWITCH_H / 2 + 0.1, top))
-    for side in (-1, 1):
-        a, b = sorted((SWITCH_CY + side * half, SWITCH_CY + side * (half + 1.2)))
-        add = add.union(block(x0 - 1.2, IN_X / 2 + 0.2, a, b, z0, top))
-        a, b = sorted((SWITCH_CY + side * (half - 0.9), SWITCH_CY + side * (half + 0.2)))
-        add = add.union(block(x0 - 1.2, x0 - 0.1, a, b, z0, top))
     part = part.union(add.intersect(inside))
 
     for sx, sy in SCREWS:
-        part = part.cut(cylinder(cq, sx, sy, SPLIT_Z - 1, SPLIT_Z + 5, d.PILOT))
+        part = part.cut(cylinder(cq, sx, sy, SPLIT_Z - 1, FRONT_IN - 0.4, d.PILOT))
     part = part.cut(cylinder(cq, *BUTTON, 0, 40, BUTTON_HOLE))
-    lever = cq.Workplane("YZ", origin=(IN_X / 2 - 1, SWITCH_CY, SWITCH_CZ))
-    part = part.cut(lever.rect(5.0, 2.6).extrude(5))
-    part = part.cut(lever.workplane(offset=2.2).rect(9, 5).extrude(5))
     # Six sunk dots: the project mark
     for x, y in braille_cell(0, 21):
         part = part.cut(cone(cq, x, y, FRONT_Z - 0.6, FRONT_Z + 0.01, 0.8, 1.8))
     part = part.cut(ridge(IN_Y / 2, SPLIT_Z + 0.9, HOOK_OUT + 0.3, HOOK_LEN + 1))
-    return part.cut(usb_cut())
+    part = part.cut(usb_cut().cut(block(0, 40, -40, 40, SPLIT_Z, 40).cut(block(OUT_X / 2 - 1, 40, -40, 40, 0, 40)))).cut(switch_cut())
+    # Tongue that closes the USB slot above the port
+    tongue = block(IN_X / 2 + 0.1, OUT_X / 2 - 1.1, XIAO_CY - USB_W / 2, XIAO_CY + USB_W / 2, USB_Z + USB_H / 2 + 0.4, SPLIT_Z + 0.3)
+    return part.union(tongue)
 
 
 def build_button():
@@ -184,7 +172,7 @@ def build_clip():
     part = part.union(ridge(top, 3.0, HOOK_OUT + FIT, CLIP_X, -1))
     part = part.faces("<X or >X").edges().chamfer(0.4)
     # Corners cut at 45 degrees: nothing sticks out of the rounded case
-    for corner_y, size in ((top + 2.2, 5.5), (-31, 2.0)):
+    for corner_y, size in ((top + 2.2, 5.5), (-31, 1.8)):
         s = 1 if corner_y > 0 else -1
         for x in (-CLIP_X / 2, CLIP_X / 2):
             k = 1 if x > 0 else -1
@@ -197,19 +185,11 @@ def build_clip():
 
 
 def electronics():
-    x0, y0 = XIAO_X0, XIAO_CY
-    z = XIAO_Z + XIAO_T
-    parts = {
-        "xiao": block(x0, XIAO_X1, y0 - XIAO_Y / 2, y0 + XIAO_Y / 2, XIAO_Z, z),
-        "usb": block(XIAO_X1 - 7.5, XIAO_X1 + USB_OUT, y0 - USB_W / 2, y0 + USB_W / 2, z, z + USB_H),
-        "shield": block(x0 + 3, x0 + 13, y0 - 6, y0 + 6, z, z + SHIELD_H),
-        "battery": block(-BATTERY[0] / 2, BATTERY[0] / 2, BATTERY_Y0, BATTERY_Y0 + BATTERY[1], WALL + 0.1, WALL + 0.1 + BATTERY[2]),
-        "perfboard": block(BOARD_CX - BOARD_X / 2, BOARD_CX + BOARD_X / 2, y0 - BOARD_Y / 2, y0 + BOARD_Y / 2, BOARD_Z, BOARD_Z + BOARD_T),
-        "tact": block(-3, 3, y0 - 3, y0 + 3, BOARD_Z + BOARD_T, BOARD_Z + BOARD_T + 3.5).union(cylinder(cq, 0, y0, BOARD_Z + BOARD_T, BOARD_Z + BOARD_T + TACT_H, 3.5)),
-        "motor": cylinder(cq, *MOTOR, FRONT_IN - MOTOR_T, FRONT_IN, MOTOR_D),
-        "switch": block(IN_X / 2 - SWITCH_D, IN_X / 2, SWITCH_CY - SWITCH_Y / 2, SWITCH_CY + SWITCH_Y / 2, SWITCH_CZ - SWITCH_H / 2, SWITCH_CZ + SWITCH_H / 2)
-        .union(block(IN_X / 2, IN_X / 2 + 3, SWITCH_CY - 2, SWITCH_CY, SWITCH_CZ - 1, SWITCH_CZ + 1)),
-    }
+    board = cq.importers.importStep(str(PCB_STEP)).translate((0, 0, PCB_Z))
+    parts = {f"board part {i}": cq.Workplane(obj=s) for i, s in enumerate(board.solids().vals())}
+    bx, by, bz = BATTERY
+    parts["battery"] = block(-bx / 2, bx / 2, BATTERY_Y0, BATTERY_Y0 + by, WALL + 0.1, WALL + 0.1 + bz)
+    parts["motor"] = cylinder(cq, *MOTOR, FRONT_IN - MOTOR_T, FRONT_IN, MOTOR_D)
     return parts
 
 
@@ -219,29 +199,39 @@ def overlap(a, b):
 
 def check(printed, parts):
     failed = False
-    everything = {**printed, **parts}
-    names = list(everything)
-    for i, a in enumerate(names):
-        for b in names[i + 1:]:
-            volume = overlap(everything[a], everything[b])
-            if volume > 0.01:
-                failed = True
-                print(f"FAIL {a} / {b}: {volume:.2f} mm3 overlap")
-    button = printed["button"]
-    tests = {
-        "button cannot fall out": overlap(button.translate((0, 0, 0.6)), printed["front"]) > 1,
-        "button travels 0.5 mm freely": overlap(button.translate((0, 0, -0.5)), printed["front"].union(printed["back"])) < 0.01,
-        "hook holds the front": overlap(printed["front"].translate((0, 0, 0.8)), printed["back"]) > 0.5,
-        "hook holds the clip": overlap(printed["clip"].translate((0, 0, -0.8)), printed["back"]) > 0.5,
-        "XIAO drops in from above": overlap(printed["back"], block(XIAO_X0, XIAO_X1, XIAO_CY - XIAO_Y / 2, XIAO_CY + XIAO_Y / 2, XIAO_Z, 20)
-                                            .cut(cylinder(cq, *BOARD_SCREWS[0], 0, 30, 4)).cut(cylinder(cq, *BOARD_SCREWS[1], 0, 30, 4))) < 0.01,
-    }
-    for name, ok in tests.items():
+
+    def report(name, ok):
+        nonlocal failed
         failed |= not ok
         print(f"{'OK  ' if ok else 'FAIL'} {name}")
+
+    names = list(printed)
+    for i, a in enumerate(names):
+        for b in [*names[i + 1:], *parts]:
+            volume = overlap(printed[a], printed.get(b) or parts[b])
+            if volume > 0.01:
+                report(f"{a} / {b}: {volume:.2f} mm3 overlap", False)
+    board = [p for name, p in parts.items() if name.startswith("board")]
+    for loose in ("battery", "motor"):
+        report(f"{loose} clears the board", sum(overlap(parts[loose], p) for p in board) < 0.01)
+    button, front, back = printed["button"], printed["front"], printed["back"]
+    report("button cannot fall out", overlap(button.translate((0, 0, 0.6)), front) > 1)
+    report("button travels 0.4 mm freely", overlap(button.translate((0, 0, -0.4)), front.union(back)) < 0.01)
+    report("button reaches the switch", sum(overlap(button.translate((0, 0, -0.4)), p) for p in board) > 0.1)
+    report("hook holds the front", overlap(front.translate((0, 0, 0.8)), back) > 0.5)
+    report("hook holds the clip", overlap(printed["clip"].translate((0, 0, -0.8)), back) > 0.5)
+    lifts = [sum(overlap(back, p.translate((0, 0, z))) for p in board) for z in (0.5, 2, 4, 6)]
+    report("board drops into the back from above", max(lifts) < 0.01)
+    report("front closes over the board from above", max(sum(overlap(front.translate((0, 0, z)), p) for p in board) for z in (0.5, 2, 4)) < 0.01)
+    # The front goes on tilted: top edge under the hook first, then down
+    tilted = front.rotate((0, IN_Y / 2, SPLIT_Z), (1, IN_Y / 2, SPLIT_Z), -3)
+    for shift in (0.9, 0.0):
+        moved = tilted.translate((0, shift, 0.15))
+        hits = overlap(moved, back) + sum(overlap(moved, p) for p in parts.values() if p is not parts["motor"])
+        report(f"tilted front, {shift} mm before the hook", hits < 0.01)
     if failed:
         raise SystemExit("Fit check failed")
-    print("OK   no collisions between 4 printed parts and 8 components")
+    print(f"OK   no collisions between 4 printed parts and {len(parts)} components")
 
 
 def export(part, name, rotation=None):

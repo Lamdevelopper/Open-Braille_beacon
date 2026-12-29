@@ -26,7 +26,9 @@ Exact part numbers: `hardware/tag/fabrication/bom.csv`.
 - **LiPo charger IC:** MCP73831/MCP73832 (deferred — XIAO handles charging in prototype)
 - **Coin vibration motor:** Vybronics VC1030B028F or generic 10 mm × 3 mm 3 V motor — 1x
 - **N-channel MOSFET:** AO3400 SOT-23 (low-side switch for vibration motor) — 1x
-- **Flyback / protection diode:** 1N5819 Schottky or SMD SS14 equivalent — 1x
-- **Power slide switch:** Mini SPDT slide switch (SS-12D00 type) — 1x
-- **Main tactile button:** 6 × 6 × 5 mm tactile switch, under the printed braille button — 1x
-- **M2 screws:** For enclosure closure (2x)
+- **Flyback / protection diode:** B5819W Schottky, SOD-123 — 1x
+- **Power slide switch:** C&K PCM12SMTR, SMD — 1x
+- **Main tactile button:** C&K PTS645SM43SMTR92 LFS, 6 × 6 × 4.3 mm SMD, under the printed braille button — 1x
+- **M2 x 16 mm countersunk screws:** Case, board and clip (2x)
+
+Exact part numbers: `hardware/receiver/fabrication/bom.csv`.

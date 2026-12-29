@@ -5,7 +5,7 @@
 
 V1 is a complete, bench-validated, offline system: a production-oriented Wall Beacon Tag and a functional Receiver Clip prototype. It is an assistive locator for existing tactile/Braille points, never safety-critical indoor navigation.
 
-**V1 excludes:** cloud services, mobile app, UWB, camera features, continuous audio, a custom receiver PCB, and user-pilot certification.
+**V1 excludes:** cloud services, mobile app, UWB, camera features, continuous audio, a receiver PCB without the XIAO module, and user-pilot certification.
 
 ## Phase 0 - Foundation
 
@@ -37,7 +37,8 @@ V1 is a complete, bench-validated, offline system: a production-oriented Wall Be
 **Dependencies:** Phase 0 and a working tag advertisement.
 
 - [ ] Select the exact nRF52840 development board, protected LiPo, USB-C charger, motor, MOSFET/driver, diode, switch, and button.
-- [ ] Build the receiver harness; never drive the vibration motor from a GPIO.
+- [x] Design the receiver board around the XIAO.
+- [ ] Build the receiver board; never drive the vibration motor from a GPIO.
 - [x] Model a clip enclosure in CadQuery with safe board, battery, button, and charging-port access.
 - [ ] Validate charging/protection, power-off behavior, motor drive, button reliability, and wearable attachment.
 
