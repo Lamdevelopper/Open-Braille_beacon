@@ -29,7 +29,7 @@ El generador copia PCB, esquemático y proyecto a una carpeta temporal antes de 
 - KiCad 10 exporta las 12 posiciones con `pcb export pos`; no se reutiliza el CPL anterior que omitía BT1 y SW1. La modalidad SMT usa `--smd-only` y la BOM se filtra a las mismas 10 referencias.
 - La BOM se exporta del esquemático con valor, huella, fabricante, MPN y nota. El CPL, la BOM y el conjunto de referencias se comparan entre sí antes de comprimir.
 - `full` es una propuesta para cotizar montaje completo. Que el proveedor acepte piezas de orificio pasante en el mismo pedido sigue pendiente de confirmación. `smt` deja explícitas las dos piezas que se sueldan en casa.
-- Los planos son PDF vectoriales de KiCad con referencias, contornos de fabricación y courtyard. La hoja posterior se genera reflejada. El plano sirve para inspección; el tutorial ilustrado del sitio explica el orden de montaje.
+- Los planos son PDF vectoriales de KiCad con referencias, contornos de fabricación y courtyard. La hoja posterior se genera reflejada. Están a escala 1:1 y el validador mide su contorno. El plano sirve para inspección; el tutorial ilustrado del sitio explica el orden de montaje.
 - El estado `design-only` viaja en el manifiesto: los archivos están generados y contrastados, pero la placa no se ha fabricado ni probado físicamente.
 
 ## Regenerar

@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { pesosToUsd } from "../site/purchase-data.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const out = path.join(here, "..", "site");
@@ -67,7 +68,7 @@ function page(name, { title, description, scripts = [], body }) {
 <html lang="${lang}">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>${title}</title>
     <meta name="description" content="${description}">
     <meta name="theme-color" content="#111111">
@@ -102,13 +103,13 @@ ${body}
 
 // --- Pages with their own template. The first lines hold "key: value" pairs. ---
 const parts = JSON.parse(read("parts.json"));
-const money = (n) => n.toLocaleString("en-US", { maximumFractionDigits: 2 });
+// parts.json keeps the price each shop charges, in pesos. The page shows dollars.
 const partRows = (stage) =>
   parts[stage]
     .map(({ id, name, url, qty, price, note }) => `<tr>
-            <td><label class="check"><input type="checkbox" data-part="${stage}-${id}"${price ? ` data-cost="${price * qty}"` : ""}><span>${name}</span></label>${note ? `<small>${note}</small>` : ""}</td>
+            <td><label class="check"><input type="checkbox" data-part="${stage}-${id}"${price ? ` data-cost="${pesosToUsd(price * qty)}"` : ""}><span>${name}</span></label>${note ? `<small>${note}</small>` : ""}</td>
             <td class="num">${qty}</td>
-            <td class="num">${price ? `$${money(price * qty)}` : "{{not priced||sin cotizar}}"}</td>
+            <td class="num">${price ? `$${pesosToUsd(price * qty).toFixed(2)}` : "{{not priced||sin cotizar}}"}</td>
             <td>${url.map(([shop, href]) => (href ? `<a href="${href}">${shop}</a>` : shop)).join(", ")}</td>
           </tr>`)
     .join("\n          ");

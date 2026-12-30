@@ -1,13 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { MXN_PER_USD } from "../../site/purchase-data.js";
 import { batteryLife, countTags, current, tagCost } from "../../site/planner-math.js";
 
 test("costs match the table of the shopping list", () => {
-  const table = { 1: [270, 1010], 5: [1340, 2020], 10: [2500, 2460], 25: [5500, 5020], 50: [10990, 9280] };
+  const table = { 1: [270, 950], 5: [1340, 1720], 10: [2500, 2440], 25: [5500, 4970], 50: [10990, 9180] };
   for (const [n, [xiao, board]] of Object.entries(table)) {
     const cost = tagCost(Number(n));
-    assert.ok(Math.abs(cost.xiao - xiao) <= 10, `${n} XIAO: ${cost.xiao}`);
-    assert.ok(Math.abs(cost.board - board) <= 10, `${n} board: ${cost.board}`);
+    assert.ok(Math.abs(cost.xiao * MXN_PER_USD - xiao) <= 10, `${n} XIAO: ${cost.xiao}`);
+    assert.ok(Math.abs(cost.board * MXN_PER_USD - board) <= 10, `${n} board: ${cost.board}`);
   }
   assert.deepEqual(tagCost(0), { xiao: 0, board: 0 });
 });

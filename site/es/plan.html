@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Planificador de edificios | Open Braille Beacon</title>
     <meta name="description" content="Calcula cuántas balizas necesita un edificio, cuánto cuestan y cuánto duran las pilas.">
     <meta name="theme-color" content="#111111">
@@ -68,7 +68,7 @@
           </fieldset>
           <fieldset>
             <legend>Para prestar a visitantes</legend>
-            <div class="row"><label for="receivers">Clips receptores</label><input id="receivers" type="number" inputmode="numeric" min="0" max="200" value="2"></div>
+            <div class="row"><label for="receivers">Clips</label><input id="receivers" type="number" inputmode="numeric" min="0" max="200" value="2"></div>
           </fieldset>
         </form>
 
@@ -79,12 +79,12 @@
           <dl>
             <div><dt>Balizas con XIAO</dt><dd id="cost-xiao"></dd></div>
             <div><dt>Balizas con placa propia</dt><dd id="cost-board"></dd></div>
-            <div><dt>Receptores</dt><dd id="cost-receivers"></dd></div>
+            <div><dt>Clips</dt><dd id="cost-receivers"></dd></div>
             <div><dt>Pilas AAA</dt><dd id="cells"></dd></div>
           </dl>
           <p id="advice" data-xiao="Para esta cantidad cuestan menos las balizas con XIAO. A esa versión aún le falta una caja." data-board="Para esta cantidad cuestan menos las balizas con placa propia." data-none="Añade al menos un letrero."></p>
-          <p id="crowded" class="note" hidden>El receptor recuerda hasta 12 balizas por búsqueda. Si desde un punto se escuchan más, las que sobren pueden perderse.</p>
-          <p class="fine">Estimaciones en pesos mexicanos, sin herramientas, tornillos, placas del receptor ni envío nacional. <a href="parts.html">Ver los precios</a></p>
+          <p id="crowded" class="note" hidden>El clip recuerda hasta 12 balizas por búsqueda. Si desde un punto se escuchan más, las que sobren pueden perderse.</p>
+          <p class="fine">Estimaciones en dólares, a 19.91 MXN por dólar, sin herramientas, tornillos, placas del clip ni envío nacional. <a href="parts.html">Ver los precios</a></p>
         </div>
       </div>
       </div></div>

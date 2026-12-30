@@ -5,7 +5,7 @@ const $ = s => document.querySelector(s);
 const all = s => [...document.querySelectorAll(s)];
 const devices = {
   tag: { name:t("Wall tag","Baliza de pared"), rev:"0.3", anchor:[510,390], model:["lid","pcb","holder","base"],front:["reed","radio","holder","debug"],back:["debug","radio","holder","reed"] },
-  receiver:{ name:t("Receiver clip","Clip receptor"), rev:"0.1", anchor:[629,370],model:["motor","battery","button","controller"],front:["motor","battery","button","power"],back:["motor","power","controller","battery"] }
+  receiver:{ name:t("Clip","Clip"), rev:"0.1", anchor:[629,370],model:["motor","battery","button","controller"],front:["motor","battery","button","power"],back:["motor","power","controller","battery"] }
 };
 // Coordinates in the open 1200 × 750 frame, and on each PCB in a 300 × 625 box.
 // The reverse view identifies matching pads or mounting areas, including the keep-out.
@@ -20,7 +20,7 @@ const parts={
   motor:[t("Motor","Motor"),"1027 · 3 V",t("Solder the motor wires to M+ and M−. Check the fit in the front pocket.","Conecta los cables a M+ y M−. Comprueba que el motor encaje en el hueco frontal."),"receiver-motor","motor",[390,301],[79,181],[215,181]],
   battery:[t("Battery","Batería"),"LiPo 502030 · 250 mAh",t("Use a protected cell. Check polarity with a meter before connecting it to B+ and B−.","Usa una celda protegida. Verifica la polaridad con un multímetro antes de conectarla a B+ y B−."),"receiver-battery","step-close",[753,231],[157,183],[144,180]],
   button:[t("Button","Botón"),"SW2 · Ø 18 mm",t("The printed cap presses SW2. Check that it springs back freely.","La tapa impresa acciona SW2. Comprueba que regrese a su posición sin atascarse."),"receiver-SW2","sw2",[160,530],[143,350]],
-  controller:[t("Controller","Controlador"),"XIAO nRF52840",t("Load the receiver UF2 over USB before soldering the XIAO on the back.","Carga el UF2 del receptor por USB antes de soldar la XIAO en el reverso."),"receiver-U1","controller",[648,475],null,[150,349]],
+  controller:[t("Controller","Controlador"),"XIAO nRF52840",t("Load the clip UF2 over USB before soldering the XIAO on the back.","Carga el UF2 del clip por USB antes de soldar la XIAO en el reverso."),"receiver-U1","controller",[648,475],null,[150,349]],
   power:[t("Power switch","Encendido"),"SW1",t("Check the slider through the side opening before closing the case.","Antes de cerrar la carcasa, comprueba que puedas mover el interruptor lateral."),"receiver-SW1","receiver-board",null,[244,213],[48,224]]
 };
 const travel=$('.travel'), sheet=$('.sheet'), model=$('#model'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -165,9 +165,9 @@ for(const b of all('[data-scene-key]'))b.onclick=()=>{
 };
 for(const a of all('[data-report]')){
   const url=new URL(a.href);
-  const device=a.dataset.report.includes("0.1")?t("Receiver","Receptor")+" 0.1":t("Tag","Baliza")+" 0.3";
+  const device=a.dataset.report.includes("0.1")?"Clip"+" 0.1":t("Tag","Baliza")+" 0.3";
   url.searchParams.set("title",device+' · '+a.dataset.report);
-  url.searchParams.set("body",[device,a.querySelector('small').textContent,location.origin+location.pathname+'#contribute',...t(['Method','Expected result','Observed result','Measurements'],['Método','Resultado esperado','Resultado observado','Mediciones'])].join("\n\n"));
+  url.searchParams.set("body",[device,a.querySelector('small')?.textContent??a.textContent,location.origin+location.pathname+'#contribute',...t(['Method','Expected result','Observed result','Measurements'],['Método','Resultado esperado','Resultado observado','Mediciones'])].join("\n\n"));
   a.href=url;
 }
 

@@ -1,6 +1,6 @@
 title: Open Braille Beacon | {{It vibrates as you get closer||Vibra cuando te acercas}}
 description: {{Build a Bluetooth wall tag and a wearable clip that vibrates faster near the Braille sign you chose. Open PCB files and firmware.||Fabrica una baliza Bluetooth y un clip que vibra más rápido cerca del letrero en braille que elegiste. Placas y firmware abiertos.}}
-scripts: home.js,explore.js
+scripts: home.js,explore.js,find.js,model.js
 ---
 <link rel="stylesheet" href="@/cover.css">
 <section class="showroom" aria-label="{{Devices||Dispositivos}}" data-view="system">
@@ -20,25 +20,46 @@ scripts: home.js,explore.js
       <div data-copy="receiver" aria-hidden="true"><h2>{{One button.||Un solo botón.}}</h2>
         <p>{{No phone. No internet.||Sin teléfono. Sin internet.}}</p>
         <div class="ctas"><a class="pill" href="build.html?device=receiver">{{Build the clip||Armar el clip}}</a><a class="quiet" href="#haptics">{{Try the vibrations||Probar las vibraciones}}</a></div></div>
+      <a class="prototype" href="#status">{{Prototype: we have not built one yet||Prototipo: aún no armamos el primero}}</a>
     </div>
+    <div class="model-tools" role="group" aria-label="{{3D model||Modelo 3D}}" hidden>
+      <span>{{Drag to turn||Arrastra para girar}}</span>
+      <button type="button" data-model="left" aria-label="{{Turn left||Girar a la izquierda}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.6 5.9M4 11l-2.4-2.6M4 11l2.8-2.2"/></svg></button>
+      <button type="button" data-model="right" aria-label="{{Turn right||Girar a la derecha}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.6 5.9M20 11l2.4-2.6M20 11l-2.8-2.2"/></svg></button>
+      <button type="button" data-model="move" aria-pressed="false" aria-label="{{Move instead of turning||Mover en lugar de girar}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></button>
+      <button type="button" data-model="reset">{{Reset||Restablecer}}</button>
+    </div>
+
     <div class="dock">
       <div class="gallery" role="group" aria-label="{{Product views||Vistas del producto}}">
         <button data-scene-key="system" aria-pressed="true">{{Together||Juntos}}</button>
         <button data-scene-key="tag" aria-pressed="false">{{Tag||Baliza}}</button>
         <button data-scene-key="receiver" aria-pressed="false">Clip</button>
       </div>
-      <a class="prototype" href="#status">{{Prototype, not yet tested||Prototipo sin probar aún}}</a>
     </div>
   </div>
 </section>
 
+<section class="band ask" id="why"><div>
+<h2>{{How would someone who couldn't see the sign know where to find it in the first place?||¿Cómo sabría dónde está el letrero alguien que no puede verlo?}}</h2>
+<p>{{Braille only helps once it is under your fingers. Many museums, schools and hospitals have Braille signs, but nothing that leads to them.||El braille solo sirve cuando ya lo tienes bajo los dedos. Muchos museos, escuelas y hospitales tienen letreros en braille, pero nada que lleve hasta ellos.}}</p>
+<p>{{So the sign announces itself. Press the button and the clip listens for seven seconds. If there are tags nearby, it tells you what each one marks. If there are none, it tells you that too.||Por eso el letrero se anuncia. Pulsas el botón y el clip escucha durante siete segundos. Si hay balizas cerca, te dice qué marca cada una. Si no hay ninguna, también te lo dice.}}</p>
+</div></section>
+
+<section class="band" id="how"><div>
+<h2>{{Everything with one button||Todo con un solo botón}}</h2>
+<ul class="gestures" role="list" data-play>
+<li><div class="gesture" aria-hidden="true"><div class="knob tap"></div></div><strong>{{Press||Pulsa}}</strong><span>{{Next tag nearby.||Siguiente baliza cercana.}}</span></li>
+<li><div class="gesture" aria-hidden="true"><div class="knob hold"><svg viewBox="0 0 114 114"><circle pathLength="100" cx="57" cy="57" r="54"/></svg></div></div><strong>{{Hold||Mantén pulsado}}</strong><span>{{Choose it. Hold again to cancel.||La eliges. Repite para cancelar.}}</span></li>
+<li><div class="gesture" aria-hidden="true"><i style="--t:0"></i><i style="--t:900"></i><i style="--t:1500"></i><i style="--t:1900"></i><i style="--t:2150"></i><i style="--t:2350"></i><i style="--t:2520"></i><i style="--t:2680"></i></div><strong>{{Walk||Camina}}</strong><span>{{Faster pulses, stronger signal.||Más rápido, más señal.}}</span></li>
+</ul></div></section>
 <section class="travel" id="inside" aria-label="{{Exploded views||Despiece}}">
   <div class="sheet">
     <div class="mast">
       <h2 id="name">{{Wall tag||Baliza de pared}} <span>Rev. 0.3</span></h2>
-      <div class="seg" role="group" aria-label="{{Device||Dispositivo}}"><button aria-pressed="true" data-device="tag">{{Tag||Baliza}}</button><button data-device="receiver" aria-pressed="false">{{Receiver||Receptor}}</button></div>
+      <div class="seg" role="group" aria-label="{{Device||Dispositivo}}"><button aria-pressed="true" data-device="tag">{{Tag||Baliza}}</button><button data-device="receiver" aria-pressed="false">{{Clip||Clip}}</button></div>
     </div>
-    <div class="views" role="group" aria-label="{{View||Vista}}"><button data-face="model" aria-pressed="true">{{Assembly||Despiece}}</button><button data-face="front" aria-pressed="false">{{PCB front||PCB frontal}}</button><button data-face="back" aria-pressed="false">{{PCB back||PCB posterior}}</button><a href="#how">{{Skip the model||Saltar el modelo}}</a></div>
+    <div class="views" role="group" aria-label="{{View||Vista}}"><button data-face="model" aria-pressed="true">{{Assembly||Despiece}}</button><button data-face="front" aria-pressed="false">{{PCB front||PCB frontal}}</button><button data-face="back" aria-pressed="false">{{PCB back||PCB posterior}}</button><a href="#haptics">{{Skip the model||Saltar el modelo}}</a></div>
     <figure class="drawing">
       <div class="object"><div class="rotor"><img id="model" src="@/assets/spin/tag/scroll-00.webp" alt="{{Wall tag||Baliza de pared}}"></div><svg id="numbered" aria-hidden="true"></svg></div>
       <svg id="lines" aria-hidden="true"></svg>
@@ -47,13 +68,6 @@ scripts: home.js,explore.js
     <div class="control"><span id="hint"></span><div class="meter" aria-hidden="true"><i></i></div><a id="specs" href="hardware.html#tag">{{Full specifications||Especificaciones}}</a><a id="guide" href="build.html">{{Assembly guide||Guía de ensamble}}</a></div>
   </div>
 </section>
-<section class="band" id="how"><div>
-<h2>{{Everything with one button||Todo con un solo botón}}</h2>
-<ul class="gestures" role="list" data-play>
-<li><div class="gesture" aria-hidden="true"><div class="knob tap"></div></div><strong>{{Press||Pulsa}}</strong><span>{{Next tag nearby.||Siguiente baliza cercana.}}</span></li>
-<li><div class="gesture" aria-hidden="true"><div class="knob hold"><svg viewBox="0 0 114 114"><circle pathLength="100" cx="57" cy="57" r="54"/></svg></div></div><strong>{{Hold||Mantén pulsado}}</strong><span>{{Choose it. Hold again to cancel.||La eliges. Repite para cancelar.}}</span></li>
-<li><div class="gesture" aria-hidden="true"><i style="--t:0"></i><i style="--t:900"></i><i style="--t:1500"></i><i style="--t:1900"></i><i style="--t:2150"></i><i style="--t:2350"></i><i style="--t:2520"></i><i style="--t:2680"></i></div><strong>{{Walk||Camina}}</strong><span>{{Faster pulses, stronger signal.||Más rápido, más señal.}}</span></li>
-</ul></div></section>
 
       <section class="section mint" id="haptics" aria-labelledby="haptic-title">
         <div class="inner">
@@ -73,18 +87,35 @@ scripts: home.js,explore.js
                 <li><button type="button" data-pattern="--"><span>{{Elevator||Elevador}}</span><span class="beats" aria-hidden="true"></span><span class="visually-hidden">{{two long||dos largos}}</span></button></li>
                 <li><button type="button" data-pattern="---"><span>{{Stairs||Escaleras}}</span><span class="beats" aria-hidden="true"></span><span class="visually-hidden">{{three long||tres largos}}</span></button></li>
               </ul>
-              <h3 id="walk-label">{{Simulate an approach||Simular un acercamiento}}</h3>
-              <div class="track" id="track" aria-hidden="true"></div>
-              <div class="walk">
-                <input id="walk" type="range" min="0" max="3" step="1" value="0" aria-labelledby="walk-label" data-zones="{{Far, one pulse every 2.2 seconds|Medium, one pulse per second|Near, two pulses per second|Very close, three groups of three||Lejos, un pulso cada 2.2 segundos|Medio, un pulso por segundo|Cerca, dos pulsos por segundo|Muy cerca, tres grupos de tres}}">
-                <output id="walk-zone" for="walk"></output>
-                <button id="walk-play" class="button" type="button" data-stop="{{Stop||Detener}}">{{Start||Empezar}}</button>
-              </div>
             </div>
           </div>
           <p class="signal-note">{{The signal does not show exact distance, direction or obstacles.||La señal no indica distancia exacta, dirección ni obstáculos.}}</p>
         </div>
       </section>
+
+<section class="find" id="find" aria-labelledby="find-title">
+  <div class="find-stage" id="find-stage">
+    <img class="find-sign" src="@/assets/wall.webp" width="1672" height="940" loading="lazy" alt="">
+    <div class="find-waves" aria-hidden="true"></div>
+    <div class="find-clip" aria-hidden="true"><div class="knob"></div></div>
+    <div class="find-intro">
+      <h2 id="find-title">{{There is a sign hidden here.||Aquí hay un letrero escondido.}}</h2>
+      <p>{{Move around. The pulse speeds up as you get closer, with the same rhythm as the clip.||Muévete. El pulso se acelera al acercarte, con el mismo ritmo que el clip.}}</p>
+      <button class="pill" type="button" data-find="start">{{Look for it||Buscarlo}}</button>
+    </div>
+    <div class="find-end" hidden>
+      <h2 tabindex="-1" data-found="{{You found it.||Lo encontraste.}}" data-shown="{{It was here.||Estaba aquí.}}">{{You found it.||Lo encontraste.}}</h2>
+      <p>{{That is what we want the clip to do on a real wall.||Eso queremos que haga el clip en una pared de verdad.}}</p>
+      <div class="ctas"><button class="pill" type="button" data-find="start">{{Hide it again||Esconderlo otra vez}}</button><a class="quiet" href="#contribute">{{Help us test it||Ayúdanos a probarlo}}</a></div>
+    </div>
+  </div>
+  <div class="find-bar" hidden>
+    <p><strong id="find-zone" role="status"></strong><span>{{Move, tap or use the arrow keys.||Muévete, toca o usa las flechas.}}</span></p>
+    <button type="button" data-find="sound" aria-pressed="true">{{Sound||Sonido}}</button>
+    <button type="button" data-find="show">{{Show me||Mostrar}}</button>
+    <button type="button" data-find="exit">{{Leave||Salir}}</button>
+  </div>
+</section>
 
 <section class="band soft" id="make"><div>
 <h2>{{Make your own||Fabrica el tuyo}}</h2>
@@ -94,10 +125,24 @@ scripts: home.js,explore.js
 </div>
 <nav class="more" aria-label="{{More tools||Más herramientas}}"><a href="build.html#firmware">{{Download firmware||Descargar firmware}}</a><a href="@/setup.html">{{Set up a device||Configurar un dispositivo}}</a><a href="plan.html">{{Plan a building||Planificar un edificio}}</a><a href="%REPO%">GitHub</a></nav>
 </div></section>
+<section class="band soft choices" id="decisions"><div>
+<h2>{{Why it is the way it is||Por qué es así}}</h2>
+<dl>
+<div><dt>{{It follows one tag at a time||Sigue una sola baliza}}</dt><dd>{{A building can have dozens. If they all buzzed, none would help. The clip ignores every tag except the one you chose.||Un edificio puede tener decenas. Si todas avisaran, ninguna ayudaría. El clip ignora las demás hasta que terminas.}}</dd></div>
+<div><dt>{{It says how close, never which way||Dice qué tan cerca, nunca hacia dónde}}</dt><dd>{{Bluetooth strength gives a rough idea of distance. It cannot tell direction, so we do not pretend it does.||La fuerza del Bluetooth da una idea aproximada de la distancia. No indica la dirección, y no fingimos que lo haga.}}</dd></div>
+<div><dt>{{One button you can read||Un botón que se lee}}</dt><dd>{{It is 18 mm wide with a raised Braille cell, so your finger finds it. A short tap never cancels a search by accident.||Mide 18 mm y lleva una celda braille en relieve para encontrarlo con el dedo. Un toque corto nunca cancela la búsqueda por accidente.}}</dd></div>
+<div><dt>{{AAA batteries in the tag||Pilas AAA en la baliza}}</dt><dd>{{The first version used a coin cell. AAA batteries hold about five times more energy, are sold everywhere and avoid the danger of a child swallowing a coin cell.||La primera versión usaba una pila de botón. Las AAA guardan unas cinco veces más energía, se venden en todas partes y evitan el peligro de que un niño se trague una pila de botón.}}</dd></div>
+<div><dt>{{It warns you before you set off||Avisa antes de salir}}</dt><dd>{{If the clip is low on battery, it tells you when you start a search instead of dying halfway.||Si al clip le queda poca batería, te lo dice al empezar la búsqueda. Así no se apaga a medio camino.}}</dd></div>
+<div><dt>{{Rounded, and still printable at home||Redondeado, y se imprime en casa}}</dt><dd>{{The curve starts steep enough to print without supports. The clip prints on its side so it does not split when it bends.||La curva arranca con el ángulo justo para imprimirse sin soportes. La pinza se imprime de lado para que no se parta al doblarse.}}</dd></div>
+</dl>
+<p class="sub">{{These are our reasons. We have not tested them with people yet. If one seems wrong, tell us.||Son nuestras razones. Aún no las hemos probado con personas. Si alguna te parece equivocada, dínoslo.}}</p>
+<div class="more"><a href="%REPO%/issues/new" data-report="Design · 0.3">{{Question a decision||Cuestionar una decisión}}</a><a href="hardware.html">{{Specifications||Especificaciones}}</a></div>
+</div></section>
+
 <section class="band open" id="status">
 <h2>{{Open hardware for finding Braille signs||Hardware abierto para encontrar letreros en braille}}</h2>
 <p>{{Open Braille Beacon is a wall tag and a clip you can build. We publish the boards, the cases and the firmware so you can study them, make them and improve them.||Open Braille Beacon es una baliza y un clip que puedes fabricar. Publicamos las placas, las carcasas y el firmware para que los estudies, los armes y los mejores.}}</p>
-<img src="@/assets/open-hardware.webp" width="2400" height="1200" loading="lazy" alt="{{The tag board and the receiver board lying on a grey surface||La placa de la baliza y la del receptor sobre una superficie gris}}">
+<img src="@/assets/open-hardware.webp" width="2400" height="1200" loading="lazy" alt="{{The tag board and the clip board lying on a grey surface||La placa de la baliza y la del clip sobre una superficie gris}}">
 <h2>{{It's in your hands now.||Ahora está en tus manos.}}</h2>
 <p>{{We designed the boards and tested the firmware in a simulator. We have not built the first unit yet.||Diseñamos las placas y probamos el firmware en un simulador. Aún no hemos armado la primera unidad.}}</p>
 <p>{{Build it. Measure it. Tell us what fails. If you read Braille, tell us whether it helps you.||Ármalo. Mídelo. Dinos qué falla. Si lees braille, cuéntanos si te ayuda.}}</p>

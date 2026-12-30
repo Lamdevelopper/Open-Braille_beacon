@@ -47,11 +47,11 @@ export const TAG_BOM = [
 // Piezas externas a la PCB. `qty` es por baliza; `fixed` se cuenta una vez por lote.
 export const EXTERNAL_ITEMS = [
   { id: "ext:aaa", qty: 2, fixed: 0, minPack: 1, badge: { en: "AAA", es: "AAA" }, name: { en: "AAA batteries", es: "Pilas AAA" },
-    spec: { en: "Alkaline or NiMH · 2 per beacon", es: "Alcalinas o NiMH · 2 por baliza" }, priceMxn: null, source: null },
+    spec: { en: "Alkaline or NiMH · 2 per tag", es: "Alcalinas o NiMH · 2 por baliza" }, priceMxn: null, source: null },
   { id: "ext:case", qty: 1, fixed: 0, minPack: 1, badge: { en: "Case", es: "Caja" }, name: { en: "Printed case", es: "Caja impresa" },
     spec: { en: "35 × 87 × 21.6 mm · PETG", es: "35 × 87 × 21.6 mm · PETG" }, priceMxn: 6, source: "https://uelectronics.com/producto/petg-high-speed-1kg-1-75mm-filamento-kingroon/" },
   { id: "ext:screws", qty: 2, fixed: 0, minPack: 1, badge: { en: "M2", es: "M2" }, name: { en: "Case screws", es: "Tornillos de la caja" },
-    spec: { en: "M2 × 10 countersunk · 2 per beacon", es: "M2 × 10 avellanados · 2 por baliza" }, priceMxn: null, source: null },
+    spec: { en: "M2 × 10 countersunk · 2 per tag", es: "M2 × 10 avellanados · 2 por baliza" }, priceMxn: null, source: null },
   { id: "ext:magnet", qty: 1, fixed: 0, minPack: 1, badge: { en: "Magnet", es: "Imán" }, name: { en: "Neodymium magnet", es: "Imán de neodimio" },
     spec: { en: "Triggers SW1 from outside the case.", es: "Activa SW1 desde fuera de la caja." }, priceMxn: null, source: null },
   { id: "ext:programmer", qty: 0, fixed: 1, minPack: 1, reusable: true, badge: { en: "SWD", es: "SWD" }, name: { en: "SWD programming setup", es: "Equipo para programar por SWD" },
@@ -59,6 +59,10 @@ export const EXTERNAL_ITEMS = [
   { id: "ext:soldering", qty: 0, fixed: 1, minPack: 1, reusable: true, routes: ["smt", "manual"], badge: { en: "Iron", es: "Cautín" }, name: { en: "Soldering kit", es: "Equipo de soldadura" },
     spec: { en: "Iron, solder, flux, cutters and tweezers.", es: "Cautín, estaño, flux, cortadores y pinzas." }, priceMxn: null, source: "https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/web/pages/build.html#tag" },
 ];
+
+/** Las tiendas de referencia cobran en pesos. El sitio muestra dólares con este cambio del 29 de diciembre de 2026. */
+export const MXN_PER_USD = 19.91;
+export const pesosToUsd = (pesos) => (pesos === null ? null : Math.round((pesos / MXN_PER_USD) * 100) / 100);
 
 export const FACTORY_LABELS = {
   full: { en: "PCB fabrication and full assembly · 12 references", es: "Fabricación de PCB y montaje completo · 12 referencias" },
@@ -93,39 +97,50 @@ export function defaultQuote(route = "full") {
   const parts = {};
   for (const item of EXTERNAL_ITEMS) {
     if (!item.routes || item.routes.includes(routeId)) {
-      parts[item.id] = { owned: false, unitPrice: item.priceMxn, currency: "MXN", minPack: item.minPack };
+      parts[item.id] = { owned: false, unitPrice: pesosToUsd(item.priceMxn), currency: "USD", minPack: item.minPack };
     }
   }
   for (const part of TAG_BOM) {
     if (responsibility(part.ref, routeId) === "home") {
-      parts[`part:${part.ref}`] = { owned: false, unitPrice: part.priceMxn, currency: "MXN", minPack: 1 };
+      parts[`part:${part.ref}`] = { owned: false, unitPrice: pesosToUsd(part.priceMxn), currency: "USD", minPack: 1 };
     }
   }
   return {
     route: routeId,
     qty: 1,
     quotedOn: null,
-    rate: 19.91,
-    factory: { amount: null, currency: "MXN", scope: "lot" },
-    shipping: { amount: null, currency: "MXN", included: false },
-    taxes: { amount: null, currency: "MXN", included: false },
-    materialsLot: { amount: null, currency: "MXN" },
+    rate: MXN_PER_USD,
+    factory: { amount: null, currency: "USD", scope: "lot" },
+    shipping: { amount: null, currency: "USD", included: false },
+    taxes: { amount: null, currency: "USD", included: false },
+    materialsLot: { amount: null, currency: "USD" },
     parts,
   };
 }
 
-/** Ejemplo explícitamente ficticio de la especificación: 5 balizas SMT a 20 MXN/USD. */
+/** Ejemplo explícitamente ficticio de la especificación: 5 balizas SMT. */
 export function exampleQuote() {
   const quote = defaultQuote("smt");
   quote.qty = 5;
   quote.quotedOn = "2026-12-29";
-  quote.rate = 20;
   quote.factory = { amount: 40, currency: "USD", scope: "lot" };
-  quote.shipping = { amount: 150, currency: "MXN", included: false };
-  quote.taxes = { amount: 100, currency: "MXN", included: false };
-  quote.materialsLot = { amount: 200, currency: "MXN" };
+  quote.shipping = { amount: 7.5, currency: "USD", included: false };
+  quote.taxes = { amount: 5, currency: "USD", included: false };
+  quote.materialsLot = { amount: 10, currency: "USD" };
   quote.parts["ext:programmer"].owned = true;
   quote.parts["ext:magnet"].owned = true;
   quote.parts["ext:soldering"].owned = true;
   return quote;
+}
+
+/** Pasa a dólares un importe guardado en pesos que la persona nunca editó. Lo que escribió se respeta. */
+export function refreshCurrency(saved, base, field, pesos = null) {
+  const untouched = saved[field] === null || saved[field] === undefined || saved[field] === pesos;
+  return saved.currency === "MXN" && untouched ? { ...saved, currency: base.currency, [field]: base[field] } : saved;
+}
+
+/** Precio original en pesos de una fila de la cotización, por su clave. */
+export function originalPesos(key) {
+  const row = EXTERNAL_ITEMS.find((item) => item.id === key) ?? TAG_BOM.find((part) => "part:" + part.ref === key);
+  return row?.priceMxn ?? null;
 }

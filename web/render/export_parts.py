@@ -62,15 +62,15 @@ def tag_parts():
     save("tag-backplate", build_backplate())
     save("tag-cover", build_top_cover())
     z = d.PCB_TOP + d.PARTS_H - 5.25
-    for i, (x, flip) in enumerate(((9.05, 1), (21.75, -1))):
+    # Geometría canónica de ambas celdas: la tapa positiva mira a +Y (antena).
+    # La polaridad de cada bahía se aplica al montar en scene.load_tag_cells.
+    for i, x in enumerate((9.05, 21.75)):
         # 44.5 mm cell with its positive cap
         cell = cq.Workplane("XZ", origin=(0, 0, 0)).circle(5.2).extrude(43.4).edges().fillet(0.5)
         cap = cq.Workplane("XZ", origin=(0, 0.8, 0)).circle(1.9).extrude(1.2).edges(">Y").fillet(0.3)
         ring = cq.Workplane("XZ", origin=(0, 0.02, 0)).circle(5.23).extrude(9)
         for name, part in ((f"tag-cell{i}", cell), (f"tag-cell{i}-cap", cap), (f"tag-cell{i}-band", ring.cut(cq.Workplane("XZ", origin=(0, 1, 0)).circle(5.19).extrude(12)))):
             part = part.translate((0, 43.4 / 2, 0))
-            if flip < 0:
-                part = part.rotate((0, 0, 0), (0, 0, 1), 180)
             save(name, part.translate((x, 56.55 - 22.25, z)))
     screws = [screw(x, y, d.HEAD_Z, d.SCREW_LEN, 1) for x, y in d.SCREWS]
     save("tag-screws", screws[0].union(screws[1]))

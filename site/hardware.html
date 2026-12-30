@@ -2,15 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Boards and specs | Open Braille Beacon</title>
-    <meta name="description" content="Circuit boards, sizes, range and power of the wall tag and the receiver clip.">
+    <meta name="description" content="Circuit boards, sizes, range and power of the wall tag and the clip.">
     <meta name="theme-color" content="#111111">
     <link rel="canonical" href="https://openbraillesystem.org/hardware.html">
     <link rel="alternate" hreflang="en" href="https://openbraillesystem.org/hardware.html">
     <link rel="alternate" hreflang="es" href="https://openbraillesystem.org/es/hardware.html">
     <meta property="og:title" content="Boards and specs | Open Braille Beacon">
-    <meta property="og:description" content="Circuit boards, sizes, range and power of the wall tag and the receiver clip.">
+    <meta property="og:description" content="Circuit boards, sizes, range and power of the wall tag and the clip.">
     <meta property="og:image" content="https://openbraillesystem.org/assets/og.jpg">
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,23 +39,23 @@
         <div class="words" data-reveal>
           <h1>Boards and specs</h1>
         </div>
-          <img src="assets/boards.webp" width="1600" height="1200" alt="The tag board with two batteries and the receiver board, floating over black." data-reveal style="--i:1">
+          <img src="assets/boards.webp" width="1600" height="1200" alt="The tag board with two batteries and the clip board, floating over black." data-reveal style="--i:1">
       </div></header>
 
       <div class="section"><div class="inner">
       <section class="device" aria-labelledby="rx">
         <div class="device-views">
-          <div class="turner" data-turner="assets/spin/receiver/turn-"><canvas width="960" height="720" role="img" aria-label="The receiver clip in 3D. Drag to turn it."></canvas><input type="range" min="0" max="35" step="1" value="0" aria-label="Turn"></div>
+          <div class="turner" data-turner="assets/spin/receiver/turn-"><canvas width="960" height="720" role="img" aria-label="The clip in 3D. Drag to turn it."></canvas><input type="range" min="0" max="35" step="1" value="0" aria-label="Turn"></div>
           <div class="boards">
-          <figure><img src="assets/receiver-board-front.webp" width="1200" height="1500" alt="Front of the receiver board: button in the center, power switch on the right edge, and four pads at the top for the motor and the battery."><figcaption>Front</figcaption></figure>
-          <figure><img src="assets/receiver-board-back.webp" width="1200" height="1500" alt="Back of the receiver board, with the XIAO nRF52840 soldered flat and its USB-C port at the edge."><figcaption>Back</figcaption></figure>
+          <figure><img src="assets/receiver-board-front.webp" width="1200" height="1500" alt="Front of the clip board: button in the center, power switch on the right edge, and four pads at the top for the motor and the battery."><figcaption>Front</figcaption></figure>
+          <figure><img src="assets/receiver-board-back.webp" width="1200" height="1500" alt="Back of the clip board, with the XIAO nRF52840 soldered flat and its USB-C port at the edge."><figcaption>Back</figcaption></figure>
         </div></div>
         <div class="stack">
-          <h2 id="rx">Receiver clip 0.1</h2>
+          <h2 id="rx">Clip 0.1</h2>
           <p>The XIAO brings Bluetooth, USB-C and the battery charger, so the board only adds a button, a switch and the motor driver.</p>
           <dl class="specs">
             <div><dt>Computer</dt><dd>Seeed XIAO nRF52840</dd></div>
-            <div><dt>Case</dt><dd>30 × 64 × 17 mm, 28 mm thick with the clip</dd></div>
+            <div><dt>Case</dt><dd>30 × 64 × 17 mm, 28 mm thick with the belt clip</dd></div>
             <div><dt>Button</dt><dd>18 mm, with a raised Braille cell</dd></div>
             <div><dt>Battery</dt><dd>LiPo, 250 mAh. Charges by USB-C in 5 to 6 hours</dd></div>
             <div><dt>Battery life</dt><dd>Not measured. It turns itself off after 10 minutes without use</dd></div>
@@ -74,7 +74,7 @@
         </div></div>
         <div class="stack">
           <h2 id="tag">Wall tag 0.3</h2>
-          <p>It sends a short signal and sleeps the rest of the time. When a receiver is guiding someone to it, it sends four per second.</p>
+          <p>It sends a short signal and sleeps the rest of the time. When a clip is guiding someone to it, it sends four per second.</p>
           <dl class="specs">
             <div><dt>Bluetooth module</dt><dd>Raytac MDBT42Q (nRF52832)</dd></div>
             <div><dt>Case</dt><dd>35 × 87 × 22 mm</dd></div>
@@ -101,7 +101,7 @@
             <tr><td>Far</td><td>One pulse every 2.2 seconds</td><td>Until the signal is lost</td></tr>
           </tbody>
         </table></div>
-        <details><summary>How it is calculated</summary><p>The receiver compares the signal with the level expected at 1 m, −62 dBm. The rhythm changes when the signal is 2, 12 and 22 dB weaker. The distances assume that the signal fades with an exponent of 2 (open space) or 3 (many obstacles). The limits live in <code>guide.h</code> and will change after the first real test.</p></details>
+        <details><summary>How it is calculated</summary><p>The clip compares the signal with the level expected at 1 m, −62 dBm. The rhythm changes when the signal is 2, 12 and 22 dB weaker. The distances assume that the signal fades with an exponent of 2 (open space) or 3 (many obstacles). The limits live in <code>guide.h</code> and will change after the first real test.</p></details>
         <p class="actions"><a class="button" href="build.html#prototype">Help measure it</a></p>
       </div></section>
 

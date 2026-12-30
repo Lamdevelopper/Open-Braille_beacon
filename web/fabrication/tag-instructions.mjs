@@ -23,8 +23,8 @@ export function packagingReadmeEs(mode, source, refs, version) {
 | ${code("gerbers/")} | Nueve capas Gerber y el diario del trabajo. Dos archivos Excellon: perforaciones metalizadas y no metalizadas. |
 | ${code("bom.csv")} | Lista de materiales separada por punto y coma para las referencias indicadas abajo. |
 | ${code("positions.csv")} | Archivo de posiciones de KiCad en milímetros, solo cuando la fábrica coloca componentes. |
-| ${code("assembly-top.pdf")} | Vista superior ampliada con referencias, contorno de fabricación y courtyard. |
-| ${code("assembly-back.pdf")} | Vista posterior reflejada para revisar serigrafía y orientación. |
+| ${code("assembly-top.pdf")} | Vista superior a escala 1:1 con referencias, contorno de fabricación y courtyard. |
+| ${code("assembly-back.pdf")} | Vista posterior reflejada, a escala 1:1, para revisar serigrafía y orientación. |
 
 La placa mide 30 × 82 mm, tiene dos capas de cobre y usa FR4 de 1,6 mm. Cualquier acabado sirve. La zona de antena del borde superior debe quedar libre de cobre por ambas caras. Revisa la vista previa Gerber y la lista de colocación con el proveedor antes de pagar. Esta es una revisión de diseño: no se ha montado ni probado una unidad física.
 
@@ -60,8 +60,8 @@ export function packagingReadme(mode, source, refs, version) {
 | ${code("gerbers/")} | Nine Gerber layers and the Gerber job file. Two Excellon drill files: plated and non-plated. |
 | ${code("bom.csv")} | Semicolon-separated BOM for the components listed below. |
 | ${code("positions.csv")} | KiCad centroid file in millimetres, only when components are placed at the factory. |
-| ${code("assembly-top.pdf")} | Enlarged top view with reference designators, fab outlines and courtyard. |
-| ${code("assembly-back.pdf")} | Mirrored back view for checking silkscreen and orientation. |
+| ${code("assembly-top.pdf")} | Top view at 1:1 scale with reference designators, fab outlines and courtyard. |
+| ${code("assembly-back.pdf")} | Mirrored back view at 1:1 scale for checking silkscreen and orientation. |
 
 The board is 30 × 82 mm, two copper layers, 1.6 mm FR4. Any finish is acceptable. Keep the antenna area at the top edge clear of copper on both sides. Check the Gerber preview and placement list with the supplier before paying. This is a design revision; no physical board has been assembled or tested.
 

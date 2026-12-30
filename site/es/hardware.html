@@ -2,15 +2,15 @@
 <html lang="es">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Placas y especificaciones | Open Braille Beacon</title>
-    <meta name="description" content="Placas, medidas, alcance y energía de la baliza de pared y del clip receptor.">
+    <meta name="description" content="Placas, medidas, alcance y energía de la baliza de pared y del clip.">
     <meta name="theme-color" content="#111111">
     <link rel="canonical" href="https://openbraillesystem.org/es/hardware.html">
     <link rel="alternate" hreflang="en" href="https://openbraillesystem.org/hardware.html">
     <link rel="alternate" hreflang="es" href="https://openbraillesystem.org/es/hardware.html">
     <meta property="og:title" content="Placas y especificaciones | Open Braille Beacon">
-    <meta property="og:description" content="Placas, medidas, alcance y energía de la baliza de pared y del clip receptor.">
+    <meta property="og:description" content="Placas, medidas, alcance y energía de la baliza de pared y del clip.">
     <meta property="og:image" content="https://openbraillesystem.org/assets/og.jpg">
     <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
     <link rel="preload" href="../assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,23 +39,23 @@
         <div class="words" data-reveal>
           <h1>Placas y especificaciones</h1>
         </div>
-          <img src="../assets/boards.webp" width="1600" height="1200" alt="La placa de la baliza con dos pilas y la placa del receptor, flotando sobre negro." data-reveal style="--i:1">
+          <img src="../assets/boards.webp" width="1600" height="1200" alt="La placa de la baliza con dos pilas y la placa del clip, flotando sobre negro." data-reveal style="--i:1">
       </div></header>
 
       <div class="section"><div class="inner">
       <section class="device" aria-labelledby="rx">
         <div class="device-views">
-          <div class="turner" data-turner="../assets/spin/receiver/turn-"><canvas width="960" height="720" role="img" aria-label="El clip receptor en 3D. Arrastra para girarlo."></canvas><input type="range" min="0" max="35" step="1" value="0" aria-label="Girar"></div>
+          <div class="turner" data-turner="../assets/spin/receiver/turn-"><canvas width="960" height="720" role="img" aria-label="El clip en 3D. Arrastra para girarlo."></canvas><input type="range" min="0" max="35" step="1" value="0" aria-label="Girar"></div>
           <div class="boards">
-          <figure><img src="../assets/receiver-board-front.webp" width="1200" height="1500" alt="Frente de la placa del receptor: botón al centro, interruptor en el borde derecho y cuatro contactos arriba para el motor y la batería."><figcaption>Frente</figcaption></figure>
-          <figure><img src="../assets/receiver-board-back.webp" width="1200" height="1500" alt="Parte de atrás de la placa del receptor, con la XIAO nRF52840 soldada plana y su puerto USB-C en el borde."><figcaption>Atrás</figcaption></figure>
+          <figure><img src="../assets/receiver-board-front.webp" width="1200" height="1500" alt="Frente de la placa del clip: botón al centro, interruptor en el borde derecho y cuatro contactos arriba para el motor y la batería."><figcaption>Frente</figcaption></figure>
+          <figure><img src="../assets/receiver-board-back.webp" width="1200" height="1500" alt="Parte de atrás de la placa del clip, con la XIAO nRF52840 soldada plana y su puerto USB-C en el borde."><figcaption>Atrás</figcaption></figure>
         </div></div>
         <div class="stack">
-          <h2 id="rx">Clip receptor 0.1</h2>
+          <h2 id="rx">Clip 0.1</h2>
           <p>La XIAO trae el Bluetooth, el USB-C y el cargador, así que la placa solo añade un botón, un interruptor y el control del motor.</p>
           <dl class="specs">
             <div><dt>Computadora</dt><dd>Seeed XIAO nRF52840</dd></div>
-            <div><dt>Caja</dt><dd>30 × 64 × 17 mm, 28 mm de grosor con el clip</dd></div>
+            <div><dt>Caja</dt><dd>30 × 64 × 17 mm, 28 mm de grosor con la pinza</dd></div>
             <div><dt>Botón</dt><dd>18 mm, con una celda braille en relieve</dd></div>
             <div><dt>Batería</dt><dd>LiPo de 250 mAh. Se carga por USB-C en 5 a 6 horas</dd></div>
             <div><dt>Autonomía</dt><dd>Sin medir. Se apaga solo tras 10 minutos sin uso</dd></div>
@@ -67,14 +67,14 @@
 
       <section class="device" aria-labelledby="tag">
         <div class="device-views">
-          <div class="turner" data-turner="../assets/spin/tag/turn-"><canvas width="960" height="720" role="img" aria-label="El tag de pared en 3D. Arrastra para girarlo."></canvas><input type="range" min="0" max="35" step="1" value="0" aria-label="Girar"></div>
+          <div class="turner" data-turner="../assets/spin/tag/turn-"><canvas width="960" height="720" role="img" aria-label="La baliza de pared en 3D. Arrastra para girarlo."></canvas><input type="range" min="0" max="35" step="1" value="0" aria-label="Girar"></div>
           <div class="boards">
           <figure><img src="../assets/tag-board-front.webp" width="675" height="1500" alt="Frente de la placa de la baliza: módulo Bluetooth arriba y portapilas para dos AAA abajo."><figcaption>Frente</figcaption></figure>
           <figure><img src="../assets/tag-board-back.webp" width="675" height="1500" alt="Parte de atrás de la placa de la baliza, sin componentes."><figcaption>Atrás</figcaption></figure>
         </div></div>
         <div class="stack">
           <h2 id="tag">Baliza de pared 0.3</h2>
-          <p>Envía una señal corta y duerme el resto del tiempo. Cuando un receptor guía a alguien hacia él, envía cuatro por segundo.</p>
+          <p>Envía una señal corta y duerme el resto del tiempo. Cuando un clip guía a alguien hacia ella, envía cuatro por segundo.</p>
           <dl class="specs">
             <div><dt>Módulo Bluetooth</dt><dd>Raytac MDBT42Q (nRF52832)</dd></div>
             <div><dt>Caja</dt><dd>35 × 87 × 22 mm</dd></div>
@@ -101,7 +101,7 @@
             <tr><td>Lejos</td><td>Un pulso cada 2.2 segundos</td><td>Hasta que se pierde la señal</td></tr>
           </tbody>
         </table></div>
-        <details><summary>Cómo se calcula</summary><p>El receptor compara la señal con el nivel esperado a 1 m, −62 dBm. El ritmo cambia cuando la señal es 2, 12 y 22 dB más débil. Las distancias suponen que la señal se debilita con un exponente de 2 (espacio abierto) o 3 (muchos obstáculos). Los límites están en <code>guide.h</code> y cambiarán tras la primera prueba real.</p></details>
+        <details><summary>Cómo se calcula</summary><p>El clip compara la señal con el nivel esperado a 1 m, −62 dBm. El ritmo cambia cuando la señal es 2, 12 y 22 dB más débil. Las distancias suponen que la señal se debilita con un exponente de 2 (espacio abierto) o 3 (muchos obstáculos). Los límites están en <code>guide.h</code> y cambiarán tras la primera prueba real.</p></details>
         <p class="actions"><a class="button" href="build.html#prototype">Ayuda a medirlo</a></p>
       </div></section>
 

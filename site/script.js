@@ -4,7 +4,9 @@
   const toggle = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".primary-nav");
 
-  const line = () => header?.classList.toggle("is-scrolled", scrollY > 8);
+  // The bar stays clear while a dark opening picture is behind it
+  const opening = document.querySelector(".showroom, .page-hardware .page-head");
+  const line = () => header?.classList.toggle("is-scrolled", !opening || opening.getBoundingClientRect().bottom < 40);
   line();
   addEventListener("scroll", line, { passive: true });
 

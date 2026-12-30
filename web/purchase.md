@@ -22,7 +22,7 @@ acciones peso medio.
   referencia, nombre, especificación, cantidad necesaria, suministrador e importe.
   El montaje completo sigue presentando la cobertura como prevista: la fábrica debe
   confirmar las 12 piezas porque el CPL original no contiene BT1 ni SW1.
-- Escribir cotizaciones editables de fábrica, por lote o por placa, en MXN o USD.
+- Escribir cotizaciones editables de fábrica, por lote o por placa, en USD o MXN. Los totales siempre se muestran en USD.
   El tipo de cambio se edita y los cálculos de impuestos son importes explícitos.
 - Marcar piezas que ya se tienen, respetar el mínimo de compra y contar una sola
   vez herramientas reutilizables. Un precio vacío aparece como «Por cotizar».
@@ -31,13 +31,15 @@ acciones peso medio.
 - Descargar el paquete de fabricación y abrir la guía con la misma modalidad desde
   el resumen. Las opciones de imprimir y descargar CSV están en el panel de
   cotización. El ejemplo de cinco balizas usa valores ficticios (40 USD de fábrica,
-  20 MXN/USD y 200 MXN de piezas): da 1 250 MXN de lote y 250 MXN por baliza.
+  10 de piezas, 7.50 de envío y 5 de impuestos): da 62.50 USD de lote y 12.50 USD por baliza.
 - Consultar el intercambio, la fecha, los impuestos, los mínimos de compra y las
   explicaciones sin alargar la vista inicial. Están dentro de `<details>`.
 
 El resumen muestra el costo por baliza, el total del lote, la cantidad editable y
-las cotizaciones pendientes. Si falta algún precio, el costo por baliza dice
-«Por cotizar» y las filas afectadas también. En móvil el resumen se convierte en
+las cotizaciones pendientes. Si falta algún precio, el costo por baliza muestra el
+estimado del planificador (`tagCost` en `site/planner-math.js`) con «≈» y la
+etiqueta «estimado». Ese importe no entra en el subtotal ni incluye el montaje de
+fábrica. Las filas sin precio siguen diciendo «Por cotizar». En móvil el resumen se convierte en
 una barra inferior fija y el contenido reserva espacio para no quedar tapado.
 
 ## Movimiento y accesibilidad
@@ -80,10 +82,10 @@ La cotización se guarda solo en `localStorage`, bajo `obb-purchase-v2`:
     "smt": {
       "route": "smt", "qty": 5, "rate": 20, "quotedOn": "2026-12-29",
       "factory": { "amount": 40, "currency": "USD", "scope": "lot" },
-      "shipping": { "amount": 150, "currency": "MXN", "included": false },
-      "taxes": { "amount": 100, "currency": "MXN", "included": false },
-      "materialsLot": { "amount": 200, "currency": "MXN" },
-      "parts": { "part:SW1": { "owned": false, "unitPrice": 6, "currency": "MXN", "minPack": 1 } }
+      "shipping": { "amount": 7.5, "currency": "USD", "included": false },
+      "taxes": { "amount": 5, "currency": "USD", "included": false },
+      "materialsLot": { "amount": 10, "currency": "USD" },
+      "parts": { "part:SW1": { "owned": false, "unitPrice": 0.3, "currency": "USD", "minPack": 1 } }
     }
   }
 }
@@ -134,7 +136,7 @@ modalidad y debe actualizarse cuando cambie la revisión de la placa.
 - En Chromium a 1366 × 768 se revisaron visualmente portada, lista y receptor: el
   resumen de 550 px cabe completo con sus dos acciones y la lista comienza en el
   primer pantallazo. A 390 × 844 se revisaron portada y filas: no hay desbordamiento
-  horizontal y la barra inferior mide unos 178 px.
+  horizontal y la barra inferior mide unos 216 px, con 240 px reservados al final del pie de página.
 - La prueba de movimiento comprobó que SW1 y las demás filas usan transformación
   al cambiar a SMT, que una segunda ruta a mitad de animación se interrumpe y
   termina estable, y que con movimiento reducido solo animan opacidad. También
@@ -143,3 +145,7 @@ modalidad y debe actualizarse cuando cambie la revisión de la placa.
   consola.
 - El navegador representa cálculos locales con los valores escritos. No confirma
   precios de un proveedor ni la aceptación de las 12 piezas por la fábrica.
+
+## Moneda
+
+Los precios de referencia vienen de tiendas mexicanas y se guardan en pesos en parts.json y en priceMxn. MXN_PER_USD, en purchase-data.js, los convierte a dólares para las listas, la calculadora y el planificador. Al actualizar precios, cambia también esa constante, la fecha de parts.html y el cambio citado en plan.html. Una cotización guardada en pesos conserva los importes que escribió la persona. Los valores que no editó pasan a dólares.

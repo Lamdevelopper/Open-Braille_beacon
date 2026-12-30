@@ -1,77 +1,66 @@
-# Guía de ensamblaje y firmware
+# Guía de ensamblaje Open Braille Beacon
 
-La página \`build.html\` reúne el recorrido que va de elegir una placa a la primera prueba de banco. Sustituye la antigua guía centrada en protoboard por dos fichas de dispositivo: baliza Raytac rev. 0.3 y receptor XIAO rev. 0.1.
+\`build.html\` presenta la fabricación como acciones cortas, una por pantalla, con una vista de ensamblaje animada, una bandeja de piezas y herramientas, una comprobación y un desplegable «Más detalle». El formato iFixit equivalente reutiliza exactamente las mismas acciones en una lista vertical.
 
-## Cómo editarla
+## Fuentes y diseño
 
-- \`web/pages/build.html\` es la fuente bilingüe. El generador \`web/build.mjs\` escribe \`site/build.html\` y \`site/es/build.html\`; no se editan esas dos salidas a mano.
-- \`site/tutorial.css\` contiene todos los estilos bajo \`.page-build\`. La tipografía principal se hereda de la hoja global para conservar Inter; los números, nombres de archivo y etiquetas técnicas usan la pila monoespaciada del sistema.
-- \`site/tutorial.js\` mejora la página sin ocultar el contenido base. También exporta funciones puras para sus pruebas: análisis de URL, resolución de firmware, resumen de progreso y borrador de GitHub.
-- Las instrucciones de la baliza salen de \`hardware/tag/README.md\`, su BOM y sus notas de firmware. Las del receptor salen de \`hardware/receiver/README.md\`, la BOM y el firmware. Antes de cambiar un valor eléctrico, un orden de montaje o una advertencia hay que actualizar esas fuentes y la página.
+- \`web/pages/build.html\`: fuente bilingüe generada mediante \`{{English||Español}}\`. \`node web/build.mjs\` escribe \`site/build.html\` y \`site/es/build.html\`; esas dos salidas no se editan a mano.
+- \`site/tutorial.css\`: todos los estilos están bajo \`.page-build\` y \`.tut-\`. La tipografía se hereda de \`design.css\` (Figtree); este archivo no declara fuentes externas. Fondo blanco y gris \`#f5f5f7\`, texto \`#1d1d1f\` y \`#58585a\`, un acento verde \`#126048\`. Los avisos son texto llano con un icono ámbar pequeño.
+- \`site/tutorial.js\`: contiene funciones puras exportadas para pruebas y la mejora progresiva del navegador. El contenido base sigue en el HTML.
+- \`site/assets/assembly/manifest.json\`: sequencias de 24 WebP RGBA de 1200×900 producidas por el render CAD. Los archivos no se editan aquí.
+- \`site/assets/tutorial/previews/\`: pares \`<id>-first.webp\` y \`<id>-seated.webp\` recortados por la unión de transparencia de los cuadros 00 y 23, con 12 px de margen. Se usan como vista previa, cartel de la guía y dos imágenes estáticas con movimiento reducido.
+- \`site/assets/tutorial/parts/\`: recortes transparentes de piezas a 128×128 usados en las bandejas. Los de baliza salen de los cuadros CAD; los del receptor, de renders aislados del CAD nuevo.
+- \`site/assets/tag-board-front.webp\`, \`tag-board-smd.webp\` y \`tag-board-bare.webp\`: vistas frontales con el mismo encuadre para placa completa, placa con 10 SMD sin SW1/BT1 y PCB desnuda.
 
-## Estado y alcance de las operaciones
+Al añadir o cambiar una secuencia hay que actualizar su entrada en el manifest, regenerar su par de previews y añadir su rectángulo de unión a \`FRAME_BOUNDS\` en \`tutorial.js\`. Si un id nuevo no está en \`FRAME_BOUNDS\`, \`measureUnion()\` calcula el recorte al cargarlo; mientras tanto se muestra el cuadro completo. Si falta el id o el manifest, la acción conserva su imagen o diagrama estático de respaldo.
 
-La baliza tiene siete operaciones y el receptor cinco. Las instrucciones distinguen lo comprobado en KiCad, lo ejecutado en Renode y lo que sigue pendiente en una unidad física. No hay todavía una placa montada, una medición de consumo real ni una prueba de alcance. Las fotos de montaje son renders del CAD o de KiCad y así se identifican.
+## Acciones y rutas
 
-La baliza ofrece tres rutas:
+Hay 26 acciones: 14 de baliza y 12 de receptor.
 
-- \`full\`: pide una placa completamente soldada. El sitio valida que la cotización mencione las 12 referencias; la persona programa el módulo, coloca dos AAA y cierra la caja.
-- \`smt\`: la fábrica monta las 10 referencias SMD y la persona suelda SW1 y BT1 en ese orden, con recorte final de terminales a 1,5 mm.
-- \`manual\`: PCB desnuda y soldadura de las 12 referencias en casa. Los pasos indican el orden y enlazan el plano de ensamble.
-
-El receptor tiene una guía breve: programar y probar la XIAO antes de soldarla, montar el frente y la controladora, conectar motor y batería con las advertencias de polaridad, cerrar el clip y comprobar la vibración. Los pasos aún no muestran una animación 3D de su ensamble; usan los renders existentes.
-
-### Enlaces profundos y anclas
-
-\`build.html?device=tag&route=smt&view=steps&step=solder\` abre una operación concreta. También se aceptan los fragmentos de las operaciones:
-
-| Parte | Operaciones y referencias |
+| Dispositivo y ruta | Acciones |
 | --- | --- |
-| Baliza | \`#step-check\`, \`#step-receive\`, \`#step-solder\`, \`#step-flash\`, \`#step-power\`, \`#step-case\`, \`#step-test\` |
-| Receptor | \`#step-load\`, \`#step-board\`, \`#step-motor\`, \`#step-close\`, \`#step-receiver-check\` |
-| Firmas de componente | \`#pcb\`, \`#reed\`, \`#bt1\`, \`#swd\`, \`#enclosure\`, \`#controller\`, \`#receiver-board\`, \`#sw2\`, \`#motor\`, \`#receiver-enclosure\` |
-| Paneles | \`#firmware\`, \`#collaborate\`, \`#report\` |
+| Baliza completa (\`full\`) | 11 |
+| Baliza con montaje superficial (\`smt\`) | 13: añade SW1 y BT1 |
+| Baliza manual (\`manual\`) | 14: añade soldadura SMD, SW1 y BT1 |
+| Receptor (\`full\`) | 12 |
 
-Un enlace con \`#step-…\` o con \`step=\` hace scroll a la operación tras actualizar la ruta y cargar la fuente. Un ancla distinta, como \`#firmware\`, tiene prioridad y conserva su destino. El cambio de idioma conserva dispositivo, ruta, formato, paso y firmware.
+Las vistas estáticas también respetan la ruta. «Revisa la placa recibida», «Pide la placa», la previsión inicial y «Suelda las diez piezas SMD» usan la placa completa, la placa SMD o la PCB desnuda según corresponda. La vista SWD es un acercamiento al frente real de la placa (675×1500) con los cinco pads J1 en su orden de arriba abajo: DIO, CLK, RST, 3 V y GND. Las coordenadas se derivaron del \`atp\` de J1 y de los textos de serigrafía de \`obb-tag.kicad_pcb\`: J1 está en (124.5, 56) mm y el origen de la placa en (100, 50). La imagen frontal no está espejada; la vista trasera sí. RST queda libre porque el cableado de primera carga no lo usa. Los anillos de M+/M− y B+/B− del receptor usan las posiciones de los pads del render frontal.
 
-## Formatos y progreso
+La orientación de BT1 está documentada en la acción de pilas y en el diagrama de huella de respaldo: con la antena arriba, la celda izquierda lleva + abajo y − arriba; la derecha lleva + arriba y − abajo. La imagen antigua de pilas no se usa como respaldo.
 
-- **Guía completa**: muestra todas las operaciones de la ruta, con índice de salto en la barra de controles.
-- **Paso a paso**: muestra una operación cada vez, con Anterior, Siguiente y selector de operación. Al llegar a la operación de programación se abre el panel de firmware, porque forma parte de esa operación. En las demás se muestra cerrado y se puede abrir con «Mostrar firmware».
-- **Imprimir**: oculta menú, controles, formularios y contenido de la otra placa; revela las operaciones de la ruta aunque se estuviera viendo una sola. Conserva textos y enlaces en monocromo.
+## Paso a paso, guía, progreso y gestos
 
-El progreso y el último paso por ruta se guardan solo en \`localStorage\`, con la clave \`obb-tutorial-progress-v1\`, bajo \`tag:full\`, \`tag:smt\`, \`tag:manual\` o \`receiver:full\`. Guía completa y Paso a paso comparten las marcas. No se envía ningún dato al servidor.
+El formato predeterminado es Paso a paso. Muestra una sola acción en \`calc(100svh - 52px)\`, con cabecera de 58 px, barra inferior de 64 px y la vista 3D centrada sobre una bandeja horizontal. En móvil los selectores de placa y ruta sustituyen a los segmentos de escritorio y la bandeja se desplaza horizontalmente sin partir nombres.
 
-## Descargas de fabricación y firmware
+- **Animación:** al abrir una acción se descargan y decodifican solo la secuencia actual y la siguiente. El cuadro 00 se muestra como vista previa mientras tanto; en cuanto se decodifica se pinta el primer cuadro en canvas y, al terminar todos, se reproduce una vez (2,1 s). El modelo se dibuja recortado a la unión de los cuadros 00 y 23, en el área que termina encima de los controles. El control de reproducción ocupa su propia franja inferior dentro de la vista y nunca tapa la pieza.
+- **Repetir y arrastrar:** el botón circular reinicia la reproducción. El deslizador manda sobre los cuadros; cualquier arrastre o tecla cancela la reproducción automática de inmediato y deja el cuadro elegido. La reproducción no bloquea controles. La solicitud anterior se descarta si cambias de acción.
+- **Movimiento reducido:** \`prefers-reduced-motion: reduce\` y la clase \`.tut-reduce\` muestran dos stills, separado y montado, sin canvas ni reproducción ni descarga de secuencia.
+- **Guía completa:** las mismas acciones aparecen como lista numerada vertical, imagen a la izquierda y texto a la derecha. Usa los carteles recortados; no reproduce animaciones. En escritorio los elementos de bandeja conservan su ancho natural y se envuelven entre sí; en móvil la fila se desplaza.
+- **Navegación:** Anterior y Siguiente cambian de acción con una entrada direccional de 230 ms; las flechas izquierda/derecha del teclado hacen lo mismo salvo que el foco esté en un campo, control deslizante o diálogo. En táctil, un arrastre horizontal sigue un poco al dedo y cambia de acción al superar 56 px.
+- **Progreso:** la casilla de cada acción guarda su estado bajo \`obb-tutorial-progress-v1\` con alcance \`tag:full\`, \`tag:smt\`, \`tag:manual\` o \`receiver:full\`. La barra inferior construye un segmento por acción elegible; cada comprobación rellena el suyo con transición. «Reiniciar progreso» borra el alcance actual.
+- **Imprimir guía:** disponible en Guía completa. Oculta menús, bandeja, controles y diálogos; todas las acciones de la ruta se imprimen en lista con su imagen. Antes de imprimir se restaura la vista a guía y después se devuelve el formato elegido.
 
-El selector de firmware consulta \`site/firmware/latest.json\` y resuelve solo el campo de la placa elegida: \`tagFull\`, \`tagUpdate\`, \`receiver\` o \`tagXiao\`. Comprueba que el nombre sea un archivo plano y seguro. Si falta el campo, el JSON falla o el archivo no es válido, muestra la incidencia y enlaza el repositorio; no elige otro firmware. Los botones también actualizan los nombres de los comandos de ejemplo.
+## Enlaces y estado de URL
 
-Los enlaces a fabricación usan \`site/fabrication/full.zip\`, \`smt.zip\` y \`manual.zip\`. Cada ZIP identifica la ruta y contiene gerbers, taladros, BOM, posiciones cuando corresponde, planos y notas. Los planos de ensamble del ZIP están ampliados a 1,9× para leerlos. Para comprobar medidas se enlaza \`site/fabrication/tag-1to1.pdf\`, impreso al 100 % sin ajuste a página. Los enlaces de piezas llevan dispositivo, ruta y, para la baliza, \`#BT1\`.
+\`build.html\` sin parámetros abre Paso a paso, baliza completa. Los parámetros \`device=tag|receiver\`, \`route=full|smt|manual\`, \`view=guide|steps\`, \`step=<action-id>\` y \`fw=<tipo>\` son opcionales y se validan contra listas permitidas. Al cambiar de idioma se conservan todos.
 
-## Colaboración por GitHub
+Las anclas antiguas siguen funcionando: \`#step-check\`, \`#step-receive\`, \`#step-solder\`, \`#step-flash\`, \`#step-power\`, \`#step-case\`, \`#step-test\`, \`#step-load\`, \`#step-board\`, \`#step-motor\`, \`#step-close\` y \`#step-receiver-check\`. Cada grupo abre su primera acción elegible; en ruta completa, \`step-solder\` cae en \`tag-order\`. Las anclas de componentes \`#pcb\`, \`#reed\`, \`#bt1\`, \`#swd\`, \`#enclosure\`, \`#controller\`, \`#receiver-board\`, \`#sw2\`, \`#motor\` y \`#receiver-enclosure\` abren la acción que contiene la pieza; \`#bt1\` en ruta completa abre la inspección. La URL canónica usa el id de la acción.
 
-\`#report\` es un compositor local de issues. No existe formulario ni buzón de correo. La persona elige una operación o una de las cuatro tareas pendientes y completa:
+## Firmware y colaboración
 
-- qué intentaba hacer;
-- qué ocurrió o encontró;
-- condiciones de entorno y firmware instalado;
-- mediciones, si las hay;
-- cómo compartir fotos o registros.
+«Firmware» abre un diálogo nativo. Resuelve el nombre solo desde \`site/firmware/latest.json\`, valida que sea un archivo plano y muestra un error con enlace al repositorio si falta o es inválido; nunca sustituye por otra placa. Incluye \`tagFull\` (.hex, primera carga SWD), \`tagUpdate\` (.bin), \`receiver\` (.uf2) y \`tagXiao\` (.uf2 de prueba). Los botones de descarga del terminal de la acción usan el mismo archivo resuelto.
 
-La vista previa es el texto Markdown exacto que se abrirá en un borrador editable de GitHub. El botón Copiar plantilla usa el portapapeles con alternativa para navegadores sin permiso. El contexto automático incluye dispositivo, revisión, ruta, archivo seleccionado en la guía, tipo de informe y operación. El usuario debe retirar precios privados, datos personales y ubicaciones antes de publicar; las casillas finales se dejan para que confirme esos controles. \`githubIssueUrl\` y \`githubSearchUrl\` solo construyen URLs del repositorio configurado y nunca envían una petición por sí solas.
+«Colaborar» abre otro diálogo con cuatro tareas pendientes y el compositor de reportes. El compositor no envía ni guarda nada: arma un borrador Markdown con dispositivo, revisión, ruta, archivo de firmware seleccionado, operación o tarea y los campos escritos. «Abrir borrador en GitHub» navega a un issue editable; «Copiar plantilla» usa el portapapeles; «Buscar similares» abre una búsqueda del repositorio. La persona debe revisar y quitar precios privados, datos personales y ubicaciones antes de publicarlo. Solo se reciben reportes mediante GitHub Issues.
 
-Las cuatro tareas cubren un hueco de cada momento del proyecto: huella de BT1 antes de comprar, primer montaje físico, consumo y alcance en banco, y uso acompañado con personas ciegas o con baja visión. No presentan un resultado como validado: explican qué medir, con qué condiciones y cómo compartirlo.
+Los enlaces \`#firmware\`, \`#collaborate\` y \`#report\` abren el diálogo correspondiente, también al cargar la página o desde la cabecera del sitio.
 
-## Accesibilidad y pruebas
-
-La página base incluye todo el texto y los enlaces aunque falle JavaScript. Los controles usan botones con estado \`aria-pressed\`, campos con etiquetas, un estado de progreso con \`role="progressbar"\`, mensajes \`aria-live\`, foco visible y regiones de impresión. Las preferencias de movimiento reducido desactivan el desplazamiento suave y las transiciones. En móvil los controles se apilan dentro del ancho de la ventana y el panel de firmware se colapsa cuando no pertenece a la operación actual.
-
-Pruebas automáticas:
+## Pruebas y estado
 
 \`\`\`powershell
 node web/build.mjs
 node --test "tests/web/*.test.mjs"
 \`\`\`
 
-\`tests/web/tutorial.test.mjs\` cubre opciones de URL, valores inválidos, resolución exacta del manifiesto, ausencias, porcentaje de progreso, borradores en ambos idiomas, codificación de URLs y presencia de las dos guías con identificadores únicos. En navegador se verificaron con Playwright los enlaces profundos, los dos formatos, la persistencia por ruta, el regreso a la ruta al cambiar de idioma, los formatos de impresión, móvil sin desbordamiento y la inclusión de la ruta elegida en el borrador. Estas comprobaciones validan el sitio; no son mediciones del hardware.
+\`tests/web/tutorial.test.mjs\` cubre estado de URL y valores inválidos, resolución exacta de firmware, composición de issues, 26 acciones, ids únicos, anclas profundas, rutas visuales, iconos, previews de las 12 secuencias, herencia de Figtree, movimiento reducido y foco de color. Las pruebas de navegador se ejecutaron con Playwright a 1366×768 y 390×844 en ambos dispositivos y rutas: ajuste sin desbordamiento, flechas, swipe táctil, reproducción, Repetir, deslizador, modo reducido, persistencia de comprobaciones, cambio de idioma, enlaces profundos, guía, diálogos y borrador. Ninguna prueba del sitio es una medición del hardware: las placas siguen pendientes de montaje y banco físicos.
 

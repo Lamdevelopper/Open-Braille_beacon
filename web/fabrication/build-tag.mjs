@@ -122,7 +122,7 @@ export function buildTagFabrication(outDir) {
     validateExports({ bomAll, positionsAll, positionsSmd }, source);
     for (const side of ["top", "back"]) {
       kicad("pcb", "export", "pdf", "--layers", DRAW_LAYERS[side].join(","), ...(side === "back" ? ["--mirror"] : []),
-        "--mode-single", "--scale", "1.9", "--black-and-white", "--output", join(stagedWork, "assembly-" + side + ".pdf"), boardPath);
+        "--mode-single", "--scale", "1", "--black-and-white", "--output", join(stagedWork, "assembly-" + side + ".pdf"), boardPath);
     }
     kicad("pcb", "export", "pdf", "--layers", PRINT_LAYERS.join(","), "--mode-single", "--scale", "1",
       "--black-and-white", "--output", join(stagedWork, "tag-1to1.pdf"), boardPath);

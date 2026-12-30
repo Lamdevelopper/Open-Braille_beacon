@@ -3,7 +3,7 @@ import { batteryLife, countTags, receiverCost, tagCost } from "./planner-math.js
 const $ = (id) => document.getElementById(id);
 const es = document.documentElement.lang === "es";
 const number = (n, digits = 0) => n.toLocaleString(es ? "es-MX" : "en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
-const pesos = (n) => `$${number(Math.round(n / 10) * 10)}`;
+const dollars = (n) => `$${number(Math.round(n))} USD`;
 const FIELDS = ["floors", "exits", "info", "stairs", "elevators", "doors", "signs", "receivers"];
 const KEY = "obb-planner";
 
@@ -85,11 +85,11 @@ function update() {
 
   $("tags").textContent = number(total);
   build(values, perFloor);
-  $("cost-xiao").textContent = pesos(cost.xiao);
-  $("cost-board").textContent = pesos(cost.board);
+  $("cost-xiao").textContent = dollars(cost.xiao);
+  $("cost-board").textContent = dollars(cost.board);
   $("cost-xiao").classList.toggle("best", total > 0 && cheaper === "xiao");
   $("cost-board").classList.toggle("best", total > 0 && cheaper === "board");
-  $("cost-receivers").textContent = pesos(receiverCost(values.receivers));
+  $("cost-receivers").textContent = dollars(receiverCost(values.receivers));
   $("cells").textContent = number(total * 2);
   $("advice").textContent = $("advice").dataset[total ? cheaper : "none"];
   $("crowded").hidden = perFloor <= 12;

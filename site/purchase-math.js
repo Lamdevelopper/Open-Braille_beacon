@@ -4,7 +4,8 @@ import { EXTERNAL_ITEMS, TAG_BOM, normalizeRoute, responsibility, rulesFor } fro
 
 const finite = (value) => value !== null && value !== "" && Number.isFinite(Number(value)) && Number(value) >= 0;
 const amount = (value) => (finite(value) ? Number(value) : null);
-const rateFor = (currency, rate) => (currency === "USD" ? Number(rate) || 0 : 1);
+// Todos los totales se calculan en USD. `rate` son los pesos por dólar.
+const rateFor = (currency, rate) => (currency === "MXN" ? (Number(rate) > 0 ? 1 / Number(rate) : 0) : 1);
 
 function rowCost(row, rate, batch, perUnit) {
   const entry = row.quote ?? {};
@@ -49,7 +50,7 @@ export function purchaseRows(route, batch = 1) {
   return { route: routeId, batch: safeBatch, components, external };
 }
 
-/** Calcula el desembolso del lote y el costo unitario; los importes en USD usan `rate`. */
+/** Calcula el desembolso del lote y el costo unitario; el resultado está en USD y los importes en MXN usan `rate`. */
 export function calculateQuote(input) {
   const route = normalizeRoute(input.route);
   const batch = Math.max(1, Math.floor(Number(input.qty) || 1));
@@ -84,8 +85,8 @@ export function calculateQuote(input) {
   const total = (factoryTotal ?? 0) + materialsTotal + shipping.amount + taxes.amount;
   return {
     route, batch, rate, rules: rulesFor(route), factoryComponents, checklist,
-    factory: { label: { en: "Factory quote", es: "Cotización de fábrica" }, pending: factoryAmount === null, amount: factoryTotal ?? 0, entered: factoryAmount, currency: input.factory?.currency ?? "MXN", scope: input.factory?.scope ?? "lot" },
-    materials: { total: materialsTotal, pending: materialsPending, fromLot: useMaterialsLot, detailTotal, entered: materialsOverride, currency: input.materialsLot?.currency ?? "MXN" },
+    factory: { label: { en: "Factory quote", es: "Cotización de fábrica" }, pending: factoryAmount === null, amount: factoryTotal ?? 0, entered: factoryAmount, currency: input.factory?.currency ?? "USD", scope: input.factory?.scope ?? "lot" },
+    materials: { total: materialsTotal, pending: materialsPending, fromLot: useMaterialsLot, detailTotal, entered: materialsOverride, currency: input.materialsLot?.currency ?? "USD" },
     shipping, taxes, pendingCount, complete: pendingCount === 0, total, perUnit: pendingCount === 0 ? total / batch : null,
   };
 }
@@ -100,7 +101,7 @@ export function quoteCsv(quote, lang = "en", computed = calculateQuote(quote)) {
   const name = (value) => (lang === "es" ? value?.es : value?.en) ?? "";
   const headers = lang === "es"
     ? ["Referencia", "Pieza", "Valor", "Fabricante", "MPN", "Cantidad por baliza", "Necesarias en el lote", "Mínimo de compra", "Comprar", "Responsable", "Precio unitario", "Moneda", "Estado", "Fuente"]
-    : ["Reference", "Part", "Value", "Manufacturer", "MPN", "Qty per beacon", "Needed in batch", "Pack minimum", "Buy", "Responsibility", "Unit price", "Currency", "Status", "Source"];
+    : ["Reference", "Part", "Value", "Manufacturer", "MPN", "Qty per tag", "Needed in batch", "Pack minimum", "Buy", "Responsibility", "Unit price", "Currency", "Status", "Source"];
   const lines = [headers];
   for (const row of computed.checklist) {
     const stored = quote.parts?.[row.key] ?? {};
@@ -116,7 +117,7 @@ export function quoteCsv(quote, lang = "en", computed = calculateQuote(quote)) {
     const mpn = row.mpn ?? "";
     const perUnit = row.kind === "component" ? 1 : row.fixed ? 0 : row.qty;
     const unitPrice = stored.unitPrice === null || stored.unitPrice === undefined ? "" : stored.unitPrice;
-    const currency = unitPrice === "" ? "" : (stored.currency ?? "MXN");
+    const currency = unitPrice === "" ? "" : (stored.currency ?? "USD");
     lines.push([row.ref ?? "", name(row.name), description, manufacturer, mpn, perUnit, row.needed, stored.minPack ?? row.minPack ?? 1, row.billable, row.responsibility, unitPrice, currency, status, row.source ?? ""]);
   }
   for (const row of computed.factoryComponents) {

@@ -237,6 +237,29 @@ def load_receiver(src, m):
     return parts
 
 
+def load_tag_cells(src, m):
+    """Dos AAA en su orientación eléctrica real, opuestas entre sí.
+
+    Silkscreen y footprints de BT1 en la PCB: la bahía izquierda (x=9.05) es
+    GND y lleva el signo menos junto a la antena; su positivo va abajo. La
+    derecha (x=21.75) es /VBAT, con el signo más junto a la antena. Los STL se
+    exportan con la tapa positiva hacia +Y, así que sólo giramos la izquierda.
+    """
+    p = Path(src) / "parts"
+    cells = []
+    for i, x in enumerate((9.05, 21.75)):
+        turn = Matrix.Identity(4)
+        if i == 0:
+            centre = Vector((x, 34.3, 0)) * MM
+            turn = Matrix.Translation(centre) @ Matrix.Rotation(math.pi, 4, "Z") @ Matrix.Translation(-centre)
+        cells += [
+            stl(p, f"tag-cell{i}", m["cell"], rotate=turn),
+            stl(p, f"tag-cell{i}-cap", m["steel"], rotate=turn),
+            stl(p, f"tag-cell{i}-band", m["band"], rotate=turn),
+        ]
+    return group("cells", cells)
+
+
 def load_tag(src, m):
     p = Path(src) / "parts"
     pcb_z = 4.5
@@ -246,14 +269,11 @@ def load_tag(src, m):
         bpy.data.objects.remove(o)
     at = (15, 74, pcb_z + 1.6)
     module = [stl(p, "raytac-board", m["mask"], at), stl(p, "raytac-shield", m["steel"], at), stl(p, "raytac-antenna", m["ceramic"], at)]
-    cells = []
-    for i in (0, 1):
-        cells += [stl(p, f"tag-cell{i}", m["cell"]), stl(p, f"tag-cell{i}-cap", m["steel"]), stl(p, f"tag-cell{i}-band", m["band"])]
     return {
         "cover": group("cover", [stl(p, "tag-cover", m["white"])]),
         "backplate": group("backplate", [stl(p, "tag-backplate", m["white"])]),
         "board": group("board", [o for g in board.values() for o in g] + module),
-        "cells": group("cells", cells),
+        "cells": load_tag_cells(src, m),
         "screws": group("screws", [stl(p, "tag-screws", m["steel"])]),
     }
 

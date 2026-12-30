@@ -1,7 +1,9 @@
 // Estimates for the building planner. Prices: hardware/lista-de-compras.md, 29 December 2026.
-const USD = 19.91; // MXN
+import { MXN_PER_USD } from "./purchase-data.js";
+
+// Shop prices are in pesos. Every result is in US dollars.
 const IMPORT_TAX = 1.335; // estimate for couriers from China, not confirmed
-const RECEIVER = 248 + 64 + 15 + 48 + 6; // XIAO, battery, motor, small parts, filament
+const RECEIVER = (248 + 64 + 15 + 48 + 6) / MXN_PER_USD; // XIAO, battery, motor, small parts, filament
 
 export function countTags({ floors, exits, info, stairs, elevators, doors, signs }) {
   const perFloor = stairs + elevators + doors + signs;
@@ -11,9 +13,9 @@ export function countTags({ floors, exits, info, stairs, elevators, doors, signs
 export function tagCost(n) {
   if (!n) return { xiao: 0, board: 0 };
   const xiao = n >= 25 ? 199.89 : n >= 10 ? 229.56 : 248;
-  const parts = (n >= 10 ? 6.41 : 9.47) * USD * IMPORT_TAX;
+  const parts = (n >= 10 ? 6.11 : 7.01) * IMPORT_TAX + 6 / MXN_PER_USD; // imported parts, plus a reed switch bought locally
   // The own board pays shipping (30 USD) and a programmer (160 MXN) once
-  return { xiao: n * (xiao + 20), board: n * parts + 30 * USD + 160 };
+  return { xiao: (n * (xiao + 20)) / MXN_PER_USD, board: n * parts + 30 + 160 / MXN_PER_USD };
 }
 
 export const receiverCost = (n) => n * RECEIVER;

@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Building planner | Open Braille Beacon</title>
     <meta name="description" content="Work out how many wall tags a building needs, what they cost and how long the batteries last.">
     <meta name="theme-color" content="#111111">
@@ -68,7 +68,7 @@
           </fieldset>
           <fieldset>
             <legend>To lend to visitors</legend>
-            <div class="row"><label for="receivers">Receiver clips</label><input id="receivers" type="number" inputmode="numeric" min="0" max="200" value="2"></div>
+            <div class="row"><label for="receivers">Clips</label><input id="receivers" type="number" inputmode="numeric" min="0" max="200" value="2"></div>
           </fieldset>
         </form>
 
@@ -79,12 +79,12 @@
           <dl>
             <div><dt>Tags with a XIAO</dt><dd id="cost-xiao"></dd></div>
             <div><dt>Tags with their own board</dt><dd id="cost-board"></dd></div>
-            <div><dt>Receivers</dt><dd id="cost-receivers"></dd></div>
+            <div><dt>Clips</dt><dd id="cost-receivers"></dd></div>
             <div><dt>AAA batteries</dt><dd id="cells"></dd></div>
           </dl>
           <p id="advice" data-xiao="For this amount, tags with a XIAO cost less. That version still needs a case." data-board="For this amount, tags with their own board cost less." data-none="Add at least one sign."></p>
-          <p id="crowded" class="note" hidden>The receiver remembers up to 12 tags per search. If more can be heard from one spot, the extra ones may be missed.</p>
-          <p class="fine">Estimates in Mexican pesos, without tools, screws, receiver boards or local shipping. <a href="parts.html">See the prices</a></p>
+          <p id="crowded" class="note" hidden>The clip remembers up to 12 tags per search. If more can be heard from one spot, the extra ones may be missed.</p>
+          <p class="fine">Estimates in US dollars at 19.91 MXN per dollar, without tools, screws, clip boards or local shipping. <a href="parts.html">See the prices</a></p>
         </div>
       </div>
       </div></div>

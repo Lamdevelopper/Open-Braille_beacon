@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { calculateQuote, purchaseRows, quoteCsv, tutorialUrl } from "../../site/purchase-math.js";
-import { defaultQuote, exampleQuote, TAG_BOM } from "../../site/purchase-data.js";
+import { defaultQuote, exampleQuote, originalPesos, refreshCurrency, TAG_BOM } from "../../site/purchase-data.js";
 test("BOM 0.3 matches placement split", () => {
  assert.equal(TAG_BOM.length, 12);
  for (const route of ["full","smt","manual"]) {
@@ -12,11 +12,11 @@ test("BOM 0.3 matches placement split", () => {
   assert.equal(rows.components.filter(r=>r.responsibility==="home").length, 12-count);
  }
 });
-test("fictional five-beacon SMT quote gives 1250 and 250", () => {
+test("fictional five-beacon SMT quote gives 62.50 and 12.50 USD", () => {
  const result = calculateQuote(exampleQuote());
  assert.equal(result.complete, true);
- assert.equal(result.total, 1250);
- assert.equal(result.perUnit, 250);
+ assert.equal(result.total, 62.5);
+ assert.equal(result.perUnit, 12.5);
  assert.equal(result.pendingCount, 0);
 });
 test("a fresh quote exposes missing prices instead of inventing totals", () => {
@@ -29,7 +29,7 @@ test("factory per-unit scope, exchange rate and included services", () => {
  const q=defaultQuote("full"); q.qty=3; q.rate=20; q.factory={amount:10,currency:"USD",scope:"unit",included:false}; q.shipping={amount:999,currency:"MXN",included:true}; q.taxes={amount:10,currency:"USD",included:false}; q.materialsLot={amount:50,currency:"MXN"};
  q.parts["ext:programmer"].owned=true; q.parts["ext:aaa"].owned=true; q.parts["ext:case"].owned=true; q.parts["ext:screws"].owned=true; q.parts["ext:magnet"].owned=true;
  const r=calculateQuote(q);
- assert.equal(r.factory.amount,600); assert.equal(r.taxes.amount,200); assert.equal(r.shipping.amount,0); assert.equal(r.total,850); assert.equal(r.perUnit,850/3);
+ assert.equal(r.factory.amount,30); assert.equal(r.taxes.amount,10); assert.equal(r.shipping.amount,0); assert.equal(r.total,42.5); assert.equal(r.perUnit,42.5/3);
 });
 test("pack minimum changes bought amount without changing needed amount", () => {
  const q=defaultQuote("manual"); q.qty=5; q.materialsLot.amount=null;
@@ -68,4 +68,11 @@ test("configurator keeps quote controls folded and visible summary complete", ()
    assert.match(html, new RegExp('<details id="' + id + '" class="obb-disclosure">'));
   }
  }
+});
+test("saved peso quotes keep typed amounts and refresh untouched defaults", () => {
+ const base=defaultQuote("smt").parts["part:SW1"];
+ assert.equal(base.currency,"USD"); assert.equal(base.unitPrice,0.3);
+ const old=(unitPrice)=>refreshCurrency({owned:true,unitPrice,currency:"MXN",minPack:1},base,"unitPrice",originalPesos("part:SW1"));
+ assert.deepEqual(old(6),{owned:true,unitPrice:0.3,currency:"USD",minPack:1});
+ assert.deepEqual(old(9),{owned:true,unitPrice:9,currency:"MXN",minPack:1});
 });

@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Elige cómo fabricarla | Open Braille Beacon</title>
     <meta name="description" content="Elige una modalidad de fabricación, revisa las 12 piezas de la baliza y calcula un lote con cotizaciones editables.">
     <meta name="theme-color" content="#111111">
@@ -43,11 +43,11 @@
       <p class="obb-intro">Tres formas de recibir la baliza 0.3.</p>
       <div class="obb-route-options" role="group" aria-label="Modalidad de fabricación">
         <button class="obb-route-option" type="button" data-route-choice="full" aria-pressed="true">
-          <span class="obb-route-copy"><strong>Montaje completo</strong><span>Fábrica suelda 12 piezas. Tú no compras componentes.</span></span>
+          <span class="obb-route-copy"><strong>Montaje completo</strong><span>La fábrica suelda 12 piezas. Tú no compras componentes.</span></span>
           <span class="obb-route-check" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m5 10.3 3.1 3.1L15 6.7"/></svg></span>
         </button>
         <button class="obb-route-option" type="button" data-route-choice="smt" aria-pressed="false">
-          <span class="obb-route-copy"><strong>Montaje superficial (SMT)</strong><span>Fábrica suelda 10. Sueldas y compras 2: SW1 y BT1.</span></span>
+          <span class="obb-route-copy"><strong>Montaje superficial (SMT)</strong><span>La fábrica suelda 10. Sueldas y compras 2: SW1 y BT1.</span></span>
           <span class="obb-route-check" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m5 10.3 3.1 3.1L15 6.7"/></svg></span>
         </button>
         <button class="obb-route-option" type="button" data-route-choice="manual" aria-pressed="false">
@@ -61,12 +61,12 @@
       <figure class="obb-summary-media"><img src="../assets/tag-board-front.webp" width="900" height="900" alt="Cara superior de la placa de la baliza 0.3."></figure>
       <div class="obb-summary-head"><h2 id="summary-title">Baliza 0.3</h2><span>30 × 82 mm</span></div>
       <div class="obb-summary-price">
-        <div class="obb-unit-price"><span>Por baliza</span><div class="obb-number-wrap"><output id="quote-unit">—</output></div></div>
-        <div class="obb-batch-price"><span>Total del lote</span><div class="obb-number-wrap"><output id="quote-total" aria-live="polite">$0 MXN</output></div></div>
+        <div class="obb-unit-price"><span id="quote-unit-label">Por baliza</span><div class="obb-number-wrap"><output id="quote-unit">—</output></div></div>
+        <div class="obb-batch-price"><span id="quote-total-label">Total del lote</span><div class="obb-number-wrap"><output id="quote-total" aria-live="polite">$0 USD</output></div></div>
       </div>
       <p class="obb-summary-state" id="quote-state" role="status"></p>
       <div class="obb-quantity-row"><span id="qty-label">Balizas</span><div class="obb-stepper"><button type="button" data-qty-step="-1" aria-label="Una baliza menos"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><input id="quote-qty" type="number" min="1" max="500" step="1" inputmode="numeric" value="1" aria-labelledby="qty-label"><button type="button" data-qty-step="1" aria-label="Una baliza más"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg></button></div></div>
-      <p class="obb-confirm">La fábrica debe confirmar las 12 piezas.</p>
+      <p class="obb-confirm"><a href="index.html#status">Prototipo: aún no armamos el primero</a> La fábrica debe confirmar las 12 piezas.</p>
       <div class="obb-summary-actions">
         <a class="button obb-download" data-route-download href="../fabrication/full.zip" download><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0 3.5-3.5M10 12 6.5 8.5M4 15.5h12"/></svg><span>Descargar paquete</span></a>
         <a class="button button-quiet" data-route-build href="build.html?device=tag&amp;route=full&amp;mode=guide"><span>Guía de ensamblaje</span></a>
@@ -100,13 +100,13 @@
       <summary><span>Editar cotización</span><small>Fábrica, envío e impuestos</small></summary>
       <div class="obb-disclosure-body obb-quote-body">
         <div class="obb-quote-toolbar"><button class="button button-quiet" type="button" id="quote-example">Probar ejemplo de 5 balizas</button><button class="obb-link-button" type="button" id="quote-reset">Restablecer esta ruta</button><button class="obb-link-button" type="button" id="quote-print">Imprimir lista</button><button class="obb-link-button" type="button" id="quote-csv">Descargar CSV</button></div>
-        <p class="obb-example-note" id="example-note" hidden>Ejemplo de cálculo: 5 balizas con montaje SMT, 40 USD por el lote de fábrica y 20 MXN por USD. Estos valores prueban la aritmética y no son una oferta de un proveedor.</p>
+        <p class="obb-example-note" id="example-note" hidden>Ejemplo de cálculo: 5 balizas con montaje SMT, con 40 USD por el lote de fábrica. Estos valores prueban la aritmética y no son una oferta de un proveedor.</p>
         <fieldset class="obb-fieldgroup">
           <legend>Cotización de fábrica</legend>
           <p class="obb-card-hint" data-factory-label>Fabricación de PCB y montaje completo · 12 referencias</p>
           <div class="obb-inline-fields">
             <label class="obb-field" for="factory-amount"><span>Importe cotizado</span><input id="factory-amount" type="number" min="0" step="any" inputmode="decimal" placeholder="Por cotizar"></label>
-            <label class="obb-field obb-field-short" for="factory-currency"><span>Moneda</span><select id="factory-currency"><option value="MXN">MXN</option><option value="USD">USD</option></select></label>
+            <label class="obb-field obb-field-short" for="factory-currency"><span>Moneda</span><select id="factory-currency"><option value="USD">USD</option><option value="MXN">MXN</option></select></label>
             <label class="obb-field obb-field-short" for="factory-scope"><span>Corresponde a</span><select id="factory-scope"><option value="lot">Todo el lote</option><option value="unit">Cada placa</option></select></label>
           </div>
           <div class="obb-covered"><span>Incluidas en esta cotización de fábrica:</span><div data-factory-covered></div></div>
@@ -114,8 +114,8 @@
         <fieldset class="obb-fieldgroup">
           <legend>Envío, importación y tipo de cambio</legend>
           <div class="obb-cost-lines">
-            <div class="obb-cost-line"><label class="obb-field" for="shipping-amount"><span>Envío</span><input id="shipping-amount" type="number" min="0" step="any" inputmode="decimal" placeholder="Por cotizar"></label><label class="obb-field obb-field-short" for="shipping-currency"><span>Moneda</span><select id="shipping-currency"><option value="MXN">MXN</option><option value="USD">USD</option></select></label><label class="obb-checkline"><input type="checkbox" id="shipping-included"><span>Incluido</span></label></div>
-            <div class="obb-cost-line"><label class="obb-field" for="taxes-amount"><span>Impuestos y cargos de importación</span><input id="taxes-amount" type="number" min="0" step="any" inputmode="decimal" placeholder="Por cotizar"></label><label class="obb-field obb-field-short" for="taxes-currency"><span>Moneda</span><select id="taxes-currency"><option value="MXN">MXN</option><option value="USD">USD</option></select></label><label class="obb-checkline"><input type="checkbox" id="taxes-included"><span>Incluido</span></label></div>
+            <div class="obb-cost-line"><label class="obb-field" for="shipping-amount"><span>Envío</span><input id="shipping-amount" type="number" min="0" step="any" inputmode="decimal" placeholder="Por cotizar"></label><label class="obb-field obb-field-short" for="shipping-currency"><span>Moneda</span><select id="shipping-currency"><option value="USD">USD</option><option value="MXN">MXN</option></select></label><label class="obb-checkline"><input type="checkbox" id="shipping-included"><span>Incluido</span></label></div>
+            <div class="obb-cost-line"><label class="obb-field" for="taxes-amount"><span>Impuestos y cargos de importación</span><input id="taxes-amount" type="number" min="0" step="any" inputmode="decimal" placeholder="Por cotizar"></label><label class="obb-field obb-field-short" for="taxes-currency"><span>Moneda</span><select id="taxes-currency"><option value="USD">USD</option><option value="MXN">MXN</option></select></label><label class="obb-checkline"><input type="checkbox" id="taxes-included"><span>Incluido</span></label></div>
           </div>
           <div class="obb-inline-fields obb-rate-row">
             <label class="obb-field" for="exchange-rate"><span>MXN por USD</span><input id="exchange-rate" type="number" min="0.01" step="any" inputmode="decimal" value="19.91"></label>
@@ -125,7 +125,7 @@
         <fieldset class="obb-fieldgroup">
           <legend>Piezas compradas aparte</legend>
           <p class="obb-card-hint">El importe de fábrica cubre las piezas de arriba. Para el resto, usa un total del lote si tienes un kit o una factura local. Sustituye la suma detallada.</p>
-          <div class="obb-materials-lot"><label class="obb-checkline" for="materials-lot-toggle"><input type="checkbox" id="materials-lot-toggle"><span>Usar un total para las piezas externas y la soldadura en casa</span></label><div class="obb-lot-fields"><label class="obb-field" for="materials-lot-amount"><span>Total del lote</span><input id="materials-lot-amount" type="number" min="0" step="any" inputmode="decimal" placeholder="Por cotizar" disabled></label><label class="obb-field obb-field-short" for="materials-lot-currency"><span>Moneda</span><select id="materials-lot-currency" disabled><option value="MXN">MXN</option><option value="USD">USD</option></select></label></div></div>
+          <div class="obb-materials-lot"><label class="obb-checkline" for="materials-lot-toggle"><input type="checkbox" id="materials-lot-toggle"><span>Usar un total para las piezas externas y la soldadura en casa</span></label><div class="obb-lot-fields"><label class="obb-field" for="materials-lot-amount"><span>Total del lote</span><input id="materials-lot-amount" type="number" min="0" step="any" inputmode="decimal" placeholder="Por cotizar" disabled></label><label class="obb-field obb-field-short" for="materials-lot-currency"><span>Moneda</span><select id="materials-lot-currency" disabled><option value="USD">USD</option><option value="MXN">MXN</option></select></label></div></div>
         </fieldset>
       </div>
     </details>
@@ -143,7 +143,8 @@
       <summary><span>Cómo se calcula</span></summary>
       <div class="obb-disclosure-body obb-notes">
         <p>Un importe de fábrica cubre los componentes asignados a la fábrica. Un precio vacío aparece como «Por cotizar» y nunca se cuenta como cero. Las herramientas reutilizables se cuentan una vez por lote.</p>
-        <p>No aplicamos una tasa automática de impuestos. Escribe tu tipo de cambio para cotizaciones en USD. Si el envío o los impuestos ya están incluidos, márcalos para no sumarlos dos veces.</p>
+        <p>Mientras falten cotizaciones, el precio por baliza es el estimado del planificador: piezas, un envío internacional, impuestos de importación y un programador, repartidos en el lote. No incluye montaje de fábrica, pilas, tornillos, herramientas ni envío nacional, y nunca se suma al subtotal.</p>
+        <p>Tu cotización no aplica una tasa automática de impuestos. Los totales están en dólares. Si una cotización viene en pesos, elige MXN y escribe tu tipo de cambio. Si el envío o los impuestos ya están incluidos, márcalos para no sumarlos dos veces.</p>
         <p>Los precios se guardan solo en este navegador.</p>
         <p><a href="https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/hardware/tag/fabrication/bom.csv">BOM de origen</a> · <a href="https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/hardware/tag/fabrication/positions.csv">Archivo de posiciones actual</a> · <a data-tutorial="steps" href="build.html?device=tag&amp;route=full&amp;mode=steps">Guía paso a paso</a></p>
       </div>
@@ -151,16 +152,16 @@
   </section>
 
   <section id="receiver" class="obb-receiver" aria-labelledby="receiver-title">
-    <figure class="obb-receiver-media"><img src="../assets/receiver-board-front.webp" width="900" height="900" alt="Placa del receptor 0.1 con su botón y conector de carga." loading="lazy"></figure>
+    <figure class="obb-receiver-media"><img src="../assets/receiver-board-front.webp" width="900" height="900" alt="Placa del clip 0.1 con su botón y conector de carga." loading="lazy"></figure>
     <div class="obb-receiver-copy">
-      <h2 id="receiver-title">Receptor</h2>
+      <h2 id="receiver-title">Clip</h2>
       <p class="obb-receiver-lead">El clip reutiliza una XIAO nRF52840. Imprime la caja y añade su placa, botón y motor.</p>
       <p class="obb-safety">Usa una LiPo con protección y comprueba su polaridad antes de soldar.</p>
-      <div class="obb-receiver-actions"><a class="button" href="build.html?device=receiver&amp;mode=guide#receiver">Guía del receptor</a><a class="button button-quiet" href="plan.html">Planificador</a></div>
+      <div class="obb-receiver-actions"><a class="button" href="build.html?device=receiver&amp;mode=guide#receiver">Guía del clip</a><a class="button button-quiet" href="plan.html">Planificador</a></div>
       <details id="receiver-parts-details" class="obb-disclosure">
-        <summary><span>Piezas y materiales del receptor</span></summary>
+        <summary><span>Piezas y materiales del clip</span></summary>
         <div class="obb-disclosure-body">
-          <div class="table-scroll obb-receiver-refs" tabindex="0" role="region" aria-label="Componentes del receptor 0.1">
+          <div class="table-scroll obb-receiver-refs" tabindex="0" role="region" aria-label="Componentes del clip 0.1">
             <table><thead><tr><th scope="col">Referencia</th><th scope="col">Pieza</th><th scope="col">Referencia del fabricante</th></tr></thead><tbody>
               <tr id="receiver-U1"><th scope="row">U1</th><td>Seeed XIAO nRF52840, plana por detrás</td><td>Seeed Studio 102010448</td></tr>
               <tr id="receiver-SW1"><th scope="row">SW1</th><td>Interruptor deslizante de encendido</td><td>C&amp;K PCM12SMTR</td></tr>
@@ -172,35 +173,35 @@
               <tr id="receiver-R2"><th scope="row">R2</th><td>Resistencia de 100 kΩ, 0603</td><td>Yageo RC0603FR-07100KL</td></tr>
             </tbody></table>
           </div>
-          <section class="parts obb-receiver-parts" data-stage="receiver" aria-label="Piezas y materiales del receptor">
-            <div class="table-scroll" tabindex="0" role="region"><table><thead><tr><th scope="col">Pieza</th><th scope="col" class="num">Cant.</th><th scope="col" class="num">MXN</th><th scope="col">Dónde</th></tr></thead><tbody><tr>
-            <td><label class="check"><input type="checkbox" data-part="receiver-battery" data-cost="64"><span>Batería LiPo 502030 de 250 mAh, con circuito de protección</span></label><small>Algunas publicaciones dicen que no tiene protección. Pregunta antes y no uses una sin ella. Vista de 41 a 64 MXN.</small></td>
+          <section class="parts obb-receiver-parts" data-stage="receiver" aria-label="Piezas y materiales del clip">
+            <div class="table-scroll" tabindex="0" role="region"><table><thead><tr><th scope="col">Pieza</th><th scope="col" class="num">Cant.</th><th scope="col" class="num">USD</th><th scope="col">Dónde</th></tr></thead><tbody><tr>
+            <td><label class="check"><input type="checkbox" data-part="receiver-battery" data-cost="3.21"><span>Batería LiPo 502030 de 250 mAh, con circuito de protección</span></label><small>Algunas publicaciones dicen que no tiene protección. Pregunta antes y no uses una sin ella. Vista de 2.06 a 3.21 USD.</small></td>
             <td class="num">1</td>
-            <td class="num">$64</td>
+            <td class="num">$3.21</td>
             <td><a href="https://www.tecneu.com/products/250mah-bateria-recargable-energia-502030-3-7v-30x20x5mm">Tecneu</a></td>
           </tr>
           <tr>
-            <td><label class="check"><input type="checkbox" data-part="receiver-motor" data-cost="15"><span>Motor de moneda 1027, 3 V</span></label></td>
+            <td><label class="check"><input type="checkbox" data-part="receiver-motor" data-cost="0.75"><span>Motor de moneda 1027, 3 V</span></label></td>
             <td class="num">1</td>
-            <td class="num">$15</td>
+            <td class="num">$0.75</td>
             <td><a href="https://mvelectronica.com/producto/mini-motor-vibrador-1027-3-5v-10mm">MV Electrónica</a>, <a href="https://teknomovo.com.mx/producto/mini-motor-vibracion-metal-3v/">Teknomovo</a></td>
           </tr>
           <tr>
-            <td><label class="check"><input type="checkbox" data-part="receiver-smd" data-cost="48"><span>Componentes de la lista de la placa</span></label><small>1.79 USD en LCSC o JLCPCB, con impuestos de importación estimados.</small></td>
+            <td><label class="check"><input type="checkbox" data-part="receiver-smd" data-cost="2.41"><span>Componentes de la lista de la placa</span></label><small>1.79 USD en LCSC o JLCPCB, con impuestos de importación estimados.</small></td>
             <td class="num">1</td>
-            <td class="num">$48</td>
+            <td class="num">$2.41</td>
             <td><a href="https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/hardware/receiver/fabrication/bom.csv">bom.csv</a></td>
           </tr>
           <tr>
-            <td><label class="check"><input type="checkbox" data-part="receiver-pcb"><span>Placa del receptor</span></label><small>El pedido mínimo es de 5. Unos 2 USD por las cinco, sin envío.</small></td>
+            <td><label class="check"><input type="checkbox" data-part="receiver-pcb"><span>Placa del clip</span></label><small>El pedido mínimo es de 5. Unos 2 USD por las cinco, sin envío.</small></td>
             <td class="num">5</td>
             <td class="num">sin cotizar</td>
             <td><a href="https://github.com/Lamdevelopper/Open-Braille_beacon/tree/main/hardware/receiver/fabrication">Gerbers</a></td>
           </tr>
           <tr>
-            <td><label class="check"><input type="checkbox" data-part="receiver-petg" data-cost="6"><span>Filamento PETG, unos 29 g</span></label><small>Costo del material usado. El rollo de 1 kg cuesta 199 MXN.</small></td>
+            <td><label class="check"><input type="checkbox" data-part="receiver-petg" data-cost="0.3"><span>Filamento PETG, unos 29 g</span></label><small>Costo del material usado. El rollo de 1 kg cuesta unos 10 USD.</small></td>
             <td class="num">1</td>
-            <td class="num">$6</td>
+            <td class="num">$0.30</td>
             <td><a href="https://uelectronics.com/producto/petg-high-speed-1kg-1-75mm-filamento-kingroon/">UNIT</a></td>
           </tr>
           <tr>
@@ -211,82 +212,82 @@
           </tr></tbody></table></div>
             <p class="total" role="status"><strong data-total></strong> <span>por comprar, sin placas, envío ni tornillos</span></p>
           </section>
-          <p class="obb-ref-note">Precios consultados el 29 de diciembre de 2026 a 19,91 MXN por dólar.</p>
-          <p class="obb-ref-note">El receptor no tiene protección contra una batería invertida. Una celda invertida puede destruir el cargador y provocar un incendio.</p>
+          <p class="obb-ref-note">Precios de tiendas en México, consultados el 29 de diciembre de 2026 y convertidos a 19.91 MXN por dólar.</p>
+          <p class="obb-ref-note">El clip no tiene protección contra una batería invertida. Una celda invertida puede destruir el cargador y provocar un incendio.</p>
         </div>
       </details>
     </div>
   </section>
 
   <details id="prototype" class="obb-disclosure obb-prototype">
-    <summary><span>Prueba primero con dos XIAO</span><small>Unos 606 MXN en piezas</small></summary>
+    <summary><span>Prueba primero con dos XIAO</span><small>Unos 30 USD en piezas</small></summary>
     <div class="obb-disclosure-body">
-      <p>La prueba en protoboard comprueba la idea antes de pedir placas. Necesita cautín, dos cables USB-C de datos y una resistencia de 1 kΩ que no está incluida en los 606 MXN.</p>
+      <p>La prueba en protoboard comprueba la idea antes de pedir placas. Necesita cautín, dos cables USB-C de datos y una resistencia de 1 kΩ que no está incluida en el total.</p>
       <section class="parts" data-stage="prototype" aria-label="Piezas del prototipo en protoboard">
-        <div class="table-scroll" tabindex="0" role="region"><table><thead><tr><th scope="col">Pieza</th><th scope="col" class="num">Cant.</th><th scope="col" class="num">MXN</th><th scope="col">Dónde</th></tr></thead><tbody><tr>
-            <td><label class="check"><input type="checkbox" data-part="prototype-xiao" data-cost="496"><span>Seeed XIAO nRF52840 (no la versión Sense)</span></label><small>Una hace de tag y la otra de receptor.</small></td>
+        <div class="table-scroll" tabindex="0" role="region"><table><thead><tr><th scope="col">Pieza</th><th scope="col" class="num">Cant.</th><th scope="col" class="num">USD</th><th scope="col">Dónde</th></tr></thead><tbody><tr>
+            <td><label class="check"><input type="checkbox" data-part="prototype-xiao" data-cost="24.91"><span>Seeed XIAO nRF52840 (no la versión Sense)</span></label><small>Una hace de baliza y la otra de clip.</small></td>
             <td class="num">2</td>
-            <td class="num">$496</td>
+            <td class="num">$24.91</td>
             <td><a href="https://uelectronics.com/producto/xiao-nrf52840-ble/">UNIT</a></td>
           </tr>
           <tr>
-            <td><label class="check"><input type="checkbox" data-part="prototype-motor" data-cost="16"><span>Motor de vibración plano, 8 mm</span></label><small>Es de 5 V. A 3.3 V vibra menos que el motor definitivo.</small></td>
+            <td><label class="check"><input type="checkbox" data-part="prototype-motor" data-cost="0.8"><span>Motor de vibración plano, 8 mm</span></label><small>Es de 5 V. A 3.3 V vibra menos que el motor definitivo.</small></td>
             <td class="num">1</td>
-            <td class="num">$16</td>
+            <td class="num">$0.80</td>
             <td><a href="https://uelectronics.com/producto/motor-vibracion-5v/">UNIT</a></td>
           </tr>
           <tr>
-            <td><label class="check"><input type="checkbox" data-part="prototype-transistor" data-cost="1"><span>Transistor 2N2222</span></label></td>
+            <td><label class="check"><input type="checkbox" data-part="prototype-transistor" data-cost="0.05"><span>Transistor 2N2222</span></label></td>
             <td class="num">1</td>
-            <td class="num">$1</td>
+            <td class="num">$0.05</td>
             <td><a href="https://uelectronics.com/producto/2n2222-transistor-bjt-npn-40v-to-92/">UNIT</a></td>
           </tr>
           <tr>
-            <td><label class="check"><input type="checkbox" data-part="prototype-diode" data-cost="2"><span>Diodo 1N5819</span></label></td>
+            <td><label class="check"><input type="checkbox" data-part="prototype-diode" data-cost="0.1"><span>Diodo 1N5819</span></label></td>
             <td class="num">1</td>
-            <td class="num">$2</td>
+            <td class="num">$0.10</td>
             <td><a href="https://uelectronics.com/producto/1n5819-diodo-schottky-1a-40v/">UNIT</a></td>
           </tr>
           <tr>
-            <td><label class="check"><input type="checkbox" data-part="prototype-resistor"><span>Resistencia de 1 kΩ</span></label><small>Va a la base del transistor. Cuesta alrededor de un peso.</small></td>
+            <td><label class="check"><input type="checkbox" data-part="prototype-resistor"><span>Resistencia de 1 kΩ</span></label><small>Va a la base del transistor. Cuesta unos 0.05 USD.</small></td>
             <td class="num">1</td>
             <td class="num">sin cotizar</td>
             <td>cualquier tienda de electrónica</td>
           </tr>
           <tr>
-            <td><label class="check"><input type="checkbox" data-part="prototype-button" data-cost="2"><span>Botón de 4 pines</span></label></td>
+            <td><label class="check"><input type="checkbox" data-part="prototype-button" data-cost="0.1"><span>Botón de 4 pines</span></label></td>
             <td class="num">2</td>
-            <td class="num">$2</td>
+            <td class="num">$0.10</td>
             <td><a href="https://uelectronics.com/producto/push-button-4-pines-microswitch/">UNIT</a></td>
           </tr>
           <tr>
-            <td><label class="check"><input type="checkbox" data-part="prototype-reed" data-cost="12"><span>Reed switch de 2 × 14 mm, normalmente abierto</span></label><small>Es de vidrio, así que uno es de repuesto.</small></td>
+            <td><label class="check"><input type="checkbox" data-part="prototype-reed" data-cost="0.6"><span>Reed switch de 2 × 14 mm, normalmente abierto</span></label><small>Es de vidrio, así que uno es de repuesto.</small></td>
             <td class="num">2</td>
-            <td class="num">$12</td>
+            <td class="num">$0.60</td>
             <td><a href="https://uelectronics.com/producto/reed-switch-no-2x14mm-interruptor-magnetico/">UNIT</a></td>
           </tr>
           <tr>
-            <td><label class="check"><input type="checkbox" data-part="prototype-magnet" data-cost="4"><span>Imán de neodimio</span></label></td>
+            <td><label class="check"><input type="checkbox" data-part="prototype-magnet" data-cost="0.2"><span>Imán de neodimio</span></label></td>
             <td class="num">2</td>
-            <td class="num">$4</td>
+            <td class="num">$0.20</td>
             <td><a href="https://uelectronics.com/producto/iman-de-neodimio-circular/">UNIT</a></td>
           </tr>
           <tr>
-            <td><label class="check"><input type="checkbox" data-part="prototype-breadboard" data-cost="18"><span>Protoboard de 400 puntos</span></label></td>
+            <td><label class="check"><input type="checkbox" data-part="prototype-breadboard" data-cost="0.9"><span>Protoboard de 400 puntos</span></label></td>
             <td class="num">1</td>
-            <td class="num">$18</td>
+            <td class="num">$0.90</td>
             <td><a href="https://uelectronics.com/producto/protoboard-de-400pts-y-830pts-blanco-o-transparente/">UNIT</a></td>
           </tr>
           <tr>
-            <td><label class="check"><input type="checkbox" data-part="prototype-wires" data-cost="30"><span>Cables dupont</span></label></td>
+            <td><label class="check"><input type="checkbox" data-part="prototype-wires" data-cost="1.51"><span>Cables dupont</span></label></td>
             <td class="num">10</td>
-            <td class="num">$30</td>
+            <td class="num">$1.51</td>
             <td><a href="https://uelectronics.com/producto/cable-dupont-20cm-h-h-o-m-m-1pcs/">UNIT</a></td>
           </tr>
           <tr>
-            <td><label class="check"><input type="checkbox" data-part="prototype-solder" data-cost="25"><span>Soldadura, tubo de 16 g</span></label></td>
+            <td><label class="check"><input type="checkbox" data-part="prototype-solder" data-cost="1.26"><span>Soldadura, tubo de 16 g</span></label></td>
             <td class="num">1</td>
-            <td class="num">$25</td>
+            <td class="num">$1.26</td>
             <td><a href="https://uelectronics.com/producto/tubo-de-soldadura-16g/">UNIT</a></td>
           </tr></tbody></table></div>
         <p class="total" role="status"><strong data-total></strong> <span>por comprar, sin envío</span></p>

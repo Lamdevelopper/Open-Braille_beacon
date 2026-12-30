@@ -26,8 +26,8 @@
         "en": "Fully populated board"
       },
       "zip": "full.zip",
-      "sha256": "86d5b05db1f9bba7d8c15f6ade28369f7a07d06ef2adf38c449187980461e7b3",
-      "bytes": 71385,
+      "sha256": "0bfde20ec7462f7d0355356442ff1dd6ac94f5a3b982aadbe213170f481d39b8",
+      "bytes": 70914,
       "bomRefs": [
         "BT1",
         "C1",
@@ -67,8 +67,8 @@
         "en": "Surface-mount assembly"
       },
       "zip": "smt.zip",
-      "sha256": "d55bf87ef52857a21cd5ac07c5538200afc80a1f4bdaf1cb252aeb3552721768",
-      "bytes": 71260,
+      "sha256": "41b172525890df6647e961f9219f12ef2fa764bee5576e9839185c077c5277c1",
+      "bytes": 70783,
       "bomRefs": [
         "C1",
         "C2",
@@ -107,8 +107,8 @@
         "en": "Bare board"
       },
       "zip": "manual.zip",
-      "sha256": "99e5f95aeba4a2cf9d29d7e222ab85440884835fc815e841384ca31261197b69",
-      "bytes": 71133,
+      "sha256": "e95b0940833f67df2481201c0090684df9afbba0c1cea8b908ad42da2e28c0fe",
+      "bytes": 70657,
       "bomRefs": [
         "BT1",
         "C1",

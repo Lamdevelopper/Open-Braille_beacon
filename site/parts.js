@@ -2,9 +2,10 @@
 // La cotización se guarda en localStorage (obb-purchase-v2). Los cálculos
 // viven en purchase-math.js y las transiciones respetan movimiento reducido.
 import {
-  FACTORY_LABELS, defaultQuote, exampleQuote, normalizeRoute,
+  FACTORY_LABELS, defaultQuote, exampleQuote, normalizeRoute, originalPesos, refreshCurrency,
 } from "./purchase-data.js";
 import { calculateQuote, quoteCsv, tutorialUrl } from "./purchase-math.js";
+import { tagCost } from "./planner-math.js";
 
 const PURCHASE_KEY = "obb-purchase-v2";
 const LEGACY_KEY = "obb-parts";
@@ -22,11 +23,12 @@ function numberOrNull(value) {
 }
 
 function money(value) {
-  return new Intl.NumberFormat(lang === "es" ? "es-MX" : "en-US", {
-    style: "currency", currency: "MXN", currencyDisplay: "narrowSymbol",
+  const amount = new Intl.NumberFormat(lang === "es" ? "es-MX" : "en-US", {
+    style: "currency", currency: "USD", currencyDisplay: "narrowSymbol",
     minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
     maximumFractionDigits: 2,
   }).format(value);
+  return amount + " USD"; // un signo de pesos solo es ambiguo en México
 }
 
 function clone(value) {
@@ -43,15 +45,15 @@ function hydrateQuote(saved, selectedRoute) {
     qty: Math.min(500, Math.max(1, Math.floor(Number(saved.qty) || 1))),
     rate: Number(saved.rate) > 0 ? Number(saved.rate) : base.rate,
     quotedOn: typeof saved.quotedOn === "string" ? saved.quotedOn : null,
-    factory: { ...base.factory, ...saved.factory },
-    shipping: { ...base.shipping, ...saved.shipping },
-    taxes: { ...base.taxes, ...saved.taxes },
-    materialsLot: { ...base.materialsLot, ...saved.materialsLot },
+    factory: { ...base.factory, ...refreshCurrency(saved.factory ?? {}, base.factory, "amount") },
+    shipping: { ...base.shipping, ...refreshCurrency(saved.shipping ?? {}, base.shipping, "amount") },
+    taxes: { ...base.taxes, ...refreshCurrency(saved.taxes ?? {}, base.taxes, "amount") },
+    materialsLot: { ...base.materialsLot, ...refreshCurrency(saved.materialsLot ?? {}, base.materialsLot, "amount") },
     parts: { ...base.parts },
     example: Boolean(saved.example),
   };
   for (const key of Object.keys(base.parts)) {
-    if (saved.parts?.[key]) value.parts[key] = { ...base.parts[key], ...saved.parts[key] };
+    if (saved.parts?.[key]) value.parts[key] = { ...base.parts[key], ...refreshCurrency(saved.parts[key], base.parts[key], "unitPrice", originalPesos(key)) };
   }
   return value;
 }
@@ -112,8 +114,8 @@ function renderRouteState() {
   const meta = $("[data-parts-meta]");
   if (meta) {
     meta.textContent = quote.qty === 1
-      ? t("1 beacon", "1 baliza")
-      : t(quote.qty + " beacons", quote.qty + " balizas");
+      ? t("1 tag", "1 baliza")
+      : t(quote.qty + " tags", quote.qty + " balizas");
   }
   const covered = $("[data-factory-covered]");
   if (covered) {
@@ -221,13 +223,13 @@ function renderBuyRows() {
     const currency = document.createElement("select");
     currency.dataset.currency = row.key;
     currency.setAttribute("aria-label", t("Currency for", "Moneda para") + " " + partName);
-    for (const code of ["MXN", "USD"]) {
+    for (const code of ["USD", "MXN"]) {
       const option = document.createElement("option");
       option.value = code;
       option.textContent = code;
       currency.append(option);
     }
-    currency.value = stored.currency ?? "MXN";
+    currency.value = stored.currency ?? "USD";
     currency.disabled = row.owned;
     priceWrap.append(price, currency);
     priceCell.append(priceWrap);
@@ -401,8 +403,11 @@ function crossfadeText(element, next) {
 
 function renderSummary() {
   const unit = $("#quote-unit");
-  const unitText = computed.complete ? money(computed.perUnit) : t("Quote needed", "Por cotizar");
-  unit.classList.toggle("is-text", !computed.complete);
+  // Until every quote is in, show the planner's estimate and say so. It never enters the batch sum.
+  const unitText = computed.complete ? money(computed.perUnit) : "≈ " + money(Math.round(tagCost(computed.batch).board / computed.batch));
+  $("#quote-unit-label").textContent = computed.complete ? t("Per tag", "Por baliza") : t("Per tag, estimated", "Por baliza, estimado");
+  // An incomplete sum must never read as the final price.
+  $("#quote-total-label").textContent = computed.complete ? t("Batch total", "Total del lote") : t("Batch subtotal so far", "Subtotal del lote");
   const total = $("#quote-total");
   if (!summaryRendered) {
     unit.textContent = unitText;
@@ -414,11 +419,14 @@ function renderSummary() {
   }
   const state = $("#quote-state");
   state.classList.toggle("is-complete", computed.complete);
+  const pending = computed.pendingCount === 1
+    ? t("1 quote pending", "Falta 1 cotización")
+    : t(computed.pendingCount + " quotes pending", "Faltan " + computed.pendingCount + " cotizaciones");
   state.textContent = computed.complete
     ? t("Calculation complete. Quoted costs only.", "Cálculo completo solo con importes cotizados.")
-    : computed.pendingCount === 1
-      ? t("1 quote pending", "Falta 1 cotización")
-      : t(computed.pendingCount + " quotes pending", "Faltan " + computed.pendingCount + " cotizaciones");
+    : route === "manual"
+      ? pending
+      : t("Estimate without factory assembly. ", "Estimado sin el montaje de fábrica. ") + pending;
 }
 
 let summaryRendered = false;
@@ -444,7 +452,7 @@ function renderAll(animateParts = false) {
 }
 
 function ensurePart(key) {
-  if (!quote.parts[key]) quote.parts[key] = { owned: false, unitPrice: null, currency: "MXN", minPack: 1 };
+  if (!quote.parts[key]) quote.parts[key] = { owned: false, unitPrice: null, currency: "USD", minPack: 1 };
   return quote.parts[key];
 }
 
@@ -663,7 +671,7 @@ function setupLegacyLists() {
       for (const box of $$("[data-part]", stage)) {
         if (!box.checked) left += Number(box.dataset.cost ?? 0);
       }
-      stage.querySelector("[data-total]").textContent = "$" + left.toLocaleString("en-US") + " MXN";
+      stage.querySelector("[data-total]").textContent = money(Math.round(left * 100) / 100);
     }
     try {
       localStorage.setItem(LEGACY_KEY, JSON.stringify(boxes.filter((box) => box.checked).map((box) => box.dataset.part)));

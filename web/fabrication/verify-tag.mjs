@@ -65,6 +65,9 @@ export function verifyFabrication(root = ROOT, outDir = join(root, "site/fabrica
     for (const name of ["assembly-top.pdf", "assembly-back.pdf"]) {
       const pdf = entries.get(name);
       if (pdf.length < 8000 || !pdf.subarray(0, 5).equals(Buffer.from("%PDF-"))) fail("plano PDF inválido en " + mode + ": " + name);
+      // The courtyard of U1 sticks out 0.55 mm past the top edge, so the height may exceed 82 mm by that much.
+      const drawn = inspectPrintPdf(pdf).outlineMm;
+      if (Math.abs(drawn.width - 30) > 0.03 || drawn.height < 81.97 || drawn.height > 82.6) fail("el plano no está a escala 1:1 en " + mode + ": " + name);
     }
     for (const layer of LAYERS) {
       const data = entries.get("gerbers/obb-tag-" + layer.replace(".", "_") + ".gbr");

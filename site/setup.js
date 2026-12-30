@@ -5,16 +5,16 @@ const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
 const text = {
   connecting: ["Connecting…", "Conectando…"],
-  connected: ["Connected. Version {version}, battery {battery} V.", "Conectado. Versión {version}, pilas {battery} V."],
-  locked: ["Connected. This tag has a PIN.", "Conectado. Este tag tiene PIN."],
-  disconnected: ["The tag disconnected.", "El tag se desconectó."],
-  unlocked: ["Unlocked.", "Desbloqueado."],
-  wrongPin: ["Wrong PIN. After 5 mistakes the tag closes setup.", "PIN incorrecto. Tras 5 errores, el tag cierra la configuración."],
+  connected: ["Connected. Version {version}, battery {battery} V.", "Conectada. Versión {version}, pilas {battery} V."],
+  locked: ["Connected. This tag has a PIN.", "Conectada. Esta baliza tiene PIN."],
+  disconnected: ["The tag disconnected.", "La baliza se desconectó."],
+  unlocked: ["Unlocked.", "Desbloqueada."],
+  wrongPin: ["Wrong PIN. After 5 mistakes the tag closes setup.", "PIN incorrecto. Tras 5 errores, la baliza cierra la configuración."],
   saved: ["Saved. The light blinked twice.", "Guardado. La luz parpadeó dos veces."],
   updating: ["Updating. Keep the phone close, about 2 minutes…", "Actualizando. Mantén el teléfono cerca, unos 2 minutos…"],
   updated: [
     "Sent. The tag restarts and checks the new version. If it fails, it returns to the old one by itself.",
-    "Enviado. El tag se reinicia y comprueba la versión nueva. Si falla, vuelve solo a la anterior.",
+    "Enviado. La baliza se reinicia y comprueba la versión nueva. Si falla, vuelve sola a la anterior.",
   ],
   noFiles: ["No published version yet", "Aún no hay versión publicada"],
   install: ["Install version {version}", "Instalar la versión {version}"],

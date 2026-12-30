@@ -8,6 +8,7 @@ manifiesto se actualiza de forma progresiva y nunca anuncia una secuencia parcia
 """
 import json
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from PIL import Image
@@ -19,6 +20,14 @@ QUALITY = 78
 
 def complete(folder):
     return all((folder / f"{i:02d}.png").is_file() for i in range(FRAMES))
+
+
+def encode(job):
+    source, target = job
+    image = Image.open(source).convert("RGBA")
+    if image.size != (WIDTH, HEIGHT):
+        raise ValueError(f"{source}: tamaño {image.size}")
+    image.save(target, "WEBP", quality=QUALITY, method=6)
 
 
 def main():
@@ -35,11 +44,9 @@ def main():
             continue
         out = dst / folder.name
         out.mkdir(parents=True, exist_ok=True)
-        for i in range(FRAMES):
-            image = Image.open(folder / f"{i:02d}.png").convert("RGBA")
-            if image.size != (WIDTH, HEIGHT):
-                raise SystemExit(f"{folder.name}/{i:02d}: tamaño {image.size}")
-            image.save(out / f"{i:02d}.webp", "WEBP", quality=QUALITY, method=6)
+        jobs = [(folder / f"{i:02d}.png", out / f"{i:02d}.webp") for i in range(FRAMES)]
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            list(pool.map(encode, jobs))
         manifest[folder.name] = {"frames": FRAMES, "width": WIDTH, "height": HEIGHT}
         print("publicada:", folder.name)
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

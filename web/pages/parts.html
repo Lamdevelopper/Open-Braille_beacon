@@ -1,5 +1,5 @@
 title: {{Choose how to make it||Elige cómo fabricarla}} | Open Braille Beacon
-description: {{Choose a manufacturing route, check the 12 beacon parts and calculate a batch with editable quotes.||Elige una modalidad de fabricación, revisa las 12 piezas de la baliza y calcula un lote con cotizaciones editables.}}
+description: {{Choose a manufacturing route, check the 12 tag parts and calculate a batch with editable quotes.||Elige una modalidad de fabricación, revisa las 12 piezas de la baliza y calcula un lote con cotizaciones editables.}}
 scripts: parts.js
 ---
 <link rel="stylesheet" href="@/parts.css">
@@ -7,14 +7,14 @@ scripts: parts.js
   <section id="routes" class="obb-configurator" aria-labelledby="routes-title">
     <div class="obb-config-copy">
       <h1 id="routes-title">{{Choose how to make it.||Elige cómo fabricarla.}}</h1>
-      <p class="obb-intro">{{Three ways to get the beacon 0.3.||Tres formas de recibir la baliza 0.3.}}</p>
+      <p class="obb-intro">{{Three ways to get tag 0.3.||Tres formas de recibir la baliza 0.3.}}</p>
       <div class="obb-route-options" role="group" aria-label="{{Manufacturing route||Modalidad de fabricación}}">
         <button class="obb-route-option" type="button" data-route-choice="full" aria-pressed="true">
-          <span class="obb-route-copy"><strong>{{Full assembly||Montaje completo}}</strong><span>{{Factory solders 12 parts. You buy 0 components.||Fábrica suelda 12 piezas. Tú no compras componentes.}}</span></span>
+          <span class="obb-route-copy"><strong>{{Full assembly||Montaje completo}}</strong><span>{{The factory solders 12 parts. You buy 0 components.||La fábrica suelda 12 piezas. Tú no compras componentes.}}</span></span>
           <span class="obb-route-check" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m5 10.3 3.1 3.1L15 6.7"/></svg></span>
         </button>
         <button class="obb-route-option" type="button" data-route-choice="smt" aria-pressed="false">
-          <span class="obb-route-copy"><strong>{{Surface mount (SMT)||Montaje superficial (SMT)}}</strong><span>{{Factory solders 10. You solder and buy 2: SW1 and BT1.||Fábrica suelda 10. Sueldas y compras 2: SW1 y BT1.}}</span></span>
+          <span class="obb-route-copy"><strong>{{Surface mount (SMT)||Montaje superficial (SMT)}}</strong><span>{{The factory solders 10. You solder and buy 2: SW1 and BT1.||La fábrica suelda 10. Sueldas y compras 2: SW1 y BT1.}}</span></span>
           <span class="obb-route-check" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m5 10.3 3.1 3.1L15 6.7"/></svg></span>
         </button>
         <button class="obb-route-option" type="button" data-route-choice="manual" aria-pressed="false">
@@ -25,15 +25,15 @@ scripts: parts.js
     </div>
 
     <aside class="obb-summary" aria-labelledby="summary-title">
-      <figure class="obb-summary-media"><img src="@/assets/tag-board-front.webp" width="900" height="900" alt="{{Top side of the beacon 0.3 board.||Cara superior de la placa de la baliza 0.3.}}"></figure>
-      <div class="obb-summary-head"><h2 id="summary-title">{{Beacon 0.3||Baliza 0.3}}</h2><span>{{30 × 82 mm||30 × 82 mm}}</span></div>
+      <figure class="obb-summary-media"><img src="@/assets/tag-board-front.webp" width="900" height="900" alt="{{Top side of the tag 0.3 board.||Cara superior de la placa de la baliza 0.3.}}"></figure>
+      <div class="obb-summary-head"><h2 id="summary-title">{{Tag 0.3||Baliza 0.3}}</h2><span>{{30 × 82 mm||30 × 82 mm}}</span></div>
       <div class="obb-summary-price">
-        <div class="obb-unit-price"><span>{{Per beacon||Por baliza}}</span><div class="obb-number-wrap"><output id="quote-unit">—</output></div></div>
-        <div class="obb-batch-price"><span>{{Batch total||Total del lote}}</span><div class="obb-number-wrap"><output id="quote-total" aria-live="polite">$0 MXN</output></div></div>
+        <div class="obb-unit-price"><span id="quote-unit-label">{{Per tag||Por baliza}}</span><div class="obb-number-wrap"><output id="quote-unit">—</output></div></div>
+        <div class="obb-batch-price"><span id="quote-total-label">{{Batch total||Total del lote}}</span><div class="obb-number-wrap"><output id="quote-total" aria-live="polite">$0 USD</output></div></div>
       </div>
       <p class="obb-summary-state" id="quote-state" role="status"></p>
-      <div class="obb-quantity-row"><span id="qty-label">{{Beacons||Balizas}}</span><div class="obb-stepper"><button type="button" data-qty-step="-1" aria-label="{{One fewer beacon||Una baliza menos}}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><input id="quote-qty" type="number" min="1" max="500" step="1" inputmode="numeric" value="1" aria-labelledby="qty-label"><button type="button" data-qty-step="1" aria-label="{{One more beacon||Una baliza más}}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg></button></div></div>
-      <p class="obb-confirm">{{The factory must confirm all 12 parts.||La fábrica debe confirmar las 12 piezas.}}</p>
+      <div class="obb-quantity-row"><span id="qty-label">{{Tags||Balizas}}</span><div class="obb-stepper"><button type="button" data-qty-step="-1" aria-label="{{One fewer tag||Una baliza menos}}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button><input id="quote-qty" type="number" min="1" max="500" step="1" inputmode="numeric" value="1" aria-labelledby="qty-label"><button type="button" data-qty-step="1" aria-label="{{One more tag||Una baliza más}}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg></button></div></div>
+      <p class="obb-confirm"><a href="index.html#status">{{Prototype: we have not built one yet||Prototipo: aún no armamos el primero}}</a> {{The factory must confirm all 12 parts.||La fábrica debe confirmar las 12 piezas.}}</p>
       <div class="obb-summary-actions">
         <a class="button obb-download" data-route-download href="@/fabrication/full.zip" download><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0 3.5-3.5M10 12 6.5 8.5M4 15.5h12"/></svg><span>{{Download package||Descargar paquete}}</span></a>
         <a class="button button-quiet" data-route-build href="build.html?device=tag&amp;route=full&amp;mode=guide"><span>{{Assembly guide||Guía de ensamblaje}}</span></a>
@@ -42,7 +42,7 @@ scripts: parts.js
   </section>
 
   <section id="components" class="obb-parts" aria-labelledby="parts-title">
-    <div class="obb-section-heading"><h2 id="parts-title">{{Beacon parts||Piezas de la baliza}}</h2><span data-parts-meta></span></div>
+    <div class="obb-section-heading"><h2 id="parts-title">{{Tag parts||Piezas de la baliza}}</h2><span data-parts-meta></span></div>
     <div class="obb-parts-columns" aria-hidden="true"><span>{{Part||Pieza}}</span><span>{{Qty||Cant.}}</span><span>{{Supplied by||Suministra}}</span><span>{{Price||Importe}}</span></div>
     <ul class="obb-parts-list" data-parts-list aria-live="off"></ul>
     <details id="fabrication-note" class="obb-disclosure">
@@ -57,7 +57,7 @@ scripts: parts.js
         <div data-route-note="manual" hidden>
           <p>{{You need a fine-tip iron, solder, flux, tweezers and cutters. Check the module orientation and the LED before connecting batteries.||Necesitas cautín de punta fina, estaño, flux, pinzas y cortadores. Revisa la orientación del módulo y del LED antes de conectar las pilas.}}</p>
         </div>
-        <p><a href="%REPO%/blob/main/hardware/tag/README.md">{{Beacon 0.3 specifications||Especificaciones de la baliza 0.3}}</a></p>
+        <p><a href="%REPO%/blob/main/hardware/tag/README.md">{{Tag 0.3 specifications||Especificaciones de la baliza 0.3}}</a></p>
       </div>
     </details>
   </section>
@@ -66,14 +66,14 @@ scripts: parts.js
     <details id="quote-details" class="obb-disclosure">
       <summary><span>{{Edit quote||Editar cotización}}</span><small>{{Factory, shipping and taxes||Fábrica, envío e impuestos}}</small></summary>
       <div class="obb-disclosure-body obb-quote-body">
-        <div class="obb-quote-toolbar"><button class="button button-quiet" type="button" id="quote-example">{{Try a 5-beacon example||Probar ejemplo de 5 balizas}}</button><button class="obb-link-button" type="button" id="quote-reset">{{Reset this route||Restablecer esta ruta}}</button><button class="obb-link-button" type="button" id="quote-print">{{Print list||Imprimir lista}}</button><button class="obb-link-button" type="button" id="quote-csv">{{Download CSV||Descargar CSV}}</button></div>
-        <p class="obb-example-note" id="example-note" hidden>{{Worked example: 5 beacons with SMT assembly, 40 USD for the factory lot and 20 MXN per USD. These values test the arithmetic and are not a supplier offer.||Ejemplo de cálculo: 5 balizas con montaje SMT, 40 USD por el lote de fábrica y 20 MXN por USD. Estos valores prueban la aritmética y no son una oferta de un proveedor.}}</p>
+        <div class="obb-quote-toolbar"><button class="button button-quiet" type="button" id="quote-example">{{Try a 5-tag example||Probar ejemplo de 5 balizas}}</button><button class="obb-link-button" type="button" id="quote-reset">{{Reset this route||Restablecer esta ruta}}</button><button class="obb-link-button" type="button" id="quote-print">{{Print list||Imprimir lista}}</button><button class="obb-link-button" type="button" id="quote-csv">{{Download CSV||Descargar CSV}}</button></div>
+        <p class="obb-example-note" id="example-note" hidden>{{Worked example: 5 tags with SMT assembly, with 40 USD for the factory lot. These values test the arithmetic and are not a supplier offer.||Ejemplo de cálculo: 5 balizas con montaje SMT, con 40 USD por el lote de fábrica. Estos valores prueban la aritmética y no son una oferta de un proveedor.}}</p>
         <fieldset class="obb-fieldgroup">
           <legend>{{Factory quote||Cotización de fábrica}}</legend>
           <p class="obb-card-hint" data-factory-label>{{PCB fabrication and full assembly · 12 references||Fabricación de PCB y montaje completo · 12 referencias}}</p>
           <div class="obb-inline-fields">
             <label class="obb-field" for="factory-amount"><span>{{Amount quoted||Importe cotizado}}</span><input id="factory-amount" type="number" min="0" step="any" inputmode="decimal" placeholder="{{Quote needed||Por cotizar}}"></label>
-            <label class="obb-field obb-field-short" for="factory-currency"><span>{{Currency||Moneda}}</span><select id="factory-currency"><option value="MXN">MXN</option><option value="USD">USD</option></select></label>
+            <label class="obb-field obb-field-short" for="factory-currency"><span>{{Currency||Moneda}}</span><select id="factory-currency"><option value="USD">USD</option><option value="MXN">MXN</option></select></label>
             <label class="obb-field obb-field-short" for="factory-scope"><span>{{Applies to||Corresponde a}}</span><select id="factory-scope"><option value="lot">{{Whole batch||Todo el lote}}</option><option value="unit">{{Each board||Cada placa}}</option></select></label>
           </div>
           <div class="obb-covered"><span>{{Included in this factory quote:||Incluidas en esta cotización de fábrica:}}</span><div data-factory-covered></div></div>
@@ -81,8 +81,8 @@ scripts: parts.js
         <fieldset class="obb-fieldgroup">
           <legend>{{Shipping, import charges and exchange rate||Envío, importación y tipo de cambio}}</legend>
           <div class="obb-cost-lines">
-            <div class="obb-cost-line"><label class="obb-field" for="shipping-amount"><span>{{Shipping||Envío}}</span><input id="shipping-amount" type="number" min="0" step="any" inputmode="decimal" placeholder="{{Quote needed||Por cotizar}}"></label><label class="obb-field obb-field-short" for="shipping-currency"><span>{{Currency||Moneda}}</span><select id="shipping-currency"><option value="MXN">MXN</option><option value="USD">USD</option></select></label><label class="obb-checkline"><input type="checkbox" id="shipping-included"><span>{{Included||Incluido}}</span></label></div>
-            <div class="obb-cost-line"><label class="obb-field" for="taxes-amount"><span>{{Taxes and import charges||Impuestos y cargos de importación}}</span><input id="taxes-amount" type="number" min="0" step="any" inputmode="decimal" placeholder="{{Quote needed||Por cotizar}}"></label><label class="obb-field obb-field-short" for="taxes-currency"><span>{{Currency||Moneda}}</span><select id="taxes-currency"><option value="MXN">MXN</option><option value="USD">USD</option></select></label><label class="obb-checkline"><input type="checkbox" id="taxes-included"><span>{{Included||Incluido}}</span></label></div>
+            <div class="obb-cost-line"><label class="obb-field" for="shipping-amount"><span>{{Shipping||Envío}}</span><input id="shipping-amount" type="number" min="0" step="any" inputmode="decimal" placeholder="{{Quote needed||Por cotizar}}"></label><label class="obb-field obb-field-short" for="shipping-currency"><span>{{Currency||Moneda}}</span><select id="shipping-currency"><option value="USD">USD</option><option value="MXN">MXN</option></select></label><label class="obb-checkline"><input type="checkbox" id="shipping-included"><span>{{Included||Incluido}}</span></label></div>
+            <div class="obb-cost-line"><label class="obb-field" for="taxes-amount"><span>{{Taxes and import charges||Impuestos y cargos de importación}}</span><input id="taxes-amount" type="number" min="0" step="any" inputmode="decimal" placeholder="{{Quote needed||Por cotizar}}"></label><label class="obb-field obb-field-short" for="taxes-currency"><span>{{Currency||Moneda}}</span><select id="taxes-currency"><option value="USD">USD</option><option value="MXN">MXN</option></select></label><label class="obb-checkline"><input type="checkbox" id="taxes-included"><span>{{Included||Incluido}}</span></label></div>
           </div>
           <div class="obb-inline-fields obb-rate-row">
             <label class="obb-field" for="exchange-rate"><span>{{MXN per USD||MXN por USD}}</span><input id="exchange-rate" type="number" min="0.01" step="any" inputmode="decimal" value="19.91"></label>
@@ -92,7 +92,7 @@ scripts: parts.js
         <fieldset class="obb-fieldgroup">
           <legend>{{Parts bought separately||Piezas compradas aparte}}</legend>
           <p class="obb-card-hint">{{The factory amount covers the parts listed above. For all the rest, use one batch total if you have a kit or local invoice. It replaces the detailed sum.||El importe de fábrica cubre las piezas de arriba. Para el resto, usa un total del lote si tienes un kit o una factura local. Sustituye la suma detallada.}}</p>
-          <div class="obb-materials-lot"><label class="obb-checkline" for="materials-lot-toggle"><input type="checkbox" id="materials-lot-toggle"><span>{{Use one total for all external parts and home soldering||Usar un total para las piezas externas y la soldadura en casa}}</span></label><div class="obb-lot-fields"><label class="obb-field" for="materials-lot-amount"><span>{{Batch total||Total del lote}}</span><input id="materials-lot-amount" type="number" min="0" step="any" inputmode="decimal" placeholder="{{Quote needed||Por cotizar}}" disabled></label><label class="obb-field obb-field-short" for="materials-lot-currency"><span>{{Currency||Moneda}}</span><select id="materials-lot-currency" disabled><option value="MXN">MXN</option><option value="USD">USD</option></select></label></div></div>
+          <div class="obb-materials-lot"><label class="obb-checkline" for="materials-lot-toggle"><input type="checkbox" id="materials-lot-toggle"><span>{{Use one total for all external parts and home soldering||Usar un total para las piezas externas y la soldadura en casa}}</span></label><div class="obb-lot-fields"><label class="obb-field" for="materials-lot-amount"><span>{{Batch total||Total del lote}}</span><input id="materials-lot-amount" type="number" min="0" step="any" inputmode="decimal" placeholder="{{Quote needed||Por cotizar}}" disabled></label><label class="obb-field obb-field-short" for="materials-lot-currency"><span>{{Currency||Moneda}}</span><select id="materials-lot-currency" disabled><option value="USD">USD</option><option value="MXN">MXN</option></select></label></div></div>
         </fieldset>
       </div>
     </details>
@@ -110,7 +110,8 @@ scripts: parts.js
       <summary><span>{{How it is calculated||Cómo se calcula}}</span></summary>
       <div class="obb-disclosure-body obb-notes">
         <p>{{A factory amount covers all components assigned to the factory. A blank price appears as «Quote needed» and is never counted as zero. Reusable tools are counted once per batch.||Un importe de fábrica cubre los componentes asignados a la fábrica. Un precio vacío aparece como «Por cotizar» y nunca se cuenta como cero. Las herramientas reutilizables se cuentan una vez por lote.}}</p>
-        <p>{{We apply no automatic tax rate. Enter your exchange rate for USD quotes. If shipping or taxes are already included, mark them so they are not added twice.||No aplicamos una tasa automática de impuestos. Escribe tu tipo de cambio para cotizaciones en USD. Si el envío o los impuestos ya están incluidos, márcalos para no sumarlos dos veces.}}</p>
+        <p>{{Until your quotes are complete, the price per tag is the planner's estimate: parts, one international shipment, import taxes and a programmer, shared across the batch. It leaves out factory assembly, batteries, screws, tools and local shipping, and never enters the subtotal.||Mientras falten cotizaciones, el precio por baliza es el estimado del planificador: piezas, un envío internacional, impuestos de importación y un programador, repartidos en el lote. No incluye montaje de fábrica, pilas, tornillos, herramientas ni envío nacional, y nunca se suma al subtotal.}}</p>
+        <p>{{Your quote applies no automatic tax rate. Totals are in US dollars. If a quote is in pesos, choose MXN and set your exchange rate. If shipping or taxes are already included, mark them so they are not added twice.||Tu cotización no aplica una tasa automática de impuestos. Los totales están en dólares. Si una cotización viene en pesos, elige MXN y escribe tu tipo de cambio. Si el envío o los impuestos ya están incluidos, márcalos para no sumarlos dos veces.}}</p>
         <p>{{Prices are saved only in this browser.||Los precios se guardan solo en este navegador.}}</p>
         <p><a href="%REPO%/blob/main/hardware/tag/fabrication/bom.csv">{{Source BOM||BOM de origen}}</a> · <a href="%REPO%/blob/main/hardware/tag/fabrication/positions.csv">{{Current placement file||Archivo de posiciones actual}}</a> · <a data-tutorial="steps" href="build.html?device=tag&amp;route=full&amp;mode=steps">{{Step-by-step guide||Guía paso a paso}}</a></p>
       </div>
@@ -118,16 +119,16 @@ scripts: parts.js
   </section>
 
   <section id="receiver" class="obb-receiver" aria-labelledby="receiver-title">
-    <figure class="obb-receiver-media"><img src="@/assets/receiver-board-front.webp" width="900" height="900" alt="{{Receiver 0.1 board with its button and charging connector.||Placa del receptor 0.1 con su botón y conector de carga.}}" loading="lazy"></figure>
+    <figure class="obb-receiver-media"><img src="@/assets/receiver-board-front.webp" width="900" height="900" alt="{{Clip 0.1 board with its button and charging connector.||Placa del clip 0.1 con su botón y conector de carga.}}" loading="lazy"></figure>
     <div class="obb-receiver-copy">
-      <h2 id="receiver-title">{{Receiver||Receptor}}</h2>
+      <h2 id="receiver-title">{{Clip||Clip}}</h2>
       <p class="obb-receiver-lead">{{The clip reuses one XIAO nRF52840. Print the case and add its board, button and motor.||El clip reutiliza una XIAO nRF52840. Imprime la caja y añade su placa, botón y motor.}}</p>
       <p class="obb-safety">{{Use a protected LiPo battery and check its polarity before soldering.||Usa una LiPo con protección y comprueba su polaridad antes de soldar.}}</p>
-      <div class="obb-receiver-actions"><a class="button" href="build.html?device=receiver&amp;mode=guide#receiver">{{Receiver guide||Guía del receptor}}</a><a class="button button-quiet" href="plan.html">{{Planner||Planificador}}</a></div>
+      <div class="obb-receiver-actions"><a class="button" href="build.html?device=receiver&amp;mode=guide#receiver">{{Clip guide||Guía del clip}}</a><a class="button button-quiet" href="plan.html">{{Planner||Planificador}}</a></div>
       <details id="receiver-parts-details" class="obb-disclosure">
-        <summary><span>{{Receiver parts and materials||Piezas y materiales del receptor}}</span></summary>
+        <summary><span>{{Clip parts and materials||Piezas y materiales del clip}}</span></summary>
         <div class="obb-disclosure-body">
-          <div class="table-scroll obb-receiver-refs" tabindex="0" role="region" aria-label="{{Receiver 0.1 components||Componentes del receptor 0.1}}">
+          <div class="table-scroll obb-receiver-refs" tabindex="0" role="region" aria-label="{{Clip 0.1 components||Componentes del clip 0.1}}">
             <table><thead><tr><th scope="col">{{Reference||Referencia}}</th><th scope="col">{{Part||Pieza}}</th><th scope="col">{{Manufacturer part||Referencia del fabricante}}</th></tr></thead><tbody>
               <tr id="receiver-U1"><th scope="row">U1</th><td>{{Seeed XIAO nRF52840, flat on the back||Seeed XIAO nRF52840, plana por detrás}}</td><td>Seeed Studio 102010448</td></tr>
               <tr id="receiver-SW1"><th scope="row">SW1</th><td>{{Power slide switch||Interruptor deslizante de encendido}}</td><td>C&amp;K PCM12SMTR</td></tr>
@@ -139,23 +140,23 @@ scripts: parts.js
               <tr id="receiver-R2"><th scope="row">R2</th><td>{{Resistor 100 kΩ, 0603||Resistencia de 100 kΩ, 0603}}</td><td>Yageo RC0603FR-07100KL</td></tr>
             </tbody></table>
           </div>
-          <section class="parts obb-receiver-parts" data-stage="receiver" aria-label="{{Receiver parts and materials||Piezas y materiales del receptor}}">
-            <div class="table-scroll" tabindex="0" role="region"><table><thead><tr><th scope="col">{{Part||Pieza}}</th><th scope="col" class="num">{{Qty||Cant.}}</th><th scope="col" class="num">MXN</th><th scope="col">{{Where||Dónde}}</th></tr></thead><tbody>%PARTS:receiver%</tbody></table></div>
+          <section class="parts obb-receiver-parts" data-stage="receiver" aria-label="{{Clip parts and materials||Piezas y materiales del clip}}">
+            <div class="table-scroll" tabindex="0" role="region"><table><thead><tr><th scope="col">{{Part||Pieza}}</th><th scope="col" class="num">{{Qty||Cant.}}</th><th scope="col" class="num">USD</th><th scope="col">{{Where||Dónde}}</th></tr></thead><tbody>%PARTS:receiver%</tbody></table></div>
             <p class="total" role="status"><strong data-total></strong> <span>{{left to buy, before boards, shipping and screws||por comprar, sin placas, envío ni tornillos}}</span></p>
           </section>
-          <p class="obb-ref-note">{{Prices checked on 29 December 2026 at 19.91 MXN per USD.||Precios consultados el 29 de diciembre de 2026 a 19,91 MXN por dólar.}}</p>
-          <p class="obb-ref-note">{{The receiver has no protection against a reversed battery. A reversed cell can destroy the charger and cause a fire.||El receptor no tiene protección contra una batería invertida. Una celda invertida puede destruir el cargador y provocar un incendio.}}</p>
+          <p class="obb-ref-note">{{Prices from shops in Mexico, checked on 29 December 2026 and converted at 19.91 MXN per dollar.||Precios de tiendas en México, consultados el 29 de diciembre de 2026 y convertidos a 19.91 MXN por dólar.}}</p>
+          <p class="obb-ref-note">{{The clip has no protection against a reversed battery. A reversed cell can destroy the charger and cause a fire.||El clip no tiene protección contra una batería invertida. Una celda invertida puede destruir el cargador y provocar un incendio.}}</p>
         </div>
       </details>
     </div>
   </section>
 
   <details id="prototype" class="obb-disclosure obb-prototype">
-    <summary><span>{{Test first with two XIAO boards||Prueba primero con dos XIAO}}</span><small>{{About 606 MXN in parts||Unos 606 MXN en piezas}}</small></summary>
+    <summary><span>{{Test first with two XIAO boards||Prueba primero con dos XIAO}}</span><small>{{About 30 USD in parts||Unos 30 USD en piezas}}</small></summary>
     <div class="obb-disclosure-body">
-      <p>{{The breadboard setup checks the idea before you order boards. It needs a soldering iron, two USB-C data cables and a 1 kΩ resistor that is not included in the 606 MXN total.||La prueba en protoboard comprueba la idea antes de pedir placas. Necesita cautín, dos cables USB-C de datos y una resistencia de 1 kΩ que no está incluida en los 606 MXN.}}</p>
+      <p>{{The breadboard setup checks the idea before you order boards. It needs a soldering iron, two USB-C data cables and a 1 kΩ resistor that is not included in the total.||La prueba en protoboard comprueba la idea antes de pedir placas. Necesita cautín, dos cables USB-C de datos y una resistencia de 1 kΩ que no está incluida en el total.}}</p>
       <section class="parts" data-stage="prototype" aria-label="{{Breadboard prototype parts||Piezas del prototipo en protoboard}}">
-        <div class="table-scroll" tabindex="0" role="region"><table><thead><tr><th scope="col">{{Part||Pieza}}</th><th scope="col" class="num">{{Qty||Cant.}}</th><th scope="col" class="num">MXN</th><th scope="col">{{Where||Dónde}}</th></tr></thead><tbody>%PARTS:prototype%</tbody></table></div>
+        <div class="table-scroll" tabindex="0" role="region"><table><thead><tr><th scope="col">{{Part||Pieza}}</th><th scope="col" class="num">{{Qty||Cant.}}</th><th scope="col" class="num">USD</th><th scope="col">{{Where||Dónde}}</th></tr></thead><tbody>%PARTS:prototype%</tbody></table></div>
         <p class="total" role="status"><strong data-total></strong> <span>{{left to buy, before shipping||por comprar, sin envío}}</span></p>
       </section>
       <p><a href="build.html?device=xiao&amp;mode=guide#prototype">{{Connect the prototype||Conectar el prototipo}}</a> · <a href="%REPO%/blob/main/hardware/lista-de-compras.md">{{Original purchase list (Spanish)||Lista de compras original}}</a></p>

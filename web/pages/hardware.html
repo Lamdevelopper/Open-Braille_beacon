@@ -1,28 +1,28 @@
 title: {{Boards and specs||Placas y especificaciones}} | Open Braille Beacon
-description: {{Circuit boards, sizes, range and power of the wall tag and the receiver clip.||Placas, medidas, alcance y energía de la baliza de pared y del clip receptor.}}
+description: {{Circuit boards, sizes, range and power of the wall tag and the clip.||Placas, medidas, alcance y energía de la baliza de pared y del clip.}}
 scripts: hardware.js
 ---
       <header class="page-head"><div class="inner">
         <div class="words" data-reveal>
           <h1>{{Boards and specs||Placas y especificaciones}}</h1>
         </div>
-          <img src="@/assets/boards.webp" width="1600" height="1200" alt="{{The tag board with two batteries and the receiver board, floating over black.||La placa de la baliza con dos pilas y la placa del receptor, flotando sobre negro.}}" data-reveal style="--i:1">
+          <img src="@/assets/boards.webp" width="1600" height="1200" alt="{{The tag board with two batteries and the clip board, floating over black.||La placa de la baliza con dos pilas y la placa del clip, flotando sobre negro.}}" data-reveal style="--i:1">
       </div></header>
 
       <div class="section"><div class="inner">
       <section class="device" aria-labelledby="rx">
         <div class="device-views">
-          <div class="turner" data-turner="@/assets/spin/receiver/turn-"><canvas width="960" height="720" role="img" aria-label="{{The receiver clip in 3D. Drag to turn it.||El clip receptor en 3D. Arrastra para girarlo.}}"></canvas><input type="range" min="0" max="35" step="1" value="0" aria-label="{{Turn||Girar}}"></div>
+          <div class="turner" data-turner="@/assets/spin/receiver/turn-"><canvas width="960" height="720" role="img" aria-label="{{The clip in 3D. Drag to turn it.||El clip en 3D. Arrastra para girarlo.}}"></canvas><input type="range" min="0" max="35" step="1" value="0" aria-label="{{Turn||Girar}}"></div>
           <div class="boards">
-          <figure><img src="@/assets/receiver-board-front.webp" width="1200" height="1500" alt="{{Front of the receiver board: button in the center, power switch on the right edge, and four pads at the top for the motor and the battery.||Frente de la placa del receptor: botón al centro, interruptor en el borde derecho y cuatro contactos arriba para el motor y la batería.}}"><figcaption>{{Front||Frente}}</figcaption></figure>
-          <figure><img src="@/assets/receiver-board-back.webp" width="1200" height="1500" alt="{{Back of the receiver board, with the XIAO nRF52840 soldered flat and its USB-C port at the edge.||Parte de atrás de la placa del receptor, con la XIAO nRF52840 soldada plana y su puerto USB-C en el borde.}}"><figcaption>{{Back||Atrás}}</figcaption></figure>
+          <figure><img src="@/assets/receiver-board-front.webp" width="1200" height="1500" alt="{{Front of the clip board: button in the center, power switch on the right edge, and four pads at the top for the motor and the battery.||Frente de la placa del clip: botón al centro, interruptor en el borde derecho y cuatro contactos arriba para el motor y la batería.}}"><figcaption>{{Front||Frente}}</figcaption></figure>
+          <figure><img src="@/assets/receiver-board-back.webp" width="1200" height="1500" alt="{{Back of the clip board, with the XIAO nRF52840 soldered flat and its USB-C port at the edge.||Parte de atrás de la placa del clip, con la XIAO nRF52840 soldada plana y su puerto USB-C en el borde.}}"><figcaption>{{Back||Atrás}}</figcaption></figure>
         </div></div>
         <div class="stack">
-          <h2 id="rx">{{Receiver clip 0.1||Clip receptor 0.1}}</h2>
+          <h2 id="rx">{{Clip 0.1||Clip 0.1}}</h2>
           <p>{{The XIAO brings Bluetooth, USB-C and the battery charger, so the board only adds a button, a switch and the motor driver.||La XIAO trae el Bluetooth, el USB-C y el cargador, así que la placa solo añade un botón, un interruptor y el control del motor.}}</p>
           <dl class="specs">
             <div><dt>{{Computer||Computadora}}</dt><dd>Seeed XIAO nRF52840</dd></div>
-            <div><dt>{{Case||Caja}}</dt><dd>{{30 × 64 × 17 mm, 28 mm thick with the clip||30 × 64 × 17 mm, 28 mm de grosor con el clip}}</dd></div>
+            <div><dt>{{Case||Caja}}</dt><dd>{{30 × 64 × 17 mm, 28 mm thick with the belt clip||30 × 64 × 17 mm, 28 mm de grosor con la pinza}}</dd></div>
             <div><dt>{{Button||Botón}}</dt><dd>{{18 mm, with a raised Braille cell||18 mm, con una celda Braille en relieve}}</dd></div>
             <div><dt>{{Battery||Batería}}</dt><dd>{{LiPo, 250 mAh. Charges by USB-C in 5 to 6 hours||LiPo de 250 mAh. Se carga por USB-C en 5 a 6 horas}}</dd></div>
             <div><dt>{{Battery life||Autonomía}}</dt><dd>{{Not measured. It turns itself off after 10 minutes without use||Sin medir. Se apaga solo tras 10 minutos sin uso}}</dd></div>
@@ -34,14 +34,14 @@ scripts: hardware.js
 
       <section class="device" aria-labelledby="tag">
         <div class="device-views">
-          <div class="turner" data-turner="@/assets/spin/tag/turn-"><canvas width="960" height="720" role="img" aria-label="{{The wall tag in 3D. Drag to turn it.||El tag de pared en 3D. Arrastra para girarlo.}}"></canvas><input type="range" min="0" max="35" step="1" value="0" aria-label="{{Turn||Girar}}"></div>
+          <div class="turner" data-turner="@/assets/spin/tag/turn-"><canvas width="960" height="720" role="img" aria-label="{{The wall tag in 3D. Drag to turn it.||La baliza de pared en 3D. Arrastra para girarlo.}}"></canvas><input type="range" min="0" max="35" step="1" value="0" aria-label="{{Turn||Girar}}"></div>
           <div class="boards">
           <figure><img src="@/assets/tag-board-front.webp" width="675" height="1500" alt="{{Front of the tag board: Bluetooth module at the top and a holder for two AAA batteries below.||Frente de la placa de la baliza: módulo Bluetooth arriba y portapilas para dos AAA abajo.}}"><figcaption>{{Front||Frente}}</figcaption></figure>
           <figure><img src="@/assets/tag-board-back.webp" width="675" height="1500" alt="{{Back of the tag board, without parts.||Parte de atrás de la placa de la baliza, sin componentes.}}"><figcaption>{{Back||Atrás}}</figcaption></figure>
         </div></div>
         <div class="stack">
           <h2 id="tag">{{Wall tag 0.3||Baliza de pared 0.3}}</h2>
-          <p>{{It sends a short signal and sleeps the rest of the time. When a receiver is guiding someone to it, it sends four per second.||Envía una señal corta y duerme el resto del tiempo. Cuando un receptor guía a alguien hacia él, envía cuatro por segundo.}}</p>
+          <p>{{It sends a short signal and sleeps the rest of the time. When a clip is guiding someone to it, it sends four per second.||Envía una señal corta y duerme el resto del tiempo. Cuando un clip guía a alguien hacia ella, envía cuatro por segundo.}}</p>
           <dl class="specs">
             <div><dt>{{Bluetooth module||Módulo Bluetooth}}</dt><dd>Raytac MDBT42Q (nRF52832)</dd></div>
             <div><dt>{{Case||Caja}}</dt><dd>35 × 87 × 22 mm</dd></div>
@@ -68,7 +68,7 @@ scripts: hardware.js
             <tr><td>{{Far||Lejos}}</td><td>{{One pulse every 2.2 seconds||Un pulso cada 2.2 segundos}}</td><td>{{Until the signal is lost||Hasta que se pierde la señal}}</td></tr>
           </tbody>
         </table></div>
-        <details><summary>{{How it is calculated||Cómo se calcula}}</summary><p>{{The receiver compares the signal with the level expected at 1 m, −62 dBm. The rhythm changes when the signal is 2, 12 and 22 dB weaker. The distances assume that the signal fades with an exponent of 2 (open space) or 3 (many obstacles). The limits live in <code>guide.h</code> and will change after the first real test.||El receptor compara la señal con el nivel esperado a 1 m, −62 dBm. El ritmo cambia cuando la señal es 2, 12 y 22 dB más débil. Las distancias suponen que la señal se debilita con un exponente de 2 (espacio abierto) o 3 (muchos obstáculos). Los límites están en <code>guide.h</code> y cambiarán tras la primera prueba real.}}</p></details>
+        <details><summary>{{How it is calculated||Cómo se calcula}}</summary><p>{{The clip compares the signal with the level expected at 1 m, −62 dBm. The rhythm changes when the signal is 2, 12 and 22 dB weaker. The distances assume that the signal fades with an exponent of 2 (open space) or 3 (many obstacles). The limits live in <code>guide.h</code> and will change after the first real test.||El clip compara la señal con el nivel esperado a 1 m, −62 dBm. El ritmo cambia cuando la señal es 2, 12 y 22 dB más débil. Las distancias suponen que la señal se debilita con un exponente de 2 (espacio abierto) o 3 (muchos obstáculos). Los límites están en <code>guide.h</code> y cambiarán tras la primera prueba real.}}</p></details>
         <p class="actions"><a class="button" href="build.html#prototype">{{Help measure it||Ayuda a medirlo}}</a></p>
       </div></section>
 

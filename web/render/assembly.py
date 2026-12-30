@@ -43,6 +43,12 @@ def tag_materials():
     # El PETG negro y el portapilas necesitan un gris grafito mínimo para que
     # las aristas sigan leyéndose cuando la página los pone sobre #f5f5f7.
     m["holder"] = sc.material("holder", (0.024, 0.027, 0.031), 0.34, coat=0.18)
+    # Blanco grisáceo de estudio: conserva el PETG blanco del CAD pero mantiene
+    # el contorno legible cuando la página compone sobre #f5f5f7.
+    white = m["white"]
+    white.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.60, 0.63, 0.67, 1)
+    white.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.46
+    white.node_tree.nodes["Principled BSDF"].inputs["Coat Weight"].default_value = 0.08
     return m
 
 
@@ -92,14 +98,7 @@ def tag_bt1(m):
 
 
 def tag_cells(m):
-    objs = []
-    for i in (0, 1):
-        objs += [
-            sc.stl(PARTS, f"tag-cell{i}", m["cell"]),
-            sc.stl(PARTS, f"tag-cell{i}-cap", m["steel"]),
-            sc.stl(PARTS, f"tag-cell{i}-band", m["band"]),
-        ]
-    return sc.group("cells", objs)
+    return sc.load_tag_cells(MODELS, m)
 
 
 def tag_case_part(m, name, material):
@@ -181,7 +180,7 @@ def scene_points():
     return points
 
 
-def fit_camera(direction, points, up=(0, 0, 1), margin=1.12):
+def fit_camera(direction, points, up=(0, 0, 1), margin=1.12, aspect=WIDTH / HEIGHT):
     """Centra la unión de todos los fotogramas con una cámara ortográfica fija."""
     d = Vector(direction).normalized()
     hint = Vector(up)
@@ -194,7 +193,7 @@ def fit_camera(direction, points, up=(0, 0, 1), margin=1.12):
     target = right * ((min(sx) + max(sx)) / 2) + screen_up * ((min(sy) + max(sy)) / 2)
     cam = sc.camera(tuple(target + d * 120), tuple(target), 50, up=tuple(hint))
     cam.data.type = "ORTHO"
-    cam.data.ortho_scale = max(max(sx) - min(sx), (max(sy) - min(sy)) * WIDTH / HEIGHT) * margin
+    cam.data.ortho_scale = max(max(sx) - min(sx), (max(sy) - min(sy)) * aspect) * margin
     return cam, (lo + hi) / 2
 
 
@@ -264,7 +263,9 @@ def tag_scene(seq, m):
         screws = tag_screws(m)
         data["screws"] = screws
         root = sc.assembly(seq, data, pivot=(15, 41, 12))
-        gap, turns = 24.0, 3.0
+        # 34 mm deja ver claramente el vástago y la ranura antes de que la
+        # cabeza entre en el pozo profundo de la tapa.
+        gap, turns = 34.0, 3.0
 
         def pose(t):
             e = outward(t)
@@ -272,7 +273,7 @@ def tag_scene(seq, m):
             for obj in screws.children:
                 obj.rotation_euler.z = -2 * math.pi * turns * e
 
-        return root, pose, (0.24, -0.34, 0.91)
+        return root, pose, (0.38, -0.60, 0.70)
     raise KeyError(seq)
 
 
@@ -324,7 +325,7 @@ def receiver_scene(seq, m):
 
     if seq == "receiver-cover":
         p = receiver_parts(m)
-        for unused in ("clip", *p["screws"]):
+        for unused in (p["clip"], *p["screws"]):
             bpy.data.objects.remove(unused, do_unlink=True)
         rear = sc.group("rear", [p["back"], *p["battery"], receiver_board(m), sc.load_xiao(MODELS, m, 7.9)])
         cover = sc.group("front-unit", [p["front"], p["button"], *p["motor"]])

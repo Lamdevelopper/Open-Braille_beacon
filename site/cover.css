@@ -12,7 +12,8 @@
 .pill.dark{background:#1d1d1f;color:#fff}
 .pill:active,.gallery button:active{scale:.97}
 .quiet{display:inline-flex;align-items:center;min-height:46px;color:inherit;text-decoration:none}
-.studio{position:absolute;inset:0;z-index:0;isolation:isolate;container-type:size}
+/* The scene scales with its height. The cap keeps it clear of the title on narrower screens. */
+.studio{position:absolute;inset:0 0 auto;height:min(100%,62vw);z-index:0;isolation:isolate;container-type:size}
 .studio img{position:absolute;max-width:none;object-fit:contain;pointer-events:none;transition:opacity .4s ease,transform .8s var(--spring)}
 .sign{height:100%;width:auto;top:0;left:calc(100cqw - 171cqh);filter:brightness(1.24) contrast(1.04);mask-image:linear-gradient(90deg,transparent 14%,#000 46%,#000 84%,transparent 99%),linear-gradient(#000 74%,transparent 97%);mask-composite:intersect}
 .clip,.solo{width:auto;height:70%;left:calc(100cqw - 17cqh);top:35%;transform:translateX(-50%) rotate(17deg);filter:brightness(1.3) drop-shadow(0 30px 34px #000c)}
@@ -28,7 +29,7 @@
 [data-view=receiver] .gallery::before{transform:translateX(200%)}
 .gallery button{position:relative;min-height:44px;padding:0 1.35rem;border:0;background:none;color:#f5f5f7;font:500 .95rem Figtree,Arial,sans-serif;transition:color .2s,scale .14s}
 .gallery [aria-pressed=true]{color:#1d1d1f}
-.prototype{grid-column:1;grid-row:1;justify-self:start;display:inline-flex;align-items:center;min-height:44px;font-size:.9rem;color:#a1a1a6;text-decoration:none}
+.prototype{justify-self:start;display:inline-flex;align-items:center;min-height:44px;margin-top:1rem;font-size:1.0625rem;line-height:1.3;color:#f5f5f7;text-decoration:underline;text-decoration-color:#a1a1a6;text-underline-offset:.25em}
 .showroom :focus-visible{outline-color:#fff}
 
 .band{padding:clamp(4.5rem,9vw,8.5rem) var(--gutter)}
@@ -50,7 +51,8 @@
 .more{display:flex;flex-wrap:wrap;gap:.25rem 2.2rem;margin-top:1.6rem}
 .more a,.tasks a{text-underline-offset:.25em}
 .more a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}
-.more a:hover,.quiet:hover,.prototype:hover{text-decoration:underline}
+.more a:hover,.quiet:hover{text-decoration:underline}
+.prototype:hover{text-decoration-color:currentColor}
 .tasks{margin-top:2.6rem;border-top:1px solid #d2d2d7}
 .tasks a{display:grid;grid-template-columns:1fr 1.4fr;gap:.3rem 2rem;padding:1.4rem 0;border-bottom:1px solid #d2d2d7;text-decoration:none;font-size:clamp(1.15rem,1.6vw,1.45rem);letter-spacing:0;font-weight:500}
 .tasks a:hover{color:var(--green)}
@@ -75,7 +77,7 @@
 .showroom[data-view=receiver] .clip{transform:translate(-88%,-16%) rotate(9deg) scale(1.05)}
 .dock{grid-row:3;grid-template-columns:1fr}.gallery{grid-column:1;justify-self:center}
 .gallery button{padding:0 1.05rem}
-.prototype{grid-column:1;grid-row:2;justify-self:center;font-size:.85rem}
+.prototype{margin-top:.4rem;font-size:1rem}
 .gestures,.tiles,.tasks a{grid-template-columns:1fr}
 .tile{min-height:470px}
 }
@@ -203,4 +205,81 @@
 .open p{width:min(29em,100% - 2*var(--gutter));max-width:none;margin:1.3rem auto 0;font-size:clamp(1.1rem,1.35vw,1.25rem);line-height:1.22}
 .open img{width:100%;max-width:1680px;margin:clamp(1rem,3vw,3rem) auto}
 .open .pill{margin-top:2rem}
-@media(max-width:850px){.open img{width:150%;max-width:none;margin-left:-25%}.open{overflow:clip}}
+@media(max-width:850px){.open h2{padding-inline:var(--gutter);font-size:1.75rem}.open img{width:124%;max-width:none;margin-left:-12%}.open{overflow:clip}}
+
+/* The hidden sign. Black until the visitor finds it. */
+@property --light{syntax:"<length>";inherits:false;initial-value:0px}
+.find{scroll-margin-top:-16px;position:relative;background:#000;color:#f5f5f7;overflow:clip}
+.find-stage{position:relative;height:min(92svh,980px);min-height:560px;overflow:clip;outline-offset:-6px}
+.find :focus-visible{outline-color:#fff}
+.find h2{color:#fff;font-size:clamp(2rem,3.6vw,3.5rem);text-wrap:balance}
+.find-intro,.find-end{position:absolute;z-index:3;display:grid;justify-items:center;gap:1.2rem;text-align:center;color:#a1a1a6;font-size:clamp(1.1rem,1.35vw,1.3rem);line-height:1.3}
+.find-intro{inset:0;align-content:center;padding:0 var(--gutter);transition:opacity .4s ease,visibility .4s}
+.find-intro p,.find-end p{max-width:27em}
+.find button{font:500 1rem Figtree,Arial,sans-serif;border:0;cursor:pointer}
+.find-clip{position:absolute;z-index:2;inset:0 auto auto 0;opacity:0;transition:opacity .3s;pointer-events:none}
+.find-clip .knob{position:absolute;translate:-50% -50%;width:64px;height:64px;scale:1;box-shadow:inset 0 2px 1px #d8f8e1}
+.find-clip .knob::before{scale:.7}
+.find-waves i{position:absolute;width:46vmin;height:46vmin;margin:-23vmin;border-radius:50%;border:2px solid #9ad8ac;pointer-events:none}
+.find-sign{position:absolute;max-width:none;height:auto;opacity:0;filter:brightness(1.15);mask-image:radial-gradient(circle at 58% 50%,#000 calc(var(--light)*.45),transparent var(--light)),linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-composite:intersect;pointer-events:none}
+[data-state=playing] .find-stage{cursor:none;touch-action:none}
+[data-state=playing] .find-intro,[data-state=found] .find-intro{opacity:0;visibility:hidden}
+[data-state=playing] .find-clip{opacity:1}
+[data-state=found] .find-sign{opacity:1;--light:min(44vw,460px);transition:--light 1.6s var(--ease-out),opacity .2s}
+.find-end{top:50%;translate:0 -50%;width:min(38%,30rem);justify-items:start;text-align:left}
+.find-end[hidden],.find-bar[hidden]{display:none}
+.find-end[data-side=left]{left:var(--gutter)}.find-end[data-side=right]{right:var(--gutter)}
+.find-end h2{outline:0}.find-end .ctas{margin-top:.6rem}
+.find-bar{position:absolute;z-index:4;left:50%;bottom:1.5rem;translate:-50% 0;display:flex;align-items:center;gap:.4rem;padding:.4rem .4rem .4rem 1.4rem;border-radius:99px;background:#2a2a2dd9;backdrop-filter:blur(20px) saturate(180%);white-space:nowrap}
+.find-bar p{display:grid;margin-right:1rem;line-height:1.2;min-width:15.5rem}
+.find-bar strong{font-weight:500;color:#fff;font-size:1.1rem}
+.find-bar span{color:#b4b4b9;font-size:.9rem}
+.find-bar button{min-height:44px;padding:0 1.1rem;border-radius:99px;background:#ffffff1f;color:#fff;transition:scale .14s var(--ease-out),background .16s}
+.find-bar button:active{scale:.97}
+.find-bar [data-find=sound][aria-pressed=false]{text-decoration:line-through;color:#b4b4b9}
+@media(max-width:850px){
+.find-end,.find-end[data-side]{left:0;right:0;top:auto;bottom:2rem;translate:none;width:auto;padding-inline:var(--gutter);justify-items:center;text-align:center}
+.find-end .ctas{justify-content:center;margin-top:0}
+[data-state=found] .find-sign{--light:300px}
+.find-bar{flex-wrap:wrap;justify-content:center;border-radius:26px;width:calc(100% - 2*var(--gutter));padding:1rem;bottom:1rem}
+.find-bar p{width:100%;text-align:center;margin:0 0 .4rem;min-width:0}
+}
+@media(prefers-reduced-motion:reduce){[data-state=found] .find-sign{transition:opacity .3s!important}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.find-bar{background:#2a2a2d;backdrop-filter:none}}
+
+.find-end .quiet{color:#f5f5f7}
+.page-index .patterns{grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
+.page-index .feel>*{min-width:0}
+
+/* Live models. The pictures leave once the canvas has drawn its first frame. */
+.live-model{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .35s ease;touch-action:pan-y;outline-offset:-8px}
+.live-model.is-near{cursor:grab}.live-model.is-held{cursor:grabbing}
+.live-model.is-moving{touch-action:none}.live-model.is-moving.is-near{cursor:move}
+.is-live .live-model{opacity:1}
+.showroom .is-live :is(.clip,.solo){opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+.model-tools{position:absolute;z-index:3;right:var(--gutter);bottom:calc(1.75rem + 4px);display:flex;align-items:center;gap:.25rem;color:#a1a1a6;font-size:.9rem}
+.model-tools[hidden]{display:none}
+.model-tools span{margin-right:.5rem}
+.model-tools button{display:grid;place-items:center;min-width:44px;height:44px;padding:0;border:0;border-radius:99px;background:none;color:#f5f5f7;font:500 .9rem Figtree,Arial,sans-serif;cursor:pointer;transition:scale .14s var(--ease-out),background .16s}
+.model-tools button:hover{background:#ffffff1f}
+.model-tools button:active{scale:.94}
+.model-tools [aria-pressed=true],.model-tools [aria-pressed=true]:hover{background:#f5f5f7;color:#1d1d1f}
+.model-tools svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.model-tools [data-model=reset]{padding:0 .9rem}
+.model-tools:not(.is-changed) [data-model=reset],.model-tools.is-changed span{display:none}
+@media(max-width:850px),(max-aspect-ratio:5/4){
+.studio{inset:auto 0 112px;height:min(43svh,108vw)}
+.model-tools{right:auto;left:50%;translate:-50% 0;bottom:72px;white-space:nowrap}
+}
+
+
+/* The question that starts the project, and the reasons behind the design */
+.ask{padding-block:clamp(5rem,12vw,11rem) clamp(2rem,4vw,4rem);text-align:center}
+.ask h2{font-size:clamp(2.1rem,4.7vw,4.6rem);max-width:19ch}
+.ask p{width:min(100%,33em);margin:1.4rem auto 0;font-size:clamp(1.1rem,1.4vw,1.3rem);line-height:1.38}
+.ask h2+p{margin-top:2.4rem}
+.choices dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2.2rem,4vw,3.6rem) clamp(2rem,7vw,7rem);max-width:1040px;margin:clamp(2.5rem,5vw,4.5rem) auto}
+.choices dt{font-size:clamp(1.3rem,1.8vw,1.65rem);line-height:1.15;color:#000}
+.choices dd{margin-top:.6rem;font-size:1.0625rem;line-height:1.42;max-width:36em}
+@media(max-width:850px){.choices dl{grid-template-columns:minmax(0,1fr)}}
+.page-index>.band{scroll-margin-top:-16px}

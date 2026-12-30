@@ -11,6 +11,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory site
 - `parts.json`: shopping list. `legal.json`: legal pages.
 - `build.mjs`: writes `site/*.html` and `site/es/*.html`. Do not edit those by hand, except `site/setup.html`: only its header and footer are generated.
 - `site/styles.css`, `site/*.js`: edited directly.
+- Names in visible text: "tag" and "clip" in English, "baliza" and "clip" in Spanish. The part that hooks onto clothes is the "belt clip" or "pinza". File names, links and IDs keep `receiver`.
 
 Tests: `node --test "tests/web/*.test.mjs"`.
 

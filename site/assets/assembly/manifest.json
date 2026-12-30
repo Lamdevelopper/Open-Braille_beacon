@@ -3,5 +3,60 @@
     "frames": 24,
     "width": 1200,
     "height": 900
+  },
+  "tag-board": {
+    "frames": 24,
+    "width": 1200,
+    "height": 900
+  },
+  "tag-holder": {
+    "frames": 24,
+    "width": 1200,
+    "height": 900
+  },
+  "tag-cells": {
+    "frames": 24,
+    "width": 1200,
+    "height": 900
+  },
+  "tag-cover": {
+    "frames": 24,
+    "width": 1200,
+    "height": 900
+  },
+  "tag-screws": {
+    "frames": 24,
+    "width": 1200,
+    "height": 900
+  },
+  "receiver-battery": {
+    "frames": 24,
+    "width": 1200,
+    "height": 900
+  },
+  "receiver-motor": {
+    "frames": 24,
+    "width": 1200,
+    "height": 900
+  },
+  "receiver-board": {
+    "frames": 24,
+    "width": 1200,
+    "height": 900
+  },
+  "receiver-clip": {
+    "frames": 24,
+    "width": 1200,
+    "height": 900
+  },
+  "receiver-cover": {
+    "frames": 24,
+    "width": 1200,
+    "height": 900
+  },
+  "receiver-xiao": {
+    "frames": 24,
+    "width": 1200,
+    "height": 900
   }
 }
