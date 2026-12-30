@@ -8,13 +8,15 @@ Zephyr 4.4.3 applications for the wall tag and the receiver. Protocol: [`protoco
 
 Ready-made files are in [`site/firmware`](../site/firmware). The page `site/setup.html` guides people through all of this in English and Spanish.
 
-### Receiver: USB cable only
+### Receiver, or tag made with a XIAO: USB cable only
 
 1. Connect the XIAO nRF52840 to a computer with a USB-C **data** cable.
 2. New board: press its reset button twice. Receiver already in use: hold the button for 10 seconds, until it vibrates 4 times.
-3. Copy `obb-receiver-<version>.uf2` to the USB drive that appears. It restarts by itself.
+3. Copy `obb-receiver-<version>.uf2` or `obb-tag-xiao-<version>.uf2` to the USB drive that appears. It restarts by itself.
 
-### Tag, first load: programming cable
+A XIAO tag takes the reed switch, or a button, between `D1` and `GND`. It is set up over Bluetooth like any other tag, but it updates only over USB and has no automatic return to the old version. Wiring for both boards: [breadboard prototype](../hardware/prototipo-protoboard.md) (Spanish).
+
+### Tag with its own board, first load: programming cable
 
 A new module has no bootloader. This step is needed once per tag. Any CMSIS-DAP or J-Link programmer works. A Raspberry Pi Pico is a cheap one:
 
@@ -91,8 +93,9 @@ west update
 west packages pip --install
 west sdk install -t arm-zephyr-eabi
 west build -b obb_tag -d build\tag Open-Braille_beacon\firmware\tag --sysbuild
+west build -b xiao_ble -d build\tag-xiao Open-Braille_beacon\firmware\tag
 west build -b xiao_ble -d build\receiver Open-Braille_beacon\firmware\receiver
-python Open-Braille_beacon\firmware\package.py build\tag build\receiver
+python Open-Braille_beacon\firmware\package.py build\tag build\tag-xiao build\receiver
 ```
 
 To try either one without its hardware, build it for `nrf52840dk/nrf52840`. Button 1 is the magnet or the button, and LED 2 is the motor.
@@ -108,6 +111,7 @@ In simulation, with the real bootloader and both applications exchanging radio p
 - [x] A 1 second magnet is ignored; a longer one opens setup mode, which closes by itself.
 - [x] A valid update installs and stays. One signed with another key is refused. One that never confirms is rolled back.
 - [x] The 10 second press requests the USB bootloader.
+- [x] The published XIAO tag and XIAO receiver files, working together.
 - [x] The web page against a fake tag: `node --test "tests/web/*.test.mjs"`.
 
 Not tested yet:
@@ -115,4 +119,5 @@ Not tested yet:
 - [ ] Anything on real hardware, including range, thresholds and vibration strength.
 - [ ] A real Bluetooth connection between the web page and a tag.
 - [ ] The address filter that limits guidance to one tag. The simulator does not have it, so it was bypassed there.
-- [ ] Current draw and battery measurement on both devices.
+- [ ] The low-power magnet detection of the tag board. The simulator does not have that mode, so it was tested with the normal one.
+- [ ] Current draw and battery measurement on both devices, including a XIAO tag on two AAA cells.

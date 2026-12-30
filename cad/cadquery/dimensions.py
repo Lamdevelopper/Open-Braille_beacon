@@ -22,8 +22,9 @@ BED_CHAMFER = 0.4  # absorbs elephant foot on the base
 PCB_X, PCB_Y, PCB_T, PCB_R = 30.0, 82.0, 1.6, 3.0
 SCREWS = [(2.6, 2.6), (27.4, 2.6)]
 LED = (17.3, 63.1)
-REED_Y = 70.5
-BATTERY_PINS = [(8.65, 58.2), (21.35, 58.2)]
+REED_Y = 63.97  # middle of the glass
+REED_PINS = [(1.4, 75.4), (1.4, 52.54)]
+BATTERY_PINS = [(9.05, 58.2), (21.75, 58.2)]
 PARTS_H = 13.0  # tallest part above the PCB (AAA cells in their holder)
 CX, CY = PCB_X / 2, PCB_Y / 2
 

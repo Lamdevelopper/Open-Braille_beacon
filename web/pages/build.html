@@ -1,0 +1,161 @@
+title: {{Build guide||Guía de construcción}} | Open Braille Beacon
+description: {{How to make a wall tag and a receiver: breadboard test, 3D printing, boards, soldering, firmware, assembly and installation.||Cómo hacer un tag de pared y un receptor: prueba en protoboard, impresión 3D, placas, soldadura, firmware, ensamble e instalación.}}
+---
+      <header class="page-head">
+        <h1>{{Build guide||Guía de construcción}}</h1>
+        <p class="lead">{{Start with the breadboard. It takes few parts, and it shows if the idea works in your corridor before you print or order anything.||Empieza por la protoboard. Lleva pocas piezas y muestra si la idea funciona en tu pasillo antes de imprimir o pedir algo.}}</p>
+        <p class="note">{{Nobody has built these devices yet, so you may find errors. If a step does not work, tell us and we will fix the guide.||Nadie ha construido estos dispositivos todavía, así que puedes encontrar errores. Si un paso no funciona, avísanos y corregimos la guía.}} <a href="%REPO%/issues/new?title={{Problem%20in%20the%20build%20guide||Problema%20en%20la%20guía}}">{{Report a problem||Reportar un problema}}</a></p>
+      </header>
+
+      <div class="guide">
+        <nav class="toc" aria-label="{{Steps||Pasos}}">
+          <ol>
+            <li><a href="#prototype">{{Test on a breadboard||Probar en protoboard}}</a></li>
+            <li><a href="#print">{{Print the cases||Imprimir las cajas}}</a></li>
+            <li><a href="#boards">{{Order the boards||Pedir las placas}}</a></li>
+            <li><a href="#solder">{{Solder the receiver||Soldar el receptor}}</a></li>
+            <li><a href="#assemble">{{Assemble the receiver||Ensamblar el receptor}}</a></li>
+            <li><a href="#tag">{{Make the wall tag||Hacer el tag de pared}}</a></li>
+            <li><a href="#install">{{Install it||Instalarlo}}</a></li>
+            <li><a href="#check">{{Check it||Comprobarlo}}</a></li>
+          </ol>
+        </nav>
+
+        <div class="guide-body">
+          <section id="prototype">
+            <h2>1. {{Test on a breadboard||Probar en protoboard}}</h2>
+            <p>{{Two XIAO nRF52840 boards: one acts as the tag, the other as the receiver.||Dos placas XIAO nRF52840: una hace de tag y la otra de receptor.}} <a href="parts.html">{{Parts, about 606 MXN||Piezas, unos 606 MXN}}</a></p>
+            <h3>{{Load the programs||Carga los programas}}</h3>
+            <ol>
+              <li>{{Download the file for each board:||Descarga el archivo de cada placa:}} <a href="@/firmware/obb-tag-xiao-0.1.0.uf2" download>{{tag||tag}}</a>, <a href="@/firmware/obb-receiver-0.1.0.uf2" download>{{receiver||receptor}}</a>.</li>
+              <li>{{Connect the board with a USB-C <strong>data</strong> cable and press its small reset button twice, quickly. A USB drive appears.||Conecta la placa con un cable USB-C <strong>de datos</strong> y pulsa dos veces seguidas su botón pequeño de reset. Aparece una unidad USB.}}</li>
+              <li>{{Copy the file to that drive. The board restarts by itself. The red light of the tag blinks twice.||Copia el archivo a esa unidad. La placa se reinicia sola. La luz roja del tag parpadea dos veces.}}</li>
+            </ol>
+            <h3>{{Connect the receiver||Conecta el receptor}}</h3>
+            <p>{{Solder the header pins first, and keep USB unplugged while you wire.||Suelda primero los pines y desconecta el USB mientras armas.}}</p>
+            <div class="table-scroll"><table>
+              <thead><tr><th scope="col">{{From||Desde}}</th><th scope="col">{{To||Hasta}}</th></tr></thead>
+              <tbody>
+                <tr><td><code>D1</code></td><td>{{Button. The other side of the button goes to <code>GND</code>||Botón. El otro lado del botón va a <code>GND</code>}}</td></tr>
+                <tr><td><code>D2</code></td><td>{{1 kΩ resistor, then the <strong>base</strong> of the 2N2222||Resistencia de 1 kΩ y luego la <strong>base</strong> del 2N2222}}</td></tr>
+                <tr><td>{{<strong>Emitter</strong> of the 2N2222||<strong>Emisor</strong> del 2N2222}}</td><td><code>GND</code></td></tr>
+                <tr><td>{{<strong>Collector</strong> of the 2N2222||<strong>Colector</strong> del 2N2222}}</td><td>{{One wire of the motor||Un cable del motor}}</td></tr>
+                <tr><td><code>3V3</code></td><td>{{The other wire of the motor||El otro cable del motor}}</td></tr>
+                <tr><td>{{1N5819 diode||Diodo 1N5819}}</td><td>{{Across the motor, stripe toward <code>3V3</code>||En paralelo con el motor, con la franja hacia <code>3V3</code>}}</td></tr>
+              </tbody>
+            </table></div>
+            <p>{{The pin order of the 2N2222 depends on the maker, so look it up for yours. Never connect the motor straight to <code>D2</code>: it can damage the board.||El orden de las patas del 2N2222 depende del fabricante, así que búscalo para el tuyo. Nunca conectes el motor directo a <code>D2</code>: puede dañar la placa.}}</p>
+            <h3>{{Connect the tag||Conecta el tag}}</h3>
+            <p>{{Put the reed switch between <code>D1</code> and <code>GND</code>. It is glass: hold each leg near the body while you bend it. With the factory settings the tag also works with nothing connected.||Pon el reed switch entre <code>D1</code> y <code>GND</code>. Es de vidrio: sujeta cada pata cerca del cuerpo mientras la doblas. Con los ajustes de fábrica, el tag también funciona sin nada conectado.}}</p>
+            <h3>{{Walk||Camina}}</h3>
+            <ol>
+              <li>{{Power the tag and leave it at the height of a sign. Power the receiver. It vibrates once.||Alimenta el tag y déjalo a la altura de un letrero. Alimenta el receptor. Vibra una vez.}}</li>
+              <li>{{Press the button and wait 7 seconds. One short pulse means it found a Braille sign.||Pulsa el botón y espera 7 segundos. Un pulso corto significa que encontró un letrero en Braille.}}</li>
+              <li>{{Hold the button for a second, then walk toward the tag. The pulses should speed up.||Mantén el botón un segundo y camina hacia el tag. Los pulsos deben acelerarse.}}</li>
+              <li>{{Write down the farthest distance where it finds the tag and where each rhythm changes. Repeat three times, and also with your body in between.||Anota la distancia máxima a la que encuentra el tag y dónde cambia cada ritmo. Repite tres veces, y también con tu cuerpo en medio.}}</li>
+            </ol>
+            <details><summary>{{It does not work||No funciona}}</summary>
+              <ul>
+                <li>{{Three long pulses: it found no tag. Check that the tag has power, go closer and try again.||Tres pulsos largos: no encontró ningún tag. Revisa que tenga energía, acércate y repite.}}</li>
+                <li>{{Two long pulses every 5 seconds: it lost the signal.||Dos pulsos largos cada 5 segundos: perdió la señal.}}</li>
+                <li>{{It never vibrates: check the transistor legs and the resistor.||No vibra nunca: revisa las patas del transistor y la resistencia.}}</li>
+                <li>{{It turns off after a while: some power banks cut off devices that use very little current. Use a laptop.||Se apaga después de un rato: algunas baterías externas cortan cuando el consumo es muy bajo. Usa una laptop.}}</li>
+              </ul>
+            </details>
+            <p class="gate">{{Go on only if it finds the tag, tells far from near in a real corridor, and you can feel the difference without looking.||Sigue solo si encuentra el tag, distingue lejos de cerca en un pasillo real y sientes la diferencia sin mirar.}}</p>
+          </section>
+
+          <section id="print">
+            <h2>2. {{Print the cases||Imprimir las cajas}}</h2>
+            <p>{{Any filament printer with a 0.4 mm nozzle. The files are already turned the right way up and need no supports.||Sirve cualquier impresora de filamento con boquilla de 0.4 mm. Los archivos ya vienen orientados y no necesitan soportes.}} <a href="%REPO%/tree/main/cad/exports/stl">{{Download the STL files||Descargar los archivos STL}}</a></p>
+            <dl class="specs">
+              <div><dt>{{Material||Material}}</dt><dd>{{PETG. ASA if it gets sun or heat. PLA only to test the fit||PETG. ASA si recibe sol o calor. PLA solo para probar el ajuste}}</dd></div>
+              <div><dt>{{Layer||Capa}}</dt><dd>0.2 mm</dd></div>
+              <div><dt>{{Walls||Paredes}}</dt><dd>{{4, and 5 for the clip||4, y 5 para el clip}}</dd></div>
+              <div><dt>{{Infill||Relleno}}</dt><dd>{{30 % or more||30 % o más}}</dd></div>
+              <div><dt>{{Color||Color}}</dt><dd>{{White or light for the tag, so its light shows through||Blanco o claro para el tag, para que se vea su luz}}</dd></div>
+              <div><dt>{{Material used||Material usado}}</dt><dd>{{About 29 g per device||Unos 29 g por dispositivo}}</dd></div>
+            </dl>
+            <ol>
+              <li>{{Print <code>fit_coupon.stl</code> first. It shows which screw hole grips and which slot fits on your printer. Copy those two values to <code>dimensions.py</code> if they differ.||Imprime primero <code>fit_coupon.stl</code>. Muestra qué agujero sujeta el tornillo y qué ranura ajusta en tu impresora. Copia esos dos valores a <code>dimensions.py</code> si son distintos.}}</li>
+              <li>{{Print the rest. The clip lies on its side: printed standing up, it splits between layers.||Imprime el resto. El clip va acostado: impreso de pie se parte entre capas.}}</li>
+              <li>{{Feel the Braille dots on the button. Sand them lightly if they are rough.||Toca los puntos Braille del botón. Líjalos un poco si están ásperos.}}</li>
+            </ol>
+            <p class="note">{{Do not use carbon fiber, metal-filled or other conductive filament. It blocks the antenna.||No uses filamento con fibra de carbono, metal u otro material conductor. Bloquea la antena.}}</p>
+          </section>
+
+          <section id="boards">
+            <h2>3. {{Order the boards||Pedir las placas}}</h2>
+            <p>{{Any board maker works. Upload the zip file from each <code>fabrication</code> folder:||Sirve cualquier fabricante. Sube el zip que está en cada carpeta <code>fabrication</code>:}} <a href="%REPO%/tree/main/hardware/receiver/fabrication">{{receiver||receptor}}</a>, <a href="%REPO%/tree/main/hardware/tag/fabrication">tag</a>.</p>
+            <dl class="specs">
+              <div><dt>{{Layers||Capas}}</dt><dd>2</dd></div>
+              <div><dt>{{Thickness||Grosor}}</dt><dd>1.6 mm</dd></div>
+              <div><dt>{{Finish and color||Acabado y color}}</dt><dd>{{Any||Cualquiera}}</dd></div>
+              <div><dt>{{Minimum order||Pedido mínimo}}</dt><dd>{{Usually 5 boards||Normalmente 5 placas}}</dd></div>
+            </dl>
+            <p>{{Before paying, print the board drawing at 1:1 and lay the real XIAO and battery holder on it. Check that every part in <code>bom.csv</code> is in stock.||Antes de pagar, imprime el dibujo de la placa a escala 1:1 y pon encima la XIAO y el portapilas reales. Comprueba que haya existencias de cada pieza de <code>bom.csv</code>.}}</p>
+          </section>
+
+          <section id="solder">
+            <h2>4. {{Solder the receiver||Soldar el receptor}}</h2>
+            <figure class="step"><img src="@/assets/receiver-step-1.webp" width="1200" height="900" loading="lazy" alt="{{The XIAO above the back of the receiver board. Its USB port points to the side marked USB SIDE.||La XIAO sobre la parte de atrás de la placa. Su puerto USB apunta al lado marcado USB SIDE.}}"></figure>
+            <ol>
+              <li>{{Solder the small parts, the button and the switch on the front.||Suelda en el frente los componentes pequeños, el botón y el interruptor.}}</li>
+              <li>{{Load the firmware on the XIAO and test it <strong>before</strong> soldering it down.||Carga el firmware en la XIAO y pruébala <strong>antes</strong> de soldarla.}}</li>
+              <li>{{Lay the XIAO on the back, parts facing out and USB on the side marked <code>USB SIDE</code>. Solder two opposite corners, check that it is flat, then solder the other edge pads.||Pon la XIAO en la parte de atrás, con los componentes hacia afuera y el USB en el lado marcado <code>USB SIDE</code>. Suelda dos esquinas opuestas, revisa que quede plana y suelda los demás bordes.}}</li>
+              <li>{{From the front, fill the two slots below the button with solder, heating each for 2 to 3 seconds. They reach the battery pads of the XIAO.||Desde el frente, rellena con soldadura las dos ranuras bajo el botón, calentando cada una 2 o 3 segundos. Llegan a los contactos de batería de la XIAO.}}</li>
+              <li>{{With a meter, check that <code>B+</code> and <code>B-</code> are not shorted, with the switch in both positions. Mark which position is on.||Con un multímetro, comprueba que <code>B+</code> y <code>B-</code> no estén en corto, con el interruptor en ambas posiciones. Marca cuál es encendido.}}</li>
+              <li>{{Solder the motor to <code>M+</code> and <code>M-</code>. Either way round works.||Suelda el motor a <code>M+</code> y <code>M-</code>. Funciona en cualquier sentido.}}</li>
+            </ol>
+            <div class="warning"><h3>{{The battery can catch fire||La batería puede incendiarse}}</h3><p>{{Check its polarity with a meter. Cut and solder one wire at a time, first <code>B-</code>, then <code>B+</code>, and never let the two touch. There is no protection against a reversed battery. Never press, drill or puncture it, and do not leave the first charge alone.||Comprueba su polaridad con un multímetro. Corta y suelda un cable a la vez, primero <code>B-</code> y luego <code>B+</code>, sin que se toquen nunca. No hay protección contra una batería invertida. No la presiones, taladres ni perfores, y no dejes sola la primera carga.}}</p></div>
+          </section>
+
+          <section id="assemble">
+            <h2>5. {{Assemble the receiver||Ensamblar el receptor}}</h2>
+            <ol class="picture-steps">
+              <li><img src="@/assets/receiver-step-3.webp" width="1200" height="900" loading="lazy" alt="{{The battery above the back case, at the end without the screw holes.||La batería sobre la base, en el extremo sin agujeros de tornillo.}}"><p>{{Put the battery in the back case, with thin foam on top.||Pon la batería en la base, con espuma delgada encima.}}</p></li>
+              <li><img src="@/assets/receiver-step-4.webp" width="1200" height="900" loading="lazy" alt="{{The board above the back case, button side up.||La placa sobre la base, con el botón hacia arriba.}}"><p>{{Lower the board in. The USB port and the switch line up with their openings.||Baja la placa. El puerto USB y el interruptor quedan en sus aberturas.}}</p></li>
+              <li><img src="@/assets/receiver-step-5.webp" width="1200" height="900" loading="lazy" alt="{{The front case and the yellow button above the board and battery.||La tapa y el botón amarillo sobre la placa y la batería.}}"><p>{{Glue the motor into the ring of the front case, so it touches the wall. Add the button and hook the front on.||Pega el motor en el anillo de la tapa, tocando la pared. Pon el botón y engancha la tapa.}}</p></li>
+              <li><img src="@/assets/receiver-step-6.webp" width="1200" height="900" loading="lazy" alt="{{The closed case face down, with the clip and two screws above it.||La caja cerrada boca abajo, con el clip y dos tornillos encima.}}"><p>{{Turn it over, fit the clip and drive two M2 × 16 countersunk screws gently. They close the case and hold the board.||Dale la vuelta, coloca el clip y aprieta con cuidado dos tornillos M2 × 16 avellanados. Cierran la caja y sujetan la placa.}}</p></li>
+            </ol>
+            <p class="note">{{The switch must be on to charge, because it disconnects the battery. A full charge takes about 5 to 6 hours.||El interruptor debe estar encendido para cargar, porque desconecta la batería. Una carga completa toma de 5 a 6 horas.}}</p>
+          </section>
+
+          <section id="tag">
+            <h2>6. {{Make the wall tag||Hacer el tag de pared}}</h2>
+            <ol>
+              <li>{{Solder the parts and trim the pins of the battery holder to 1.5 mm, or they will touch the case.||Suelda los componentes y corta las patas del portapilas a 1.5 mm, o tocarán la caja.}}</li>
+              <li>{{Load the firmware the first time with a cable. A Raspberry Pi Pico works as the programmer. <strong>Take the batteries out first.</strong>||Carga el firmware la primera vez con cable. Una Raspberry Pi Pico sirve de programador. <strong>Quita antes las pilas.</strong>}} <a href="%REPO%/blob/main/firmware/README.md">{{Wiring and command||Conexiones y comando (en inglés)}}</a></li>
+              <li>{{Later updates need no cable: open the set-up page and hold a magnet to the side for 3 seconds.||Las actualizaciones siguientes no necesitan cable: abre la página de configuración y acerca un imán al costado 3 segundos.}} <a href="@/setup.html">{{Set-up page||Página de configuración}}</a></li>
+            </ol>
+            <ol class="picture-steps">
+              <li><img src="@/assets/tag-step-2.webp" width="1200" height="900" loading="lazy" alt="{{The board of the tag above the plate that goes on the wall.||La placa del tag sobre la base que va en la pared.}}"><p>{{Lay the board on the posts of the back plate, antenna at the top.||Pon la placa sobre los postes de la base, con la antena arriba.}}</p></li>
+              <li><img src="@/assets/tag-step-3.webp" width="1200" height="900" loading="lazy" alt="{{Two AAA batteries above their holder, pointing in opposite directions.||Dos pilas AAA sobre su portapilas, en sentidos opuestos.}}"><p>{{Insert two alkaline or NiMH AAA cells. Do not use 1.5 V lithium cells: two of them reach the limit of the chip.||Pon dos pilas AAA alcalinas o NiMH. No uses pilas de litio de 1.5 V: dos de ellas llegan al límite del chip.}}</p></li>
+              <li><img src="@/assets/tag-step-4.webp" width="1200" height="900" loading="lazy" alt="{{The cover and two screws above the tag.||La tapa y dos tornillos sobre el tag.}}"><p>{{Tuck the top of the cover under the hook, lower it and drive two M2 × 10 countersunk screws gently.||Mete la parte de arriba de la tapa bajo el gancho, bájala y aprieta con cuidado dos tornillos M2 × 10 avellanados.}}</p></li>
+            </ol>
+          </section>
+
+          <section id="install">
+            <h2>7. {{Install it||Instalarlo}}</h2>
+            <ol>
+              <li>{{Open the set-up page. Choose what the tag marks, give it a number and <strong>set a PIN</strong>. Without a PIN, anyone with a magnet could change it.||Abre la página de configuración. Elige qué señala el tag, dale un número y <strong>pon un PIN</strong>. Sin PIN, cualquiera con un imán podría cambiarlo.}}</li>
+              <li>{{Fix the back plate beside the sign, with 25 × 60 mm VHB tape or two M3 countersunk screws. Do not cover the text or the Braille, and leave room for a hand to read it.||Fija la base junto al letrero, con cinta VHB de 25 × 60 mm o dos tornillos M3 avellanados. No tapes el texto ni el Braille, y deja espacio para leerlo con la mano.}}</li>
+              <li>{{Keep metal away from the top of the tag, where the antenna is.||Mantén el metal lejos de la parte de arriba del tag, donde está la antena.}}</li>
+              <li>{{Walk to it from every entrance with the receiver, and write down where it works badly.||Camina hacia él con el receptor desde cada entrada y anota dónde funciona mal.}}</li>
+            </ol>
+          </section>
+
+          <section id="check">
+            <h2>8. {{Check it||Comprobarlo}}</h2>
+            <ul class="checks">
+              <li>{{The receiver runs on its battery alone, and the battery stays cool while charging.||El receptor funciona solo con su batería, y la batería no se calienta al cargar.}}</li>
+              <li>{{The button clicks when pressed from any side.||El botón hace clic al pulsarlo desde cualquier lado.}}</li>
+              <li>{{The vibration is clear through clothing.||La vibración se siente bien a través de la ropa.}}</li>
+              <li>{{The clip holds on a belt, a pocket and a bag strap.||El clip se sujeta a un cinturón, un bolsillo y la correa de una bolsa.}}</li>
+              <li>{{The magnet opens the set-up mode through the side of the tag.||El imán abre el modo de configuración a través del costado del tag.}}</li>
+            </ul>
+            <p>{{If you test with blind people, stay with them the whole time. The prototype does not replace a cane and does not warn about obstacles.||Si pruebas con personas ciegas, acompáñalas todo el tiempo. El prototipo no sustituye el bastón ni avisa de obstáculos.}}</p>
+            <p class="actions"><a class="button" href="%REPO%/issues/new?title={{Prototype%20results||Resultados%20del%20prototipo}}">{{Send your results||Enviar tus resultados}}</a></p>
+          </section>
+        </div>
+      </div>

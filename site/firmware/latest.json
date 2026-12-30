@@ -2,6 +2,7 @@
   "version": "0.1.0",
   "tagUpdate": "obb-tag-0.1.0-update.bin",
   "tagFull": "obb-tag-0.1.0-full.hex",
+  "tagXiao": "obb-tag-xiao-0.1.0.uf2",
   "receiverVersion": "0.1.0",
   "receiver": "obb-receiver-0.1.0.uf2"
 }

@@ -1,0 +1,406 @@
+{
+  "license": {
+    "title": [
+      "Licenses",
+      "Licencias"
+    ],
+    "sections": [
+      {
+        "body": [
+          [
+            "<p>Open Braille Beacon uses a <strong>dual licensing</strong> model so keep hardware and software separate, matching how the two domains differ in practice and regulation:</p>",
+            "<p>Open Braille Beacon utiliza un modelo de <strong>doble licencia</strong> para mantener el hardware y el software separados, reflejando cómo ambos ámbitos difieren en la práctica y la regulación:</p>"
+          ],
+          [
+            "<ul><li><strong>Software</strong> (firmware, protocol specs, website source, scripts), licensed under <strong>GNU General Public License v3.0 (GPLv3)</strong>.</li><li><strong>Hardware</strong> (CAD models, enclosure designs, PCB layouts, schematics), licensed under <strong>CERN Open Hardware Licence v2 - Strongly Reciprocal (CERN-OHL-S)</strong>.</li></ul>",
+            "<ul><li><strong>Software</strong> (firmware, especificaciones de protocolo, código fuente del sitio web, scripts), bajo <strong>GNU General Public License v3.0 (GPLv3)</strong>.</li><li><strong>Hardware</strong> (modelos CAD, diseños de carcasas, diseños de PCB, esquemáticos), bajo <strong>CERN Open Hardware Licence v2 - Strongly Reciprocal (CERN-OHL-S)</strong>.</li></ul>"
+          ]
+        ],
+        "h2": [
+          "Dual-licensed open-source project",
+          "Proyecto de código abierto con doble licencia"
+        ]
+      },
+      {
+        "body": [
+          [
+            "<ul><li>Perpetual, worldwide, non-exclusive, royalty-free permission to run, study, share, and modify the software.</li><li>Copyleft requirement: any derivative work must to be distributed under the same GPLv3 terms.</li><li>Source code must to be made available when distributing the software.</li></ul>",
+            "<ul><li>Permiso perpetuo, mundial, no exclusivo y libre de regalías para ejecutar, estudiar, compartir y modificar el software.</li><li>Requisito de copyleft: cualquier trabajo derivado debe distribuirse bajo los mismos términos de GPLv3.</li><li>El código fuente debe estar disponible al distribuir el software.</li></ul>"
+          ]
+        ],
+        "h2": [
+          "What GPLv3 grants (software)",
+          "Qué otorga GPLv3 (software)"
+        ]
+      },
+      {
+        "body": [
+          [
+            "<ul><li>Perpetual, worldwide, non-exclusive, royalty-free permission to make, study, share, and modify the hardware designs.</li><li>Reciprocity requirement: modified hardware must to be released under the same CERN-OHL-S terms.</li><li>Design files (CAD, schematics, PCB layouts) need to be made available when distributing the hardware.</li><li>No requirement to distribute the manufactured physical product itself, only the design files.</li></ul>",
+            "<ul><li>Permiso perpetuo, mundial, no exclusivo y libre de regalías para hacer, estudiar, compartir y modificar los diseños de hardware.</li><li>Requisito de reciprocidad: el hardware modificado debe publicarse bajo los mismos términos de CERN-OHL-S.</li><li>Los archivos de diseño (CAD, esquemáticos, diseños de PCB) deben estar disponibles al distribuir el hardware.</li><li>No hay requisito de distribuir el producto físico fabricado en sí, solo los archivos de diseño.</li></ul>"
+          ]
+        ],
+        "h2": [
+          "What CERN-OHL-S grants (hardware)",
+          "Qué otorga CERN-OHL-S (hardware)"
+        ]
+      },
+      {
+        "body": [
+          [
+            "<ul><li>Neither license grants permission to use the trade names, trademarks, service marks, or product names of the contributors, except for reasonable and customary descriptive use.</li><li>Neither license includes a patent grant from contributors to recipients.</li></ul>",
+            "<ul><li>Ninguna licencia otorga permiso para usar los nombres comerciales, marcas registradas, marcas de servicio o nombres de producto de los contribuyentes, excepto para uso descriptivo razonable y habitual.</li><li>Ninguna licencia incluye una concesión de patentes de los contribuyentes a los destinatarios.</li></ul>"
+          ]
+        ],
+        "h2": [
+          "What the licenses do not grant",
+          "Qué no otorgan las licencias"
+        ]
+      },
+      {
+        "body": [
+          [
+            "<p>Both licenses disclaim warranties and limit liability to the same extent:</p>",
+            "<p>Ambas licencias renuncian a garantías y limitan la responsabilidad en la misma medida:</p>"
+          ],
+          [
+            "<ul><li>The work is provided <strong>&quot;AS IS&quot;</strong> without warranties of any kind.</li><li>No contributor shall be liable for any damages arising from the use of the work.</li></ul>",
+            "<ul><li>El trabajo se proporciona <strong>&quot;TAL CUAL&quot;</strong> sin garantías de ningún tipo.</li><li>Ningún contribuyente será responsable por daños derivados del uso del trabajo.</li></ul>"
+          ],
+          [
+            "<p>See each license for the exact wording: <a href=\"https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/LICENSE\">GPLv3 text (LICENSE)</a> and <a href=\"https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/License-harware\">CERN-OHL-S text (License-harware)</a>.</p>",
+            "<p>Consulta cada licencia para la redacción exacta: <a href=\"https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/LICENSE\">texto de GPLv3 (LICENSE)</a> y <a href=\"https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/License-harware\">texto de CERN-OHL-S (License-harware)</a>.</p>"
+          ]
+        ],
+        "h2": [
+          "No warranty and liability limitation",
+          "Sin garantía y limitación de responsabilidad"
+        ]
+      },
+      {
+        "body": [
+          [
+            "<p>The text, structure and design of this website are under <strong>GPLv3</strong>. The device images are made from the hardware files and are under <strong>CERN-OHL-S</strong>.</p>",
+            "<p>El texto, la estructura y el diseño de este sitio están bajo <strong>GPLv3</strong>. Las imágenes de los dispositivos se generan con los archivos del hardware y están bajo <strong>CERN-OHL-S</strong>.</p>"
+          ]
+        ],
+        "h2": [
+          "Website content",
+          "Contenido del sitio web"
+        ]
+      },
+      {
+        "body": [
+          [
+            "<ul><li><a href=\"https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/LICENSE\">GPLv3: full text</a> (in the repository)</li><li><a href=\"https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/License-harware\">CERN-OHL-S: full text</a> (in the repository)</li></ul>",
+            "<ul><li><a href=\"https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/LICENSE\">GPLv3: texto completo</a> (en el repositorio)</li><li><a href=\"https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/License-harware\">CERN-OHL-S: texto completo</a> (en el repositorio)</li></ul>"
+          ]
+        ],
+        "h2": [
+          "Full license texts",
+          "Textos completos de licencia"
+        ]
+      },
+      {
+        "body": [
+          [
+            "<p>License-related questions can be raised through <a href=\"https://github.com/Lamdevelopper/Open-Braille_beacon/issues\">GitHub Issues</a>.</p>",
+            "<p>Las preguntas relacionadas con la licencia pueden realizarse a través de <a href=\"https://github.com/Lamdevelopper/Open-Braille_beacon/issues\">GitHub Issues</a>.</p>"
+          ]
+        ],
+        "h2": [
+          "Contact",
+          "Contacto"
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": [
+      "Privacy Policy",
+      "Política de privacidad"
+    ],
+    "sections": [
+      {
+        "body": [
+          [
+            "<p>The Open Braille Beacon website (<strong>openbraillesystem.org</strong>) presents the project and its documentation. The page does not ask you to create an account or submit personal information through a form.</p>",
+            "<p>El sitio de Open Braille Beacon (<strong>openbraillesystem.org</strong>) presenta el proyecto y su documentación. La página no solicita crear una cuenta ni enviar información personal mediante formularios.</p>"
+          ]
+        ],
+        "h2": [
+          "Overview",
+          "Resumen"
+        ]
+      },
+      {
+        "body": [
+          [
+            "<ul><li>There are no analytics, ads or application cookies.</li><li>There are no accounts and no forms that send data.</li><li>The parts list remembers what you ticked, and the planner your numbers, in this browser only. Clear the site data to remove them.</li><li>The set-up page uses Bluetooth only when you press Connect and choose a tag. What it reads stays in your browser.</li></ul>",
+            "<ul><li>No hay analítica, publicidad ni cookies de aplicación.</li><li>No hay cuentas ni formularios que envíen datos.</li><li>La lista de piezas recuerda lo que marcaste, y el planificador tus números, solo en este navegador. Borra los datos del sitio para eliminarlos.</li><li>La página de configuración usa Bluetooth solo cuando pulsas Conectar y eliges un tag. Lo que lee se queda en tu navegador.</li></ul>"
+          ]
+        ],
+        "h2": [
+          "Website storage and data",
+          "Almacenamiento y datos del sitio"
+        ]
+      },
+      {
+        "body": [
+          [
+            "<p>The site uses the fonts already on your device. It does not load anything from other sites.</p>",
+            "<p>El sitio usa las fuentes que ya tiene tu dispositivo. No carga nada de otros sitios.</p>"
+          ],
+          [
+            "<p>Links to <strong>GitHub</strong> (github.com) redirect you to a third-party site. GitHub has its own privacy policy: <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement\">GitHub Privacy Statement</a>.</p>",
+            "<p>Los enlaces a <strong>GitHub</strong> (github.com) llevan a un sitio de terceros. GitHub tiene su propia política de privacidad: <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement\">Declaración de privacidad de GitHub</a>.</p>"
+          ]
+        ],
+        "h2": [
+          "Third-party services",
+          "Servicios de terceros"
+        ]
+      },
+      {
+        "body": [
+          [
+            "<p>This site is published through Sites. The hosting provider can see technical connection data, such as your IP address and browser.</p>",
+            "<p>Este sitio se publica mediante Sites. El proveedor de alojamiento puede ver datos técnicos de conexión, como tu dirección IP y tu navegador.</p>"
+          ]
+        ],
+        "h2": [
+          "Website hosting",
+          "Alojamiento del sitio"
+        ]
+      },
+      {
+        "body": [
+          [
+            "<p>If we add analytics, cookies, or any data-collecting feature in the future, this policy will be updated before the feature goes live and the change will be noted in the repository.</p>",
+            "<p>Si en el futuro añadimos analítica, cookies o cualquier función que recopile datos, actualizaremos esta política antes de activarla y documentaremos el cambio en el repositorio.</p>"
+          ]
+        ],
+        "h2": [
+          "Changes to this policy",
+          "Cambios en esta política"
+        ]
+      },
+      {
+        "body": [
+          [
+            "<p>Questions about this policy can be raised through <a href=\"https://github.com/Lamdevelopper/Open-Braille_beacon/issues\">GitHub Issues</a>.</p>",
+            "<p>Las preguntas sobre esta política pueden realizarse a través de <a href=\"https://github.com/Lamdevelopper/Open-Braille_beacon/issues\">GitHub Issues</a>.</p>"
+          ]
+        ],
+        "h2": [
+          "Contact",
+          "Contacto"
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": [
+      "Terms of Use",
+      "Términos de Uso"
+    ],
+    "sections": [
+      {
+        "body": [
+          [
+            "<p>Open Braille Beacon is an <strong>open-source assistive location cue</strong> designed to help blind and low-vision people locate existing Braille and tactile signage in public buildings.</p>",
+            "<p>Open Braille Beacon es una <strong>ayuda asistiva de localización de código abierto</strong> diseñada para ayudar a personas ciegas y con baja visión a encontrar señalización Braille y táctil existente en edificios públicos.</p>"
+          ],
+          [
+            "<p>It is <strong>not</strong> certified indoor navigation. It does not replace a white cane, guide dog, orientation and mobility training, physical tactile signage, or a user&#39;s own safety judgment.</p>",
+            "<p><strong>No</strong> es navegación interior certificada. No reemplaza un bastón blanco, perro guía, entrenamiento en orientación y movilidad, señalética táctil física ni el criterio de seguridad del usuario.</p>"
+          ]
+        ],
+        "h2": [
+          "Scope and purpose",
+          "Alcance y propósito"
+        ]
+      },
+      {
+        "body": [
+          [
+            "<p>This website presents the design files, images and documentation of the project. It does not sell or operate hardware. You may use and link to it freely.</p>",
+            "<p>Este sitio presenta los archivos de diseño, las imágenes y la documentación del proyecto. No vende ni opera hardware. Puedes usarlo y enlazarlo libremente.</p>"
+          ]
+        ],
+        "h2": [
+          "Use of this website",
+          "Uso de este sitio web"
+        ]
+      },
+      {
+        "body": [
+          [
+            "<p>The project and its website are provided <strong>&quot;AS IS&quot;</strong> without warranty of any kind, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, title, or non-infringement. This reflects the warranty terms of the project&#39;s GPLv3 and CERN-OHL-S licenses.</p>",
+            "<p>El proyecto y su sitio web se proporcionan <strong>&quot;TAL CUAL&quot;</strong>, sin garantías de ningún tipo, expresas o implícitas, incluidas, entre otras, las garantías de comerciabilidad, idoneidad para un propósito particular, titularidad o ausencia de infracción. Esto refleja los términos de garantía de las licencias GPLv3 y CERN-OHL-S del proyecto.</p>"
+          ]
+        ],
+        "h2": [
+          "This project has absolutely no warranty",
+          "Este proyecto no ofrece ninguna garantía"
+        ]
+      },
+      {
+        "body": [
+          [
+            "<p>In no event shall the contributors or maintainers be liable for any direct, indirect, incidental, special, or consequential damages arising from the use of this website, the project documentation, or any hardware built from these designs, even if advised of the possibility of such damage. This reflects the liability terms of the project&#39;s GPLv3 and CERN-OHL-S licenses.</p>",
+            "<p>En ningún caso las personas que contribuyen o mantienen el proyecto serán responsables por daños directos, indirectos, incidentales, especiales o consecuentes derivados del uso de este sitio web, la documentación del proyecto o cualquier hardware construido a partir de estos diseños, incluso si se advirtió de la posibilidad de tales daños. Esto refleja los términos de responsabilidad de las licencias GPLv3 y CERN-OHL-S del proyecto.</p>"
+          ]
+        ],
+        "h2": [
+          "Limitation of liability",
+          "Limitación de responsabilidad"
+        ]
+      },
+      {
+        "body": [
+          [
+            "<p>This site describes a prototype design. It is not medical advice, clinical guidance or the specification of a certified assistive device. Anything built from these files must be checked for safety and compliance before people use it.</p>",
+            "<p>Este sitio describe el diseño de un prototipo. No es asesoramiento médico, orientación clínica ni la especificación de un dispositivo de asistencia certificado. Todo lo que se construya con estos archivos debe revisarse en seguridad y cumplimiento antes de que alguien lo use.</p>"
+          ]
+        ],
+        "h2": [
+          "Not medical or device advice",
+          "No es asesoramiento médico ni sobre dispositivos"
+        ]
+      },
+      {
+        "body": [
+          [
+            "<p>Bluetooth Low Energy RSSI provides <strong>approximate proximity only</strong>. It does not determine exact distance, direction, alignment, or safe passage through an area. Any implementation must communicate this limitation to users.</p>",
+            "<p>Bluetooth Low Energy RSSI proporciona <strong>solo proximidad aproximada</strong>. No determina distancia exacta, dirección, alineación ni paso seguro a través de un área. Cualquier implementación debe comunicar esta limitación a los usuarios.</p>"
+          ]
+        ],
+        "h2": [
+          "BLE signal limitations",
+          "Limitaciones de la señal BLE"
+        ]
+      },
+      {
+        "body": [
+          [
+            "<p>Links to GitHub and other external sites are provided for reference only. We do not control and are not responsible for the content, privacy practices, or availability of third-party sites.</p>",
+            "<p>Los enlaces a GitHub y otros sitios externos se proporcionan solo como referencia. No controlamos ni somos responsables del contenido, prácticas de privacidad o disponibilidad de sitios de terceros.</p>"
+          ]
+        ],
+        "h2": [
+          "Third-party links",
+          "Enlaces a terceros"
+        ]
+      },
+      {
+        "body": [
+          [
+            "<p>The project is dual-licensed: software is licensed under <a href=\"license.html\">GPLv3</a>, and hardware is licensed under <a href=\"license.html\">CERN-OHL-S</a>. See the <a href=\"https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/LICENSE\">software license text</a> and the <a href=\"https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/License-harware\">hardware license text</a> in the repository.</p>",
+            "<p>El proyecto tiene doble licencia: el software está bajo <a href=\"license.html\">GPLv3</a> y el hardware bajo <a href=\"license.html\">CERN-OHL-S</a>. Consulta el <a href=\"https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/LICENSE\">texto de la licencia de software</a> y el <a href=\"https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/License-harware\">texto de la licencia de hardware</a> en el repositorio.</p>"
+          ]
+        ],
+        "h2": [
+          "Applicable license",
+          "Licencia aplicable"
+        ]
+      },
+      {
+        "body": [
+          [
+            "<p>These terms may be updated as the project evolves. Significant changes will be noted in the repository.</p>",
+            "<p>Estos términos pueden actualizarse conforme el proyecto evolucione. Los cambios importantes se documentarán en el repositorio.</p>"
+          ]
+        ],
+        "h2": [
+          "Changes",
+          "Cambios"
+        ]
+      },
+      {
+        "body": [
+          [
+            "<p>Questions can be raised through <a href=\"https://github.com/Lamdevelopper/Open-Braille_beacon/issues\">GitHub Issues</a>.</p>",
+            "<p>Las preguntas pueden realizarse a través de <a href=\"https://github.com/Lamdevelopper/Open-Braille_beacon/issues\">GitHub Issues</a>.</p>"
+          ]
+        ],
+        "h2": [
+          "Contact",
+          "Contacto"
+        ]
+      }
+    ]
+  },
+  "accessibility": {
+    "title": [
+      "Accessibility Statement",
+      "Declaración de accesibilidad"
+    ],
+    "sections": [
+      {
+        "body": [
+          [
+            "<p>The goal is to meet <strong>WCAG 2.2 level AA</strong>. It has not been audited by a third party.</p>",
+            "<p>El objetivo es cumplir <strong>WCAG 2.2 nivel AA</strong>. Nadie externo lo ha auditado.</p>"
+          ]
+        ],
+        "h2": [
+          "Commitment",
+          "Compromiso"
+        ]
+      },
+      {
+        "body": [
+          [
+            "<ul><li>A link to skip to the content.</li><li>Everything works with a keyboard, including the 3D views.</li><li>Visible focus on every control.</li><li>Motion stops or becomes a fade if your system asks for reduced motion.</li><li>English and Spanish are separate pages, so screen readers use the right voice.</li><li>Images have a description. Vibration patterns are also written as text.</li><li>The page works at 200 % zoom and on small screens.</li></ul>",
+            "<ul><li>Un enlace para saltar al contenido.</li><li>Todo funciona con teclado, incluidas las vistas en 3D.</li><li>Foco visible en cada control.</li><li>El movimiento se detiene o se vuelve un fundido si tu sistema pide menos movimiento.</li><li>El español y el inglés son páginas separadas, así los lectores de pantalla usan la voz correcta.</li><li>Las imágenes tienen descripción. Los patrones de vibración también están escritos.</li><li>La página funciona con zoom de 200 % y en pantallas pequeñas.</li></ul>"
+          ]
+        ],
+        "h2": [
+          "Current accessibility features",
+          "Funciones de accesibilidad actuales"
+        ]
+      },
+      {
+        "body": [
+          [
+            "<ul><li>No blind or low-vision person has reviewed this site yet, and it has not been tested with every screen reader.</li><li>The circuit diagrams and board drawings are images or PDF files without a full text version.</li><li>The set-up page needs a browser with Web Bluetooth, so it does not work in Safari or Firefox.</li></ul>",
+            "<ul><li>Ninguna persona ciega o con baja visión ha revisado este sitio todavía, y no se ha probado con todos los lectores de pantalla.</li><li>Los esquemas y dibujos de las placas son imágenes o PDF sin una versión completa en texto.</li><li>La página de configuración necesita un navegador con Web Bluetooth, así que no funciona en Safari ni Firefox.</li></ul>"
+          ],
+          [
+            "<p>We welcome suggestions for improving any of these limitations.</p>",
+            "<p>Agradecemos sugerencias para mejorar cualquiera de estas limitaciones.</p>"
+          ]
+        ],
+        "h2": [
+          "Known limitations",
+          "Limitaciones conocidas"
+        ]
+      },
+      {
+        "body": [
+          [
+            "<p>We will keep reviewing the site as the project changes, and we want to test it with people who use assistive technology.</p>",
+            "<p>Seguiremos revisando el sitio conforme cambie el proyecto, y queremos probarlo con personas que usan tecnología de asistencia.</p>"
+          ]
+        ],
+        "h2": [
+          "Ongoing effort",
+          "Esfuerzo continuo"
+        ]
+      },
+      {
+        "body": [
+          [
+            "<p>If something on this site blocks you, please <a href=\"https://github.com/Lamdevelopper/Open-Braille_beacon/issues\">open an issue on GitHub</a>.</p>",
+            "<p>Si algo de este sitio te impide usarlo, <a href=\"https://github.com/Lamdevelopper/Open-Braille_beacon/issues\">abre un reporte en GitHub</a>.</p>"
+          ]
+        ],
+        "h2": [
+          "Contact",
+          "Contacto"
+        ]
+      }
+    ]
+  }
+}

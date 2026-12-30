@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Guía de construcción | Open Braille Beacon</title>
+    <meta name="description" content="Cómo hacer un tag de pared y un receptor: prueba en protoboard, impresión 3D, placas, soldadura, firmware, ensamble e instalación.">
+    <meta name="theme-color" content="#f5f5f7">
+    <link rel="canonical" href="https://openbraillesystem.org/es/build.html">
+    <link rel="alternate" hreflang="en" href="https://openbraillesystem.org/build.html">
+    <link rel="alternate" hreflang="es" href="https://openbraillesystem.org/es/build.html">
+    <meta property="og:title" content="Guía de construcción | Open Braille Beacon">
+    <meta property="og:description" content="Cómo hacer un tag de pared y un receptor: prueba en protoboard, impresión 3D, placas, soldadura, firmware, ensamble e instalación.">
+    <meta property="og:image" content="https://openbraillesystem.org/assets/og.jpg">
+    <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../styles.css">
+    <script src="../script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
+    <header class="site-header" data-header>
+      <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#fc0"/><g fill="#1d1d1f"><circle cx="12.5" cy="9.5" r="2.3"/><circle cx="19.5" cy="9.5" r="2.3"/><circle cx="12.5" cy="16" r="2.3"/><circle cx="19.5" cy="16" r="2.3"/><circle cx="12.5" cy="22.5" r="2.3"/><circle cx="19.5" cy="22.5" r="2.3"/></g></svg><span>Open Braille Beacon</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menú</button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Open Braille Beacon">
+        <a href="build.html" aria-current="page">Construir</a>
+        <a href="parts.html">Piezas</a>
+        <a href="hardware.html">Hardware</a>
+        <a href="plan.html">Planificador</a>
+        <a href="../setup.html?lang=es">Configurar</a>
+        <a href="../build.html" lang="en" hreflang="en">English</a>
+        <a class="button button-small" href="index.html#contribute">Colaborar</a>
+      </nav>
+    </header>
+    <main id="main-content" class="page-build">
+      <header class="page-head">
+        <h1>Guía de construcción</h1>
+        <p class="lead">Empieza por la protoboard. Lleva pocas piezas y muestra si la idea funciona en tu pasillo antes de imprimir o pedir algo.</p>
+        <p class="note">Nadie ha construido estos dispositivos todavía, así que puedes encontrar errores. Si un paso no funciona, avísanos y corregimos la guía. <a href="https://github.com/Lamdevelopper/Open-Braille_beacon/issues/new?title=Problema%20en%20la%20guía">Reportar un problema</a></p>
+      </header>
+
+      <div class="guide">
+        <nav class="toc" aria-label="Pasos">
+          <ol>
+            <li><a href="#prototype">Probar en protoboard</a></li>
+            <li><a href="#print">Imprimir las cajas</a></li>
+            <li><a href="#boards">Pedir las placas</a></li>
+            <li><a href="#solder">Soldar el receptor</a></li>
+            <li><a href="#assemble">Ensamblar el receptor</a></li>
+            <li><a href="#tag">Hacer el tag de pared</a></li>
+            <li><a href="#install">Instalarlo</a></li>
+            <li><a href="#check">Comprobarlo</a></li>
+          </ol>
+        </nav>
+
+        <div class="guide-body">
+          <section id="prototype">
+            <h2>1. Probar en protoboard</h2>
+            <p>Dos placas XIAO nRF52840: una hace de tag y la otra de receptor. <a href="parts.html">Piezas, unos 606 MXN</a></p>
+            <h3>Carga los programas</h3>
+            <ol>
+              <li>Descarga el archivo de cada placa: <a href="../firmware/obb-tag-xiao-0.1.0.uf2" download>tag</a>, <a href="../firmware/obb-receiver-0.1.0.uf2" download>receptor</a>.</li>
+              <li>Conecta la placa con un cable USB-C <strong>de datos</strong> y pulsa dos veces seguidas su botón pequeño de reset. Aparece una unidad USB.</li>
+              <li>Copia el archivo a esa unidad. La placa se reinicia sola. La luz roja del tag parpadea dos veces.</li>
+            </ol>
+            <h3>Conecta el receptor</h3>
+            <p>Suelda primero los pines y desconecta el USB mientras armas.</p>
+            <div class="table-scroll"><table>
+              <thead><tr><th scope="col">Desde</th><th scope="col">Hasta</th></tr></thead>
+              <tbody>
+                <tr><td><code>D1</code></td><td>Botón. El otro lado del botón va a <code>GND</code></td></tr>
+                <tr><td><code>D2</code></td><td>Resistencia de 1 kΩ y luego la <strong>base</strong> del 2N2222</td></tr>
+                <tr><td><strong>Emisor</strong> del 2N2222</td><td><code>GND</code></td></tr>
+                <tr><td><strong>Colector</strong> del 2N2222</td><td>Un cable del motor</td></tr>
+                <tr><td><code>3V3</code></td><td>El otro cable del motor</td></tr>
+                <tr><td>Diodo 1N5819</td><td>En paralelo con el motor, con la franja hacia <code>3V3</code></td></tr>
+              </tbody>
+            </table></div>
+            <p>El orden de las patas del 2N2222 depende del fabricante, así que búscalo para el tuyo. Nunca conectes el motor directo a <code>D2</code>: puede dañar la placa.</p>
+            <h3>Conecta el tag</h3>
+            <p>Pon el reed switch entre <code>D1</code> y <code>GND</code>. Es de vidrio: sujeta cada pata cerca del cuerpo mientras la doblas. Con los ajustes de fábrica, el tag también funciona sin nada conectado.</p>
+            <h3>Camina</h3>
+            <ol>
+              <li>Alimenta el tag y déjalo a la altura de un letrero. Alimenta el receptor. Vibra una vez.</li>
+              <li>Pulsa el botón y espera 7 segundos. Un pulso corto significa que encontró un letrero en Braille.</li>
+              <li>Mantén el botón un segundo y camina hacia el tag. Los pulsos deben acelerarse.</li>
+              <li>Anota la distancia máxima a la que encuentra el tag y dónde cambia cada ritmo. Repite tres veces, y también con tu cuerpo en medio.</li>
+            </ol>
+            <details><summary>No funciona</summary>
+              <ul>
+                <li>Tres pulsos largos: no encontró ningún tag. Revisa que tenga energía, acércate y repite.</li>
+                <li>Dos pulsos largos cada 5 segundos: perdió la señal.</li>
+                <li>No vibra nunca: revisa las patas del transistor y la resistencia.</li>
+                <li>Se apaga después de un rato: algunas baterías externas cortan cuando el consumo es muy bajo. Usa una laptop.</li>
+              </ul>
+            </details>
+            <p class="gate">Sigue solo si encuentra el tag, distingue lejos de cerca en un pasillo real y sientes la diferencia sin mirar.</p>
+          </section>
+
+          <section id="print">
+            <h2>2. Imprimir las cajas</h2>
+            <p>Sirve cualquier impresora de filamento con boquilla de 0.4 mm. Los archivos ya vienen orientados y no necesitan soportes. <a href="https://github.com/Lamdevelopper/Open-Braille_beacon/tree/main/cad/exports/stl">Descargar los archivos STL</a></p>
+            <dl class="specs">
+              <div><dt>Material</dt><dd>PETG. ASA si recibe sol o calor. PLA solo para probar el ajuste</dd></div>
+              <div><dt>Capa</dt><dd>0.2 mm</dd></div>
+              <div><dt>Paredes</dt><dd>4, y 5 para el clip</dd></div>
+              <div><dt>Relleno</dt><dd>30 % o más</dd></div>
+              <div><dt>Color</dt><dd>Blanco o claro para el tag, para que se vea su luz</dd></div>
+              <div><dt>Material usado</dt><dd>Unos 29 g por dispositivo</dd></div>
+            </dl>
+            <ol>
+              <li>Imprime primero <code>fit_coupon.stl</code>. Muestra qué agujero sujeta el tornillo y qué ranura ajusta en tu impresora. Copia esos dos valores a <code>dimensions.py</code> si son distintos.</li>
+              <li>Imprime el resto. El clip va acostado: impreso de pie se parte entre capas.</li>
+              <li>Toca los puntos Braille del botón. Líjalos un poco si están ásperos.</li>
+            </ol>
+            <p class="note">No uses filamento con fibra de carbono, metal u otro material conductor. Bloquea la antena.</p>
+          </section>
+
+          <section id="boards">
+            <h2>3. Pedir las placas</h2>
+            <p>Sirve cualquier fabricante. Sube el zip que está en cada carpeta <code>fabrication</code>: <a href="https://github.com/Lamdevelopper/Open-Braille_beacon/tree/main/hardware/receiver/fabrication">receptor</a>, <a href="https://github.com/Lamdevelopper/Open-Braille_beacon/tree/main/hardware/tag/fabrication">tag</a>.</p>
+            <dl class="specs">
+              <div><dt>Capas</dt><dd>2</dd></div>
+              <div><dt>Grosor</dt><dd>1.6 mm</dd></div>
+              <div><dt>Acabado y color</dt><dd>Cualquiera</dd></div>
+              <div><dt>Pedido mínimo</dt><dd>Normalmente 5 placas</dd></div>
+            </dl>
+            <p>Antes de pagar, imprime el dibujo de la placa a escala 1:1 y pon encima la XIAO y el portapilas reales. Comprueba que haya existencias de cada pieza de <code>bom.csv</code>.</p>
+          </section>
+
+          <section id="solder">
+            <h2>4. Soldar el receptor</h2>
+            <figure class="step"><img src="../assets/receiver-step-1.webp" width="1200" height="900" loading="lazy" alt="La XIAO sobre la parte de atrás de la placa. Su puerto USB apunta al lado marcado USB SIDE."></figure>
+            <ol>
+              <li>Suelda en el frente los componentes pequeños, el botón y el interruptor.</li>
+              <li>Carga el firmware en la XIAO y pruébala <strong>antes</strong> de soldarla.</li>
+              <li>Pon la XIAO en la parte de atrás, con los componentes hacia afuera y el USB en el lado marcado <code>USB SIDE</code>. Suelda dos esquinas opuestas, revisa que quede plana y suelda los demás bordes.</li>
+              <li>Desde el frente, rellena con soldadura las dos ranuras bajo el botón, calentando cada una 2 o 3 segundos. Llegan a los contactos de batería de la XIAO.</li>
+              <li>Con un multímetro, comprueba que <code>B+</code> y <code>B-</code> no estén en corto, con el interruptor en ambas posiciones. Marca cuál es encendido.</li>
+              <li>Suelda el motor a <code>M+</code> y <code>M-</code>. Funciona en cualquier sentido.</li>
+            </ol>
+            <div class="warning"><h3>La batería puede incendiarse</h3><p>Comprueba su polaridad con un multímetro. Corta y suelda un cable a la vez, primero <code>B-</code> y luego <code>B+</code>, sin que se toquen nunca. No hay protección contra una batería invertida. No la presiones, taladres ni perfores, y no dejes sola la primera carga.</p></div>
+          </section>
+
+          <section id="assemble">
+            <h2>5. Ensamblar el receptor</h2>
+            <ol class="picture-steps">
+              <li><img src="../assets/receiver-step-3.webp" width="1200" height="900" loading="lazy" alt="La batería sobre la base, en el extremo sin agujeros de tornillo."><p>Pon la batería en la base, con espuma delgada encima.</p></li>
+              <li><img src="../assets/receiver-step-4.webp" width="1200" height="900" loading="lazy" alt="La placa sobre la base, con el botón hacia arriba."><p>Baja la placa. El puerto USB y el interruptor quedan en sus aberturas.</p></li>
+              <li><img src="../assets/receiver-step-5.webp" width="1200" height="900" loading="lazy" alt="La tapa y el botón amarillo sobre la placa y la batería."><p>Pega el motor en el anillo de la tapa, tocando la pared. Pon el botón y engancha la tapa.</p></li>
+              <li><img src="../assets/receiver-step-6.webp" width="1200" height="900" loading="lazy" alt="La caja cerrada boca abajo, con el clip y dos tornillos encima."><p>Dale la vuelta, coloca el clip y aprieta con cuidado dos tornillos M2 × 16 avellanados. Cierran la caja y sujetan la placa.</p></li>
+            </ol>
+            <p class="note">El interruptor debe estar encendido para cargar, porque desconecta la batería. Una carga completa toma de 5 a 6 horas.</p>
+          </section>
+
+          <section id="tag">
+            <h2>6. Hacer el tag de pared</h2>
+            <ol>
+              <li>Suelda los componentes y corta las patas del portapilas a 1.5 mm, o tocarán la caja.</li>
+              <li>Carga el firmware la primera vez con cable. Una Raspberry Pi Pico sirve de programador. <strong>Quita antes las pilas.</strong> <a href="https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/firmware/README.md">Conexiones y comando (en inglés)</a></li>
+              <li>Las actualizaciones siguientes no necesitan cable: abre la página de configuración y acerca un imán al costado 3 segundos. <a href="../setup.html?lang=es">Página de configuración</a></li>
+            </ol>
+            <ol class="picture-steps">
+              <li><img src="../assets/tag-step-2.webp" width="1200" height="900" loading="lazy" alt="La placa del tag sobre la base que va en la pared."><p>Pon la placa sobre los postes de la base, con la antena arriba.</p></li>
+              <li><img src="../assets/tag-step-3.webp" width="1200" height="900" loading="lazy" alt="Dos pilas AAA sobre su portapilas, en sentidos opuestos."><p>Pon dos pilas AAA alcalinas o NiMH. No uses pilas de litio de 1.5 V: dos de ellas llegan al límite del chip.</p></li>
+              <li><img src="../assets/tag-step-4.webp" width="1200" height="900" loading="lazy" alt="La tapa y dos tornillos sobre el tag."><p>Mete la parte de arriba de la tapa bajo el gancho, bájala y aprieta con cuidado dos tornillos M2 × 10 avellanados.</p></li>
+            </ol>
+          </section>
+
+          <section id="install">
+            <h2>7. Instalarlo</h2>
+            <ol>
+              <li>Abre la página de configuración. Elige qué señala el tag, dale un número y <strong>pon un PIN</strong>. Sin PIN, cualquiera con un imán podría cambiarlo.</li>
+              <li>Fija la base junto al letrero, con cinta VHB de 25 × 60 mm o dos tornillos M3 avellanados. No tapes el texto ni el Braille, y deja espacio para leerlo con la mano.</li>
+              <li>Mantén el metal lejos de la parte de arriba del tag, donde está la antena.</li>
+              <li>Camina hacia él con el receptor desde cada entrada y anota dónde funciona mal.</li>
+            </ol>
+          </section>
+
+          <section id="check">
+            <h2>8. Comprobarlo</h2>
+            <ul class="checks">
+              <li>El receptor funciona solo con su batería, y la batería no se calienta al cargar.</li>
+              <li>El botón hace clic al pulsarlo desde cualquier lado.</li>
+              <li>La vibración se siente bien a través de la ropa.</li>
+              <li>El clip se sujeta a un cinturón, un bolsillo y la correa de una bolsa.</li>
+              <li>El imán abre el modo de configuración a través del costado del tag.</li>
+            </ul>
+            <p>Si pruebas con personas ciegas, acompáñalas todo el tiempo. El prototipo no sustituye el bastón ni avisa de obstáculos.</p>
+            <p class="actions"><a class="button" href="https://github.com/Lamdevelopper/Open-Braille_beacon/issues/new?title=Resultados%20del%20prototipo">Enviar tus resultados</a></p>
+          </section>
+        </div>
+      </div>
+
+    </main>
+    <footer class="site-footer">
+      <p>Una ayuda para encontrar letreros, no navegación interior certificada. No sustituye el bastón, el perro guía, el entrenamiento en movilidad ni tu propio criterio.</p>
+      <nav aria-label="Legal">
+        <a href="https://github.com/Lamdevelopper/Open-Braille_beacon">GitHub</a>
+        <a href="license.html">Licencias</a>
+        <a href="privacy.html">Privacidad</a>
+        <a href="terms.html">Términos</a>
+        <a href="accessibility.html">Accesibilidad</a>
+      </nav>
+    </footer>
+  </body>
+</html>

@@ -9,5 +9,5 @@
 "Q1","AO3401A","Package_TO_SOT_SMD:SOT-23","Alpha & Omega","AO3401A","","1"
 "R1","1k","Resistor_SMD:R_0603_1608Metric","Yageo","RC0603FR-071KL","","1"
 "R2","100k","Resistor_SMD:R_0603_1608Metric","Yageo","RC0603FR-07100KL","","1"
-"SW1","CT05-1535-G1","Button_Switch_SMD:SW_SPST_REED_CT05-XXXX-G1","Coto","CT05-1535-G1","SPST-NO, 15-35 AT","1"
+"SW1","Reed NO 2x14mm","obb-tag:Reed_Glass_2x14mm_P22.86mm","Generic","MKA-14103","Any normally open glass reed, 2 x 14 mm","1"
 "U1","MDBT42Q-512KV2","obb-tag:Raytac_MDBT42Q","Raytac","MDBT42Q-512KV2","","1"

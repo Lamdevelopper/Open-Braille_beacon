@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Placas y especificaciones | Open Braille Beacon</title>
+    <meta name="description" content="Placas, medidas, alcance y energía del tag de pared y del clip receptor.">
+    <meta name="theme-color" content="#f5f5f7">
+    <link rel="canonical" href="https://openbraillesystem.org/es/hardware.html">
+    <link rel="alternate" hreflang="en" href="https://openbraillesystem.org/hardware.html">
+    <link rel="alternate" hreflang="es" href="https://openbraillesystem.org/es/hardware.html">
+    <meta property="og:title" content="Placas y especificaciones | Open Braille Beacon">
+    <meta property="og:description" content="Placas, medidas, alcance y energía del tag de pared y del clip receptor.">
+    <meta property="og:image" content="https://openbraillesystem.org/assets/og.jpg">
+    <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../styles.css">
+    <script src="../script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
+    <header class="site-header" data-header>
+      <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#fc0"/><g fill="#1d1d1f"><circle cx="12.5" cy="9.5" r="2.3"/><circle cx="19.5" cy="9.5" r="2.3"/><circle cx="12.5" cy="16" r="2.3"/><circle cx="19.5" cy="16" r="2.3"/><circle cx="12.5" cy="22.5" r="2.3"/><circle cx="19.5" cy="22.5" r="2.3"/></g></svg><span>Open Braille Beacon</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menú</button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Open Braille Beacon">
+        <a href="build.html">Construir</a>
+        <a href="parts.html">Piezas</a>
+        <a href="hardware.html" aria-current="page">Hardware</a>
+        <a href="plan.html">Planificador</a>
+        <a href="../setup.html?lang=es">Configurar</a>
+        <a href="../hardware.html" lang="en" hreflang="en">English</a>
+        <a class="button button-small" href="index.html#contribute">Colaborar</a>
+      </nav>
+    </header>
+    <main id="main-content" class="page-hardware">
+      <header class="page-head">
+        <h1>Placas y especificaciones</h1>
+        <p class="lead">Dos placas pequeñas de dos capas. Todos los archivos son abiertos y los valores vienen del diseño. Lo que no se ha medido está indicado.</p>
+      </header>
+
+      <section class="device" aria-labelledby="rx">
+        <div class="boards">
+          <figure><img src="../assets/receiver-board-front.webp" width="1200" height="1500" alt="Frente de la placa del receptor: botón al centro, interruptor en el borde derecho y cuatro contactos arriba para el motor y la batería."><figcaption>Frente</figcaption></figure>
+          <figure><img src="../assets/receiver-board-back.webp" width="1200" height="1500" alt="Parte de atrás de la placa del receptor, con la XIAO nRF52840 soldada plana y su puerto USB-C en el borde."><figcaption>Atrás</figcaption></figure>
+        </div>
+        <div>
+          <h2 id="rx">Clip receptor</h2>
+          <p>La XIAO trae el Bluetooth, el USB-C y el cargador, así que la placa solo añade un botón, un interruptor y el control del motor.</p>
+          <dl class="specs">
+            <div><dt>Computadora</dt><dd>Seeed XIAO nRF52840</dd></div>
+            <div><dt>Caja</dt><dd>30 × 64 × 17 mm, 28 mm de grosor con el clip</dd></div>
+            <div><dt>Botón</dt><dd>18 mm, con una celda Braille en relieve</dd></div>
+            <div><dt>Batería</dt><dd>LiPo de 250 mAh. Se carga por USB-C en 5 a 6 horas</dd></div>
+            <div><dt>Autonomía</dt><dd>Sin medir. Se apaga solo tras 10 minutos sin uso</dd></div>
+            <div><dt>Placa</dt><dd>25.4 × 37.3 × 1.6 mm</dd></div>
+          </dl>
+          <p class="links"><a href="https://github.com/Lamdevelopper/Open-Braille_beacon/tree/main/hardware/receiver">KiCad, modelo 3D y Gerbers</a> <a href="https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/hardware/receiver/obb-receiver-schematic.pdf">Esquema (PDF)</a></p>
+        </div>
+      </section>
+
+      <section class="device" aria-labelledby="tag">
+        <div class="boards boards-tall">
+          <figure><img src="../assets/tag-board-front.webp" width="675" height="1500" alt="Frente de la placa del tag: módulo Bluetooth arriba y portapilas para dos AAA abajo."><figcaption>Frente</figcaption></figure>
+          <figure><img src="../assets/tag-board-back.webp" width="675" height="1500" alt="Parte de atrás de la placa del tag, sin componentes."><figcaption>Atrás</figcaption></figure>
+        </div>
+        <div>
+          <h2 id="tag">Tag de pared</h2>
+          <p>Envía una señal corta y duerme el resto del tiempo. Cuando un receptor guía a alguien hacia él, envía cuatro por segundo.</p>
+          <dl class="specs">
+            <div><dt>Módulo Bluetooth</dt><dd>Raytac MDBT42Q (nRF52832)</dd></div>
+            <div><dt>Caja</dt><dd>35 × 87 × 22 mm</dd></div>
+            <div><dt>Pilas</dt><dd>Dos AAA, alcalinas o NiMH</dd></div>
+            <div><dt>Autonomía</dt><dd>Años, según el cálculo. Sin medir. <a href="plan.html#battery">Prueba con tus valores</a></dd></div>
+            <div><dt>Señal en reposo</dt><dd>Cada 2 segundos</dd></div>
+            <div><dt>Controles</dt><dd>Ninguno. Un imán abre el modo de configuración durante 5 minutos</dd></div>
+            <div><dt>Placa</dt><dd>30 × 82 × 1.6 mm</dd></div>
+          </dl>
+          <p class="links"><a href="https://github.com/Lamdevelopper/Open-Braille_beacon/tree/main/hardware/tag">KiCad, modelo 3D y Gerbers</a> <a href="https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/hardware/tag/obb-tag-schematic.pdf">Esquema (PDF)</a></p>
+        </div>
+      </section>
+
+      <section id="range" class="range" aria-labelledby="range-title">
+        <h2 id="range-title">Alcance</h2>
+        <p class="measure">Nadie lo ha medido todavía. Estas cifras salen de cómo suele debilitarse la señal de radio en interiores, desde espacios abiertos hasta lugares llenos de obstáculos. Las personas, las paredes y la forma de llevar el clip las cambian mucho.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="range-title"><table>
+          <thead><tr><th scope="col">Lo que sientes</th><th scope="col">Ritmo</th><th scope="col">Distancia calculada</th></tr></thead>
+          <tbody>
+            <tr><td>Muy cerca</td><td>Tres grupos de tres</td><td>Alrededor de 1 m</td></tr>
+            <tr><td>Cerca</td><td>Dos pulsos por segundo</td><td>Hasta 2.5 a 4 m</td></tr>
+            <tr><td>Medio</td><td>Un pulso por segundo</td><td>Hasta 5 a 13 m</td></tr>
+            <tr><td>Lejos</td><td>Un pulso cada 2.2 segundos</td><td>Hasta que se pierde la señal</td></tr>
+          </tbody>
+        </table></div>
+        <details><summary>Cómo se calcula</summary><p>El receptor compara la señal con el nivel esperado a 1 m, −62 dBm. El ritmo cambia cuando la señal es 2, 12 y 22 dB más débil. Las distancias suponen que la señal se debilita con un exponente de 2 (espacio abierto) o 3 (muchos obstáculos). Los límites están en <code>guide.h</code> y cambiarán tras la primera prueba real.</p></details>
+        <p class="actions"><a class="button" href="build.html#prototype">Ayuda a medirlo</a></p>
+      </section>
+
+      <section class="measure" aria-labelledby="files">
+        <h2 id="files">Todos los archivos</h2>
+        <ul>
+          <li><a href="https://github.com/Lamdevelopper/Open-Braille_beacon/tree/main/cad/exports/stl">Cajas para imprimir (STL)</a></li>
+          <li><a href="https://github.com/Lamdevelopper/Open-Braille_beacon/tree/main/cad/exports/step">Cajas para editar (STEP)</a>, <a href="https://github.com/Lamdevelopper/Open-Braille_beacon/tree/main/cad/cadquery">o como código (CadQuery)</a></li>
+          <li><a href="https://github.com/Lamdevelopper/Open-Braille_beacon/tree/main/firmware">Código del firmware</a></li>
+          <li><a href="https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/protocol/protocol-v0.1.md">Qué envía el tag por Bluetooth</a></li>
+        </ul>
+      </section>
+
+    </main>
+    <footer class="site-footer">
+      <p>Una ayuda para encontrar letreros, no navegación interior certificada. No sustituye el bastón, el perro guía, el entrenamiento en movilidad ni tu propio criterio.</p>
+      <nav aria-label="Legal">
+        <a href="https://github.com/Lamdevelopper/Open-Braille_beacon">GitHub</a>
+        <a href="license.html">Licencias</a>
+        <a href="privacy.html">Privacidad</a>
+        <a href="terms.html">Términos</a>
+        <a href="accessibility.html">Accesibilidad</a>
+      </nav>
+    </footer>
+  </body>
+</html>

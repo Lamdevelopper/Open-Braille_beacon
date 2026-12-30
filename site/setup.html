@@ -5,11 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Set up and update Open Braille Beacon wall tags and receivers from the browser.">
     <title>Set up a device — Open Braille Beacon</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="legal.css">
     <link rel="stylesheet" href="setup.css">
     <script type="module" src="setup.js"></script>
   </head>
@@ -17,16 +13,15 @@
     <a class="skip-link" href="#main-content"><span lang="en">Skip to content</span><span lang="es">Saltar al contenido</span></a>
 
     <header class="site-header" data-header>
-      <a class="brand" href="index.html" aria-label="Open Braille Beacon home">
-        <span class="brand-mark" aria-hidden="true"><img src="assets/brand-logo-sheet.webp" alt=""></span>
-        <span class="brand-name"><span>Open</span><span>Braille</span><span>Beacon</span></span>
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
-      <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
-        <a href="index.html#system">System</a>
-        <a href="index.html#progress">Progress</a>
-        <a href="index.html#contribute">Contribute</a>
-        <a class="nav-github" href="https://github.com/Lamdevelopper/Open-Braille_beacon" target="_blank" rel="noreferrer">GitHub</a>
+      <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#fc0"/><g fill="#1d1d1f"><circle cx="12.5" cy="9.5" r="2.3"/><circle cx="19.5" cy="9.5" r="2.3"/><circle cx="12.5" cy="16" r="2.3"/><circle cx="19.5" cy="16" r="2.3"/><circle cx="12.5" cy="22.5" r="2.3"/><circle cx="19.5" cy="22.5" r="2.3"/></g></svg><span>Open Braille Beacon</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span lang="en">Menu</span><span lang="es">Menú</span></button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Open Braille Beacon">
+        <a href="build.html"><span lang="en">Build</span><span lang="es">Construir</span></a>
+        <a href="parts.html"><span lang="en">Parts</span><span lang="es">Piezas</span></a>
+        <a href="hardware.html"><span lang="en">Hardware</span><span lang="es">Hardware</span></a>
+        <a href="plan.html"><span lang="en">Planner</span><span lang="es">Planificador</span></a>
+        <a href="setup.html" aria-current="page"><span lang="en">Set up</span><span lang="es">Configurar</span></a>
+        <a class="button button-small" href="index.html#contribute"><span lang="en">Contribute</span><span lang="es">Colaborar</span></a>
       </nav>
     </header>
 
@@ -73,39 +68,40 @@
           </form>
 
           <h3><span lang="en">Update</span><span lang="es">Actualizar</span></h3>
+          <p id="usb-update" hidden><span lang="en">This tag is made with a XIAO. Update it with a USB-C cable, as explained below.</span><span lang="es">Este tag está hecho con una XIAO. Actualízalo con un cable USB-C, como se explica abajo.</span></p>
+          <div id="air-update">
           <button id="update" class="setup-button" type="button"></button>
           <label class="setup-file"><span lang="en">Or choose a file (.bin)</span><span lang="es">O elige un archivo (.bin)</span><input id="file" type="file" accept=".bin"></label>
           <progress id="progress" max="1" value="0" aria-label="Update progress" hidden></progress>
+          </div>
         </div>
       </section>
 
       <section aria-labelledby="receiver-title">
-        <h2 id="receiver-title"><span lang="en">Receiver</span><span lang="es">Receptor</span></h2>
+        <h2 id="receiver-title"><span lang="en">Receiver, or tag made with a XIAO</span><span lang="es">Receptor, o tag hecho con una XIAO</span></h2>
         <ol>
-          <li><a id="receiver-file" href="#receiver-title"><span lang="en">Download the receiver firmware (.uf2)</span><span lang="es">Descarga el firmware del receptor (.uf2)</span></a></li>
-          <li><span lang="en">Connect the receiver to a computer with a USB-C data cable and switch it on.</span><span lang="es">Conecta el receptor a una computadora con un cable USB-C de datos y enciéndelo.</span></li>
-          <li><span lang="en">Hold the button for 10 seconds, until it vibrates 4 times. The first time, on a new XIAO board, press its reset button twice instead.</span><span lang="es">Mantén el botón 10 segundos, hasta que vibre 4 veces. La primera vez, con una placa XIAO nueva, pulsa dos veces su botón de reset.</span></li>
-          <li><span lang="en">A USB drive appears. Copy the file to it. The receiver restarts by itself.</span><span lang="es">Aparece una unidad USB. Copia ahí el archivo. El receptor se reinicia solo.</span></li>
+          <li><span lang="en">Download the file for your device:</span><span lang="es">Descarga el archivo de tu dispositivo:</span> <a id="receiver-file" href="#receiver-title"><span lang="en">receiver (.uf2)</span><span lang="es">receptor (.uf2)</span></a> <span lang="en">or</span><span lang="es">o</span> <a id="xiao-tag-file" href="#receiver-title"><span lang="en">XIAO tag (.uf2)</span><span lang="es">tag con XIAO (.uf2)</span></a>.</li>
+          <li><span lang="en">Connect it to a computer with a USB-C data cable. If it is a receiver, switch it on.</span><span lang="es">Conéctalo a una computadora con un cable USB-C de datos. Si es un receptor, enciéndelo.</span></li>
+          <li><span lang="en">Press the small reset button on the XIAO twice, quickly. On a closed receiver, hold its button for 10 seconds instead, until it vibrates 4 times.</span><span lang="es">Pulsa dos veces seguidas el botón pequeño de reset de la XIAO. En un receptor cerrado, mantén su botón 10 segundos, hasta que vibre 4 veces.</span></li>
+          <li><span lang="en">A USB drive appears. Copy the file to it. The device restarts by itself.</span><span lang="es">Aparece una unidad USB. Copia ahí el archivo. El dispositivo se reinicia solo.</span></li>
         </ol>
       </section>
 
       <section aria-labelledby="first-title">
-        <h2 id="first-title"><span lang="en">First load of a tag you built</span><span lang="es">Primera carga de un tag hecho por ti</span></h2>
+        <h2 id="first-title"><span lang="en">First load of a tag with its own board</span><span lang="es">Primera carga de un tag con placa propia</span></h2>
         <p><span lang="en">A new board has no bootloader yet, so the first load needs a cable. A Raspberry Pi Pico works as the programmer.</span><span lang="es">Una placa nueva aún no tiene gestor de arranque, así que la primera carga necesita cable. Una Raspberry Pi Pico sirve de programador.</span> <a href="https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/firmware/README.md"><span lang="en">Step-by-step guide</span><span lang="es">Guía paso a paso (en inglés)</span></a>. <a id="tag-file" href="#first-title"><span lang="en">Complete tag file (.hex)</span><span lang="es">Archivo completo del tag (.hex)</span></a>.</p>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="footer-brand">
-        <span class="footer-logo" aria-hidden="true"><img src="assets/brand-logo-sheet.webp" alt=""></span>
-        <span>Open Braille Beacon</span>
-      </div>
-      <div class="footer-center">
-        <p>Open-source project: software under <a href="license.html">GPLv3</a>, hardware under <a href="license.html">CERN-OHL-S</a>. Not certified indoor navigation.</p>
-
-        <nav class="footer-legal" aria-label="Legal notices"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="license.html">License</a><a href="accessibility.html">Accessibility</a></nav>
-      </div>
-      <a href="https://github.com/Lamdevelopper/Open-Braille_beacon" target="_blank" rel="noreferrer">GitHub</a>
+      <p><span lang="en">An aid for finding signs, not certified indoor navigation. It does not replace a cane, a guide dog, mobility training or your own judgment.</span><span lang="es">Una ayuda para encontrar letreros, no navegación interior certificada. No sustituye el bastón, el perro guía, el entrenamiento en movilidad ni tu propio criterio.</span></p>
+      <nav aria-label="Legal">
+        <a href="https://github.com/Lamdevelopper/Open-Braille_beacon">GitHub</a>
+        <a href="license.html"><span lang="en">Licenses</span><span lang="es">Licencias</span></a>
+        <a href="privacy.html"><span lang="en">Privacy</span><span lang="es">Privacidad</span></a>
+        <a href="terms.html"><span lang="en">Terms</span><span lang="es">Términos</span></a>
+        <a href="accessibility.html"><span lang="en">Accessibility</span><span lang="es">Accesibilidad</span></a>
+      </nav>
     </footer>
 
     <script src="script.js"></script>

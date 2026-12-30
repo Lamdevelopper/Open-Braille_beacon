@@ -47,7 +47,3 @@
 		zephyr,resolution = <12>;
 	};
 };
-
-&gpio0 {
-	sense-edge-mask = <0xffffffff>;
-};

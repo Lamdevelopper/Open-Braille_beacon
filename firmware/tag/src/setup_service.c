@@ -4,11 +4,14 @@
 #include <app_version.h>
 #include <zephyr/bluetooth/bluetooth.h>
 #include <zephyr/bluetooth/gatt.h>
+#include <zephyr/sys/byteorder.h>
+
+#if defined(CONFIG_MCUMGR)
 #include <zephyr/mgmt/mcumgr/mgmt/callbacks.h>
 #include <zephyr/mgmt/mcumgr/mgmt/mgmt_defines.h>
 /* needs callbacks.h first */
 #include <zephyr/mgmt/mcumgr/grp/img_mgmt/img_mgmt_callbacks.h>
-#include <zephyr/sys/byteorder.h>
+#endif
 
 #include "config.h"
 #include "obb_protocol.h"
@@ -111,6 +114,7 @@ BT_GATT_SERVICE_DEFINE(setup_service, BT_GATT_PRIMARY_SERVICE(&setup_uuid),
 	BT_GATT_CHARACTERISTIC(&info_uuid.uuid, BT_GATT_CHRC_READ, BT_GATT_PERM_READ, read_info,
 			       NULL, NULL));
 
+#if defined(CONFIG_MCUMGR)
 /* With a PIN set, firmware uploads need it too */
 static enum mgmt_cb_return on_upload(uint32_t event, enum mgmt_cb_return prev_status, int32_t *rc,
 				     uint16_t *group, bool *abort_more, void *data,
@@ -127,6 +131,7 @@ static struct mgmt_callback upload_callback = {
 	.callback = on_upload,
 	.event_id = MGMT_EVT_OP_IMG_MGMT_DFU_CHUNK,
 };
+#endif /* CONFIG_MCUMGR */
 
 void setup_service_reset(void)
 {
@@ -135,5 +140,7 @@ void setup_service_reset(void)
 
 void setup_service_init(void)
 {
+#if defined(CONFIG_MCUMGR)
 	mgmt_callback_register(&upload_callback);
+#endif
 }

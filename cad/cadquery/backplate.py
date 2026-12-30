@@ -11,7 +11,7 @@ import dimensions as d
 RIM_T = 1.2  # three 0.4 mm lines
 RIM_H = 1.8  # stays below the PCB
 POST_D = 5.0
-SUPPORTS = [(x, y) for y in (28.0, 52.0, 79.0) for x in (3.0, 27.0)]
+SUPPORTS = [(x, y) for y in (28.0, 47.0, 79.0) for x in (3.0, 27.0)]
 WALL_SCREWS = [(15.0, 12.0), (15.0, 48.0)]  # optional M3, away from the antenna
 TAPE_X, TAPE_Y = 25.0, 60.0
 
@@ -42,9 +42,9 @@ def build_backplate():
         part = part.cut(d.cylinder(cq, px, py, -1, d.BASE_T + 1, 3.4))
         part = part.cut(d.cone(cq, px, py, d.BASE_T - 1.5, d.BASE_T + 0.01, 3.4, 6.42))
 
-    # Pockets for the soldered battery holder pins
-    for px, py in d.BATTERY_PINS:
-        part = part.cut(d.cylinder(cq, px, py, d.BASE_T - 1.6, d.BASE_T + 1, 4.0))
+    # Pockets for the soldered pins of the battery holder and the reed switch
+    for px, py in d.BATTERY_PINS + d.REED_PINS:
+        part = part.cut(d.cylinder(cq, px, py, d.BASE_T - 1.6, d.PCB_Z + 1, 4.0))
 
     # Shallow outline that shows where the 25 x 60 mm tape goes. A full recess
     # would leave the first layers hanging in the air.

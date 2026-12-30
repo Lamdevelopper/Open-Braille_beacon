@@ -1,42 +1,58 @@
-const header = document.querySelector('[data-header]');
-const menuButton = document.querySelector('.menu-toggle');
-const navigation = document.querySelector('.primary-nav');
+// Shared by every page: menu, header line and the marker of the build guide.
+{
+  const header = document.querySelector("[data-header]");
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".primary-nav");
 
-const updateHeader = () => {
-  header.classList.toggle('is-scrolled', window.scrollY > 24);
-};
+  const line = () => header?.classList.toggle("is-scrolled", scrollY > 8);
+  line();
+  addEventListener("scroll", line, { passive: true });
 
-updateHeader();
-window.addEventListener('scroll', updateHeader, { passive: true });
-
-menuButton?.addEventListener('click', () => {
-  const isOpen = navigation.classList.toggle('is-open');
-  menuButton.setAttribute('aria-expanded', String(isOpen));
-  menuButton.textContent = isOpen ? 'Close' : 'Menu';
-});
-
-navigation?.querySelectorAll('a[href^="#"]').forEach((link) => {
-  link.addEventListener('click', () => {
-    navigation.classList.remove('is-open');
-    menuButton?.setAttribute('aria-expanded', 'false');
-    if (menuButton) menuButton.textContent = 'Menu';
+  const setMenu = (open) => {
+    nav.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  };
+  toggle?.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+  nav?.addEventListener("click", (event) => event.target.closest("a") && setMenu(false));
+  document.addEventListener("pointerdown", (event) => {
+    if (nav?.classList.contains("is-open") && !header.contains(event.target)) setMenu(false);
   });
-});
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && nav?.classList.contains("is-open")) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
 
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const revealItems = document.querySelectorAll('[data-reveal]');
-
-if (reducedMotion || !('IntersectionObserver' in window)) {
-  revealItems.forEach((item) => item.classList.add('is-visible'));
-} else {
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
+  const links = [...document.querySelectorAll(".toc a")];
+  if (links.length) {
+    const watch = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        for (const link of links) {
+          const here = link.hash === `#${entry.target.id}`;
+          link.classList.toggle("is-here", here);
+          if (here) link.setAttribute("aria-current", "true");
+          else link.removeAttribute("aria-current");
+        }
       }
-    });
-  }, { threshold: 0.14 });
+    }, { rootMargin: "-15% 0px -75%" });
+    document.querySelectorAll(".guide-body > section").forEach((section) => watch.observe(section));
+  }
 
-  revealItems.forEach((item) => revealObserver.observe(item));
+  // setup.html holds both languages in one file: keep the one the visitor was reading
+  const language = document.getElementById("language");
+  if (language) {
+    const root = document.documentElement;
+    const pages = [...document.querySelectorAll(".site-header a, .site-footer a")]
+      .filter((a) => /^\w+\.html/.test(a.getAttribute("href")) && !a.getAttribute("href").startsWith("setup"))
+      .map((a) => [a, a.getAttribute("href")]);
+    const localize = () => pages.forEach(([a, href]) => a.setAttribute("href", root.lang === "es" ? `es/${href}` : href));
+    new MutationObserver(localize).observe(root, { attributes: true, attributeFilter: ["lang"] });
+    addEventListener("load", () => {
+      const wanted = new URLSearchParams(location.search).get("lang");
+      if (wanted && wanted !== root.lang) language.click();
+      localize();
+    });
+  }
 }

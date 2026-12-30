@@ -1,76 +1,55 @@
 # Open Braille Beacon
 
-An open-source, low-cost, offline BLE system that helps blind and low-vision people locate Braille signage and tactile points of interest inside public buildings when ther's not a tacktile signage in the floor
-![alt text](image.png)
+Open Braille Beacon helps blind and low-vision people find the Braille and tactile signs that a building already has. A small tag sits next to each sign. A receiver clipped to the user's clothes vibrates faster as they get closer to the tag they chose. It works offline, without a phone or an account.
 
-**V1 status:** hardware design & firmware in progress. See [Project Checklist](context/general/project-plan-checklist.md) for current progress.
+![Yellow tactile paving on a dark floor: guide bars that lead to a strip of warning dots](image.png)
 
-- [Wall tag PCB](hardware/tag/README.md) and [receiver board](hardware/receiver/README.md)
-- [3D-printed cases](cad/cadquery/README.md)
-- [Firmware: install, use and update](firmware/README.md)
+**Status: prototype design.** The boards, cases and firmware are designed and checked in software. Nothing has been built or tested on real hardware yet. See the [project checklist](context/general/project-plan-checklist.md).
 
-Nothing has been built or tested on real hardware yet.
+## The problem
 
----
+Museums, schools, hospitals and libraries often have Braille signs but no tactile paving that leads to them, so the signs are hard to find. Indoor navigation systems exist, but they are usually more complex and expensive to install.
 
-## The Problem we solve
+## How it works
 
-Many public buildings, museums, schools, hospitals, libraries have Braille signals, but with out the correct floor, they are dificult to find.
-GPS like solution exists, but their are more complex and expensive, and more costly to integrate into the building than the correct floor.
+| | Wall tag | Receiver |
+| --- | --- | --- |
+| Where it goes | On the wall, beside the sign | On clothing, with a clip |
+| What it does | Sends its number and type over Bluetooth Low Energy | Finds tags and guides by vibration |
+| Controls | None. A magnet opens setup | One button with raised Braille dots |
+| Power | Two AAA cells | Rechargeable battery, USB-C |
 
-Braille Beacon provides a silent, offline, low-power system that helps the user, using haptic feedback via a clip they were to locate Braille signage and points of intrest inside the building.
+1. Press the button. The receiver looks for tags for 7 seconds.
+2. It vibrates the pattern of the closest one: exit, elevator, stairs and so on. Press again to feel the next one.
+3. Hold the button for a second to choose it.
+4. Walk. The pulses get faster as the signal gets stronger, and a distinct pattern means you have arrived.
+5. Hold the button again to cancel.
 
-## How It Works
+Many tags must not create many alerts. While guiding, the receiver follows one tag and ignores the rest.
 
-The system consists of two devices that communicate over Bluetooth Low Energy (BLE):
+## Safety
 
-```
-┌──────────────────────┐        BLE Advertisement        ┌──────────────────────┐
-│   Wall Beacon Tag    │ ──────────────────────────────► │   Receiver Clip      │
-│                      │   compact ID + metadata         │   (wearable, haptic) │
-│ • BLE module (nRF52) │                                 │   • nRF52840 MCU     │
-│ • 2x AAA batteries   │                                 │ • LiPo battery       │
-│ • 3D-printed housing │                                 │ • Vibration motor    │
-│ • Reed switch        │                                 │ • Single button UI   │
-└──────────────────────┘                                 └──────────────────────┘
-```
+This is an aid for finding things, not certified indoor navigation. It does not replace a white cane, a guide dog, orientation and mobility training, tactile signs or the user's own judgment.
 
-### Tag → Receiver Flow
+Bluetooth signal strength only gives a rough idea of how close a tag is. It cannot give an exact distance or a direction, and it does not detect obstacles.
 
-```
-OFF ──► ROOM SCAN ──► TAG SELECTION ──► GUIDE MODE ──► ARRIVED / STANDBY
-```
+## Build one
 
-1. **Tags** silently broadcast a compact BLE advertisement containing a tag ID, type, and zone metadata.
-2. **Receiver** scans the area and presents detected tags to the user.
-3. User selects **one** destination (short press cycles tags, long press confirms).
-4. Receiver enters guide mode — haptic feedback changes as the user gets closer:
-   - **Slow vibration** → far
-   - **Faster vibration** → near
-   - **Distinct pattern** → arrived
-5. Long press cancels guidance at any time.
+| Guide | What it covers |
+| --- | --- |
+| [Breadboard prototype](hardware/prototipo-protoboard.md) (Spanish) | Start here: test the idea with two XIAO boards |
+| [Shopping list](hardware/lista-de-compras.md) (Spanish) | Parts, prices in Mexico and how to spend less |
+| [Wall tag board](hardware/tag/README.md) | Circuit, dimensions and checks before ordering |
+| [Receiver board](hardware/receiver/README.md) | Assembly steps and battery safety |
+| [3D-printed cases](cad/cadquery/README.md) | Print settings and models |
+| [Firmware](firmware/README.md) | Installing, using and updating both devices |
+| [Radio protocol](protocol/protocol-v0.1.md) | What the tags send |
 
-### Key UX Principle
+Contributions are welcome. Read the [repository guidelines](AGENTS.md) first.
 
-Many tags must **not** create many alerts. The receiver guides toward **one selected tag only**; all others are ignored during guide mode.
+## License
 
-## ⚠️ Safety & Scope
+- **Firmware and software:** [GNU GPL v3.0](LICENSE). You may use, change and sell it. If you distribute a modified version, share its source under the same license.
+- **Hardware, including boards, cases and schematics:** [CERN-OHL-S v2](License-harware). You may make, change and sell devices. If you distribute a modified design, share its files under the same license.
 
-This is an **assistive location cue**, **not** certified indoor navigation. It must **never** replace:
-
-- A white cane or guide dog
-- Orientation and mobility training
-- Physical tactile signage
-- A user's safety judgment
-
-BLE RSSI is approximate proximity only — it does not provide exact distance, direction, alignment, or obstacle detection.
-
-
-## ⚖️ Dual Licensing
-
-This project operates under a dual-licensing architecture to protect both the software logic and the physical design, ensuring the ecosystem remains open while permitting the commercial manufacturing of the physical devices.
-
-*   **Firmware & Software:** Licensed under the [GNU General Public License v3.0 (GPLv3)](./LICENSE). You are free to use, modify, and distribute the firmware, including for commercial purposes. However, any derivative works or larger systems incorporating this firmware must also be open-sourced under the same GPLv3 license.
-*   **Hardware (PCBs, CAD, 3D Models, Schematics):** Licensed under the [CERN Open Hardware Licence Version 2 - Strongly Reciprocal (CERN-OHL-S)](./LICENSE-HARDWARE). You may manufacture, modify, and sell physical devices based on these designs. If you distribute modified hardware designs, you must release the updated CAD and schematics under the same CERN-OHL-S license.
-
-*Commercialization of the assembled physical product is fully permitted, provided that the source code and hardware design files remain open, and proper attribution to this original repository is maintained.*
+Keep the attribution to this repository in both cases.

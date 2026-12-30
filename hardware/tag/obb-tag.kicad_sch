@@ -7,7 +7,7 @@
 	(title_block
 		(title "Open Braille Beacon - Wall Tag")
 		(date "2026-12-29")
-		(rev "0.2")
+		(rev "0.3")
 		(company "Open Braille Beacon")
 		(comment 1 "CERN-OHL-S-2.0. Prototype, not yet built or tested")
 	)
@@ -5476,7 +5476,7 @@
 				)
 			)
 		)
-		(property "Value" "CT05-1535-G1"
+		(property "Value" "Reed NO 2x14mm"
 			(at 233.7 69.8 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5486,7 +5486,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Button_Switch_SMD:SW_SPST_REED_CT05-XXXX-G1"
+		(property "Footprint" "obb-tag:Reed_Glass_2x14mm_P22.86mm"
 			(at 223.52 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -5497,7 +5497,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://media.digikey.com/pdf/Data%20Sheets/Coto%20Technology%20PDFS/CT05.pdf"
+		(property "Datasheet" "https://lcsc.com/product-detail/Reed-Switches_Ryazan-Metal-Ceramics-Instrumentation-Plant-JSC-MKA-14103_C93038.html"
 			(at 223.52 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -5519,7 +5519,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Coto"
+		(property "Manufacturer" "Generic"
 			(at 223.52 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -5530,7 +5530,7 @@
 				)
 			)
 		)
-		(property "MPN" "CT05-1535-G1"
+		(property "MPN" "MKA-14103"
 			(at 223.52 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -5541,7 +5541,7 @@
 				)
 			)
 		)
-		(property "Note" "SPST-NO, 15-35 AT"
+		(property "Note" "Any normally open glass reed, 2 x 14 mm"
 			(at 223.52 68.58 0)
 			(hide yes)
 			(show_name no)

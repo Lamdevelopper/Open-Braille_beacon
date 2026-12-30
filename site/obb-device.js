@@ -180,10 +180,19 @@ export class ObbTag {
     this.config = await setup.getCharacteristic(CONFIG_CHAR);
     this.pin = await setup.getCharacteristic(PIN_CHAR);
     this.info = await setup.getCharacteristic(INFO_CHAR);
-    const smp = await gatt.getPrimaryService(SMP_SERVICE);
-    this.smp = await smp.getCharacteristic(SMP_CHAR);
+    // Tags made with a XIAO have no Bluetooth updates: they use USB instead
+    const smp = await gatt.getPrimaryService(SMP_SERVICE).catch((error) => {
+      if (error.name === "NotFoundError") return null;
+      throw error;
+    });
+    this.smp = smp && (await smp.getCharacteristic(SMP_CHAR));
+    if (!this.smp) return;
     this.smp.addEventListener("characteristicvaluechanged", (e) => this.#receive(e.target.value));
     await this.smp.startNotifications();
+  }
+
+  get canUpdate() {
+    return Boolean(this.smp);
   }
 
   disconnect() {

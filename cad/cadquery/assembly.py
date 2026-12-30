@@ -22,7 +22,7 @@ def cells():
     """Two AAA cells in the holder, 44.5 mm long and 10.5 mm thick."""
     z = d.PCB_TOP + d.PARTS_H - 5.25
     one = cq.Workplane("XZ", origin=(0, 56.55, z)).circle(5.25).extrude(44.5)
-    return one.translate((8.65, 0, 0)).union(one.translate((21.35, 0, 0)))
+    return one.translate((9.05, 0, 0)).union(one.translate((21.75, 0, 0)))
 
 
 def check(base, cover, pcb):

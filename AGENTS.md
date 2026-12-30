@@ -31,7 +31,8 @@ Haptics are the v1 default: slow vibration when far, faster when near, and a dis
 - `protocol/`: BLE advertisement and tag-type specifications.
 - `hardware/`: KiCad projects of the tag and of the receiver board, which carries a Seeed XIAO nRF52840.
 - `firmware/`: Zephyr applications `tag` and `receiver`, plus the shared `common` protocol header.
-- `site/`: public website, including `setup.html` and the published firmware files.
+- `web/`: source of the website: page templates, both languages and render scripts. See `web/README.md`.
+- `site/`: public website, generated from `web/`, including `setup.html` and the published firmware files.
 - `tests/`: automated tests. Future `app/` follows the same device-oriented separation.
 
 ## Contribution Rules

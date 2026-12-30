@@ -3,209 +3,172 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Open Braille Beacon is an open, offline concept for helping blind and low-vision people locate existing Braille and tactile signage.">
-    <meta name="theme-color" content="#111111">
-    <title>Open Braille Beacon — haptic system.</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Open Braille Beacon | Find Braille signs by vibration</title>
+    <meta name="description" content="An open-source tag for the wall and a clip that vibrates as you get closer to a Braille sign. Build it with free plans.">
+    <meta name="theme-color" content="#f5f5f7">
+    <link rel="canonical" href="https://openbraillesystem.org/">
+    <link rel="alternate" hreflang="en" href="https://openbraillesystem.org/">
+    <link rel="alternate" hreflang="es" href="https://openbraillesystem.org/es/index.html">
+    <meta property="og:title" content="Open Braille Beacon | Find Braille signs by vibration">
+    <meta property="og:description" content="An open-source tag for the wall and a clip that vibrates as you get closer to a Braille sign. Build it with free plans.">
+    <meta property="og:image" content="https://openbraillesystem.org/assets/og.jpg">
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+    <script type="module" src="home.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-
     <header class="site-header" data-header>
-      <a class="brand" href="#top" aria-label="Open Braille Beacon home">
-        <span class="brand-mark" aria-hidden="true"><img src="assets/brand-logo-sheet.webp" alt=""></span>
-        <span class="brand-name"><span>Open</span><span>Braille</span><span>Beacon</span></span>
-      </a>
+      <a class="brand" href="index.html" aria-current="page"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#fc0"/><g fill="#1d1d1f"><circle cx="12.5" cy="9.5" r="2.3"/><circle cx="19.5" cy="9.5" r="2.3"/><circle cx="12.5" cy="16" r="2.3"/><circle cx="19.5" cy="16" r="2.3"/><circle cx="12.5" cy="22.5" r="2.3"/><circle cx="19.5" cy="22.5" r="2.3"/></g></svg><span>Open Braille Beacon</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
-      <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
-        <a href="#system">System</a>
-        <a href="#progress">Progress</a>
-        <a href="#contribute">Contribute</a>
-        <a class="nav-github" href="https://github.com/Lamdevelopper/Open-Braille_beacon" target="_blank" rel="noreferrer">GitHub</a>
+      <nav id="primary-nav" class="primary-nav" aria-label="Open Braille Beacon">
+        <a href="build.html">Build</a>
+        <a href="parts.html">Parts</a>
+        <a href="hardware.html">Hardware</a>
+        <a href="plan.html">Planner</a>
+        <a href="setup.html">Set up</a>
+        <a href="es/index.html" lang="es" hreflang="es">Español</a>
+        <a class="button button-small" href="index.html#contribute">Contribute</a>
       </nav>
     </header>
-
-    <main id="main-content">
-      <section id="top" class="hero" aria-labelledby="hero-title">
-        <img class="hero-media" src="assets/hero-system-concept.webp" alt="Concept visual showing the haptic receiver and BLE wall tag as the two parts of the Open Braille Beacon system." fetchpriority="high">
-        <div class="hero-shade" aria-hidden="true"></div>
-        <div class="hero-content">
-          <div class="hero-copy-block">
-            <p class="eyebrow">OPEN BRAILLE BEACON / CONCEPT SYSTEM</p>
-            <h1 id="hero-title">Find the sign.<br><em>Feel the way.</em></h1>
-            <p class="hero-copy">A silent wall tag and a wearable haptic receiver, to help people locate existing tactile and Braille signage.</p>
-            <div class="action-row">
-              <a class="button button-light" href="#how-it-works">Explore the system</a>
-              <a class="button button-quiet" href="https://github.com/Lamdevelopper/Open-Braille_beacon" target="_blank" rel="noreferrer">Explore on GitHub</a>
-            </div>
-          </div>
-        </div>
-        <p class="media-note">Concept visual · Device details subject to validation</p>
-        <a class="scroll-cue" href="#problem">Scroll to explore</a>
-      </section>
-
-      <section id="problem" class="section problem" aria-labelledby="problem-title">
-        <div class="section-label" data-reveal>01 / THE GAP</div>
-        <div class="problem-grid">
-          <h2 id="problem-title" data-reveal>Braille signs are essential.<br><span>But they only help once you’ve found them.</span></h2>
-          <div class="body-large" data-reveal>
-            <p>The problem is discovery: tactile signs are useful only after someone has found the door, elevator, exit, stairway, information point, or Braille sign that carries them.</p>
-            <p class="caution">It is not indoor navigation, obstacle detection, or a replacement for a white cane, guide dog, orientation and mobility training, tactile signage, or personal safety judgment.</p>
-          </div>
-        </div>
-        <div class="friction-grid" data-reveal>
-          <article><p class="eyebrow eyebrow-dark">THE EXISTING SIGN</p><h3>Essential, but easy to miss.</h3><p>It contains the right information, but only once the person is already standing at the correct place.</p></article>
-          <article><p class="eyebrow eyebrow-dark">PHONE-FIRST TOOLS</p><h3>Useful, but can add friction.</h3><p>They may require a screen, audio, headphones, an account, or a reliable connection when a simple physical cue would do.</p></article>
-          <article><p class="eyebrow eyebrow-dark">INDOOR NAVIGATION</p><h3>A different, larger promise.</h3><p>It can need maps and infrastructure—and should not imply a precise route, direction, or guarantee of safe passage.</p></article>
-        </div>
-      </section>
-
-      <section id="signage-cue" class="signage-scene" aria-labelledby="signage-title">
-        <img src="assets/tactile-sign-and-tag-concept.webp" alt="Concept visual of a silent BLE wall beacon installed beside a tactile Braille sign.">
-        <div class="signage-scene__shade" aria-hidden="true"></div>
-        <div class="signage-scene__content" data-reveal>
-          <p class="section-label section-label--light">02 / THE CUE STAYS WITH THE SIGN</p>
-          <h2 id="signage-title">The sign is still<br><em>the destination.</em></h2>
-          <p>A compact beacon sits beside the existing tactile sign. The receiver helps someone locate that point; the tactile sign remains the source of information.</p>
-          <dl class="signage-principles">
-            <div><dt>Placement</dt><dd>Beside existing tactile signage</dd></div>
-            <div><dt>Signal</dt><dd>Silent BLE identifier</dd></div>
-            <div><dt>Boundary</dt><dd>Assistive cue, not navigation</dd></div>
-          </dl>
-        </div>
-        <p class="signage-scene__note">Concept visual · Installation details subject to validation</p>
-      </section>
-
-      <section id="system" class="section system" aria-labelledby="system-title">
-        <div class="section-heading">
-          <div class="section-label" data-reveal>03 / TWO QUIET DEVICES</div>
-          <h2 id="system-title" data-reveal>One tag on the wall.<br>One destination in hand.</h2>
-        </div>
-        <div class="device-grid">
-          <article class="device-card device-card--tag" data-reveal>
-            <div class="device-card__copy">
-              <p class="eyebrow eyebrow-dark">WALL BEACON TAG</p>
-              <h3>Silent by design.</h3>
-              <p>A compact BLE tag sits beside an existing tactile point of interest. It advertises a small identifier and minimal metadata—without sound, cloud services, or tracking.</p>
-              <dl class="spec-list">
-                <div><dt>Power</dt><dd>Two AAA cells in v1</dd></div>
-                <div><dt>Signal</dt><dd>Bluetooth Low Energy</dd></div>
-                <div><dt>Role</dt><dd>Marks a tactile point</dd></div>
-              </dl>
-            </div>
-            <figure class="device-card__image"><img src="assets/tag-exploded-concept.webp" alt="Concept render showing the wall beacon tag and its proposed internal architecture."><figcaption>Concept render · Tag architecture</figcaption></figure>
-          </article>
-
-          <article class="device-card device-card--receiver" data-reveal>
-            <div class="device-card__copy">
-              <p class="eyebrow eyebrow-dark">HAPTIC RECEIVER CLIP</p>
-              <h3>Private feedback, one selected destination to avoid noise.</h3>
-              <p>A wearable receiver scans a space, lets the user select one compatible tag, then uses haptics as the selected signal becomes stronger.</p>
-              <dl class="spec-list">
-                <div><dt>Interaction</dt><dd>One-button concept</dd></div>
-                <div><dt>Feedback</dt><dd>Haptic, not constant audio</dd></div>
-                <div><dt>Focus</dt><dd>Navigate to one destination with out noise</dd></div>
-              </dl>
-            </div>
-            <figure class="device-card__image receiver-image"><img src="assets/receiver-render-concept.webp" alt="Concept render of the compact wearable haptic receiver clip."><figcaption>Concept render · Receiver Clip</figcaption></figure>
-          </article>
-        </div>
-      </section>
-
-      <section id="how-it-works" class="guide" aria-labelledby="guide-title">
-        <div class="guide-intro">
-          <div class="section-label section-label--light" data-reveal>04 / HAPTIC SYSTEM</div>
-          <h2 id="guide-title" data-reveal>Feedback you can feel.<br><em>One calm signal.</em></h2>
-          <p data-reveal>Guide mode intentionally ignores every unselected beacon. Haptic feedback stays private, local, and focused on the destination the user chose.</p>
-        </div>
-        <figure class="haptic-feature" data-reveal>
-          <img src="assets/haptic-feedback-concept.webp" alt="Concept visual of the haptic receiver with subtle local vibration rings around its tactile button.">
-          <figcaption class="haptic-feature__copy">
-            <p class="eyebrow">HAPTIC, NOT CONSTANT AUDIO</p>
-            <h3>Rhythm communicates proximity.</h3>
-            <p>The receiver can shift from slow to faster pulses as the approximate signal of the selected tag changes.</p>
-          </figcaption>
+    <main id="main-content" class="page-index">
+      <section class="hero">
+        <h1>Feel when a Braille sign is close.</h1>
+        <p class="lead">A small tag goes on the wall beside the sign. A clip on your clothes vibrates faster as you get closer to it. It needs no phone or internet, and anyone can build it from the free plans.</p>
+        <p class="actions"><a class="button" href="build.html">Build the prototype</a> <a class="button button-quiet" href="#try">Try the vibrations</a></p>
+        <figure class="hero-image">
+          <img src="assets/wall.webp" width="2000" height="1125" alt="A black exit sign with raised yellow letters and Braille. The white tag, smaller than the sign, is on the wall to its right." fetchpriority="high">
         </figure>
-        <ol class="flow-board" aria-label="Receiver interaction flow">
-          <li data-reveal><p class="flow-number">01</p><p class="flow-state">ROOM SCAN</p><h3>Scan</h3><p>Detect compatible beacons nearby. Nothing guides the user yet.</p></li>
-          <li data-reveal><p class="flow-number">02</p><p class="flow-state">ONE TARGET</p><h3>Select</h3><p>Short press cycles choices. Long press confirms one destination.</p></li>
-          <li data-reveal><p class="flow-number">03</p><p class="flow-state">GUIDE MODE</p><h3>Feel proximity</h3><p>Only the selected tag drives haptics: far, medium, near.</p></li>
-          <li data-reveal><p class="flow-number">04</p><p class="flow-state">STANDBY</p><h3>Arrive or cancel</h3><p>A distinct pattern marks arrival. Long press cancels at any time.</p></li>
+        <p class="status-line"><strong>Not built yet.</strong> The images show the real design files. The electronics and firmware work in simulation, and the first physical prototype comes next. <a href="#status">What is done and what is missing</a></p>
+      </section>
+
+      <section class="split" id="how">
+        <div>
+          <h2>Braille signs are hard to find</h2>
+          <p>Many schools, hospitals, museums and libraries have Braille signs but no tactile paving that leads to them. A blind visitor has to search the wall by hand before reading anything.</p>
+        </div>
+        <ol class="steps">
+          <li><h3>Press the button</h3><p>The clip listens for nearby tags for 7 seconds.</p></li>
+          <li><h3>Choose a place</h3><p>It vibrates the pattern of the closest one: exit, elevator, stairs. Press again for the next. Hold for a second to choose it.</p></li>
+          <li><h3>Walk</h3><p>The pulses speed up as the signal gets stronger. A different pattern tells you the sign is within reach. The clip ignores every other tag until you finish.</p></li>
         </ol>
-        <aside class="signal-note" data-reveal aria-label="Important signal limitation">
-          <p class="eyebrow">IMPORTANT LIMIT</p>
-          <p>BLE RSSI is approximate proximity only. It does not provide exact distance, direction, alignment, or safe passage.</p>
-        </aside>
-        <figure class="haptic-context" data-reveal>
-          <img src="assets/haptic-context-concept.webp" alt="Concept visual showing the haptic receiver in front of a tactile Braille sign and BLE wall tag.">
-          <figcaption>
-            <p class="eyebrow">A SELECTED SIGNAL, NOT A CROWD OF ALERTS</p>
-            <h3>The receiver feels one target at a time.</h3>
-            <p>Many tags may exist in a room. Only the selected tag shapes the haptic pattern during guide mode.</p>
-          </figcaption>
-        </figure>
       </section>
 
-      <section id="progress" class="section progress" aria-labelledby="progress-title">
-        <div class="section-label" data-reveal>05 / OPEN BUILD LOG</div>
-        <div class="progress-heading">
-          <h2 id="progress-title" data-reveal>A concept with its work<br>still visible.</h2>
-          <p data-reveal>Open Braille Beacon is at the concept-and-roadmap stage. The work below is documented in the repository so the path to a bench-tested prototype stays inspectable.</p>
+      <section class="try" id="try" aria-labelledby="try-title">
+        <div class="try-device">
+          <span class="ring" aria-hidden="true"></span>
+          <img id="try-device" src="assets/spin/receiver/turn-00.webp" width="960" height="720" alt="The receiver clip: a black case with a large yellow button that has a raised Braille cell.">
         </div>
-        <div class="progress-layout">
-          <figure class="cad-sheet" data-reveal>
-            <img src="assets/receiver-cad-concept.webp" alt="Engineering concept sheet showing planned views and dimensions of the haptic receiver clip.">
-            <figcaption>Receiver Clip concept sheet · Not a production drawing</figcaption>
-          </figure>
-          <div class="milestones">
-            <a data-reveal href="https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/protocol/protocol-v0.1.md" target="_blank" rel="noreferrer"><span>01</span><div><h3>Protocol v0.1</h3><p>Compact BLE fields and selected-tag behavior are specified.</p></div></a>
-            <a data-reveal href="https://github.com/Lamdevelopper/Open-Braille_beacon/tree/main/cad/cadquery" target="_blank" rel="noreferrer"><span>02</span><div><h3>Parametric CAD</h3><p>Tag enclosure models are available as working source.</p></div></a>
-            <a data-reveal href="https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/context/general/project-plan-checklist.md" target="_blank" rel="noreferrer"><span>03</span><div><h3>Haptic interaction</h3><p>The one-button, single-target v1 flow is defined.</p></div></a>
-            <a data-reveal href="https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/context/general/project-plan-checklist.md" target="_blank" rel="noreferrer"><span>04</span><div><h3>Bench validation next</h3><p>Fit, power, signal stability, and haptic behavior still need physical testing.</p></div></a>
+        <div>
+          <h2 id="try-title">Try the vibrations</h2>
+          <p>These are the patterns in the firmware, at their real speed. On an Android phone, the phone vibrates too.</p>
+          <h3>What is nearby?</h3>
+          <ul class="patterns">
+            <li><button type="button" data-pattern="."><span>Braille sign</span><span class="beats" aria-hidden="true"></span><span class="visually-hidden">one short</span></button></li>
+            <li><button type="button" data-pattern=".."><span>Information</span><span class="beats" aria-hidden="true"></span><span class="visually-hidden">two short</span></button></li>
+            <li><button type="button" data-pattern="..."><span>Door</span><span class="beats" aria-hidden="true"></span><span class="visually-hidden">three short</span></button></li>
+            <li><button type="button" data-pattern="-"><span>Exit</span><span class="beats" aria-hidden="true"></span><span class="visually-hidden">one long</span></button></li>
+            <li><button type="button" data-pattern="--"><span>Elevator</span><span class="beats" aria-hidden="true"></span><span class="visually-hidden">two long</span></button></li>
+            <li><button type="button" data-pattern="---"><span>Stairs</span><span class="beats" aria-hidden="true"></span><span class="visually-hidden">three long</span></button></li>
+          </ul>
+          <h3 id="walk-label">Walk toward the sign</h3>
+          <div class="walk">
+            <input id="walk" type="range" min="0" max="3" step="1" value="0" aria-labelledby="walk-label" data-zones="Far, one pulse every 2.2 seconds|Medium, one pulse per second|Near, two pulses per second|Very close, three groups of three">
+            <output id="walk-zone" for="walk"></output>
+            <button id="walk-play" class="button button-quiet" type="button" data-stop="Stop">Start</button>
           </div>
         </div>
       </section>
 
-      <section id="funding" class="section funding" aria-labelledby="funding-title">
-        <div class="funding-aside" data-reveal>
-          <p class="section-label">06 / WHAT FUNDING UNLOCKS</p>
-          <p class="funding-stamp">NEXT<br>BUILD</p>
+      <section class="inside" id="inside" aria-labelledby="inside-title">
+        <div class="inside-head">
+          <h2 id="inside-title">Look inside</h2>
+          <p>Drag to turn it. Move the slider to take it apart.</p>
         </div>
-        <div class="funding-copy">
-          <h2 id="funding-title" data-reveal>Turn the concept into a <span class="funding-title-accent">bench-tested prototype.</span></h2>
-          <p class="body-large" data-reveal>Funding will cover the small, real parts needed to move from specification to evidence: BLE modules, tag power hardware, a receiver development board, a haptic motor with its proper driver, fit-test prints, and signal-validation fixtures.</p>
-          <p class="caution" data-reveal>The goal is not a polished promise. It is repeatable hardware evidence, clear limits, and an open record of what works next.</p>
+        <div class="viewer" data-viewer data-base="assets/spin/">
+          <div class="segmented" role="radiogroup" aria-label="Device">
+            <label><input type="radio" name="device" value="receiver" checked><span>Receiver clip</span></label>
+            <label><input type="radio" name="device" value="tag"><span>Wall tag</span></label>
+          </div>
+          <div class="stage"><canvas width="960" height="720" role="img" aria-label="3D view of the device. The parts are listed below."></canvas></div>
+          <div class="viewer-controls">
+            <label>Turn <input type="range" data-turn min="0" max="35" step="1" value="0"></label>
+            <label>Take apart <input type="range" data-open min="0" max="100" step="1" value="0"></label>
+          </div>
+          <div class="viewer-parts">
+            <p data-parts="receiver">From front to back: braille button, front case, vibration motor, board with the power switch, XIAO nRF52840 computer with USB-C, battery, back case, belt clip and two screws. The case is 30 × 64 × 17 mm.</p>
+            <p data-parts="tag" hidden>From front to back: two screws, cover, two AAA batteries, board with the Bluetooth module, and the plate that stays on the wall. The case is 35 × 87 × 22 mm.</p>
+          </div>
         </div>
       </section>
 
-      <section id="contribute" class="contribute" aria-labelledby="contribute-title">
-        <div class="contribute-inner">
-          <div>
-            <p class="section-label section-label--light" data-reveal>07 / BUILD IN THE OPEN</p>
-            <h2 id="contribute-title" data-reveal>Make tactile information<br>easier to find.</h2>
-          </div>
-          <div class="contribute-copy" data-reveal>
-            <p>Contributions are welcome across CAD, BLE and firmware, practical hardware testing, documentation, and accessibility review.</p>
-            <a class="button button-light" href="https://github.com/Lamdevelopper/Open-Braille_beacon" target="_blank" rel="noreferrer">Explore the repository</a>
-          </div>
+      <section class="make" aria-labelledby="make-title">
+        <h2 id="make-title">Everything you need to make one</h2>
+        <div class="make-grid">
+          <a class="make-main" href="build.html"><img src="assets/receiver-step-4.webp" width="1200" height="900" loading="lazy" alt=""><h3>Build guide</h3><p>Test the idea on a breadboard, print the cases, order the boards, solder, assemble and install.</p></a>
+          <a href="hardware.html"><img src="assets/receiver-board-back.webp" width="800" height="1000" loading="lazy" alt=""><h3>Boards and specs</h3><p>Both circuit boards, sizes, range and power.</p></a>
+          <a href="parts.html"><h3>Parts and prices</h3><p>A list you can tick off, with shops in Mexico. The first prototype costs about 606 MXN plus shipping.</p></a>
+          <a href="plan.html"><h3>Building planner</h3><p>Work out how many tags your building needs, what they cost and how long the batteries last.</p></a>
+          <a href="setup.html"><h3>Set up a device</h3><p>Load the firmware and choose what each tag marks, from your browser.</p></a>
         </div>
       </section>
+
+      <section id="status" aria-labelledby="status-title">
+        <h2 id="status-title">What is done and what is missing</h2>
+        <div class="status">
+          <div><h3>Done</h3><ul>
+            <li>Both boards are designed and pass the error checks of the design software.</li>
+            <li>Both cases are designed around the real boards.</li>
+            <li>The firmware finds, guides, saves settings and updates in a simulator.</li>
+          </ul></div>
+          <div><h3>Next</h3><ul>
+            <li>Connect two XIAO boards on a breadboard and walk a real corridor with them.</li>
+            <li>Print the cases and check that everything fits.</li>
+            <li>Order the first boards.</li>
+          </ul></div>
+          <div><h3>Not known yet</h3><ul>
+            <li>The real range, and how much people and walls change it.</li>
+            <li>How long the batteries last in use.</li>
+            <li>If the patterns are easy to tell apart. No blind person has tried them.</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section class="contribute" id="contribute" aria-labelledby="contribute-title">
+        <div>
+          <h2 id="contribute-title">Take one of these</h2>
+          <p>Each one moves the project past a point where it is stuck today. You do not need to know the rest of it.</p>
+        </div>
+        <ul class="tasks">
+          <li><h3>Build the first prototype</h3><p>Two XIAO boards, a motor and a breadboard. Walk a corridor and write down where the rhythm changes. This is the test that decides everything else.</p><a href="https://github.com/Lamdevelopper/Open-Braille_beacon/issues/new?title=Building%20the%20first%20prototype">I will build it</a></li>
+          <li><h3>Tell us how it should feel</h3><p>For blind and low-vision people, and mobility instructors. Are six patterns too many? Where would you wear the clip?</p><a href="https://github.com/Lamdevelopper/Open-Braille_beacon/issues/new?title=Feedback%20on%20the%20patterns%20and%20the%20clip">Send my opinion</a></li>
+          <li><h3>Print the cases</h3><p>Any filament printer works. Start with the small test piece and tell us which fit was right.</p><a href="https://github.com/Lamdevelopper/Open-Braille_beacon/tree/main/cad/exports/stl">Get the STL files</a></li>
+          <li><h3>Design a case for the XIAO tag</h3><p>For a few tags it is the cheapest option, and it has no case yet. The models are in CadQuery.</p><a href="https://github.com/Lamdevelopper/Open-Braille_beacon/issues/new?title=Case%20for%20the%20XIAO%20tag">I will design it</a></li>
+          <li><h3>Review the boards</h3><p>A second pair of eyes before anyone pays for them. KiCad 10 files, two layers, few parts.</p><a href="https://github.com/Lamdevelopper/Open-Braille_beacon/tree/main/hardware">Open the board files</a></li>
+          <li><h3>Offer a building</h3><p>A school, library or museum with Braille signs where we could test, once a prototype works.</p><a href="https://github.com/Lamdevelopper/Open-Braille_beacon/issues/new?title=A%20building%20for%20testing">Offer a place</a></li>
+        </ul>
+      </section>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Questions</h2>
+        <details><summary>Does it tell me which way to go?</summary><p>No. It only tells you if the signal is getting stronger or weaker, so you know when you are getting closer. It does not know direction or exact distance, and it does not detect obstacles.</p></details>
+        <details><summary>Does it read the sign?</summary><p>No. It helps you find it. You read the sign with your hand, as always.</p></details>
+        <details><summary>Does the tag make noise or track people?</summary><p>It is silent. It sends its number and type and does not record who passes by. The clip does not connect to the internet.</p></details>
+        <details><summary>Can I buy one?</summary><p>Not today. You can build it, and the licenses also let you make and sell it if you share your changes.</p></details>
+        <details><summary>Can someone change what a tag says?</summary><p>Without a PIN, yes: anyone with a magnet could. Set a PIN on every tag you install, and sign the firmware with your own key.</p></details>
+      </section>
+
     </main>
-
     <footer class="site-footer">
-      <div class="footer-brand">
-        <span class="footer-logo" aria-hidden="true"><img src="assets/brand-logo-sheet.webp" alt=""></span>
-        <span>Open Braille Beacon</span>
-      </div>
-      <div class="footer-center">
-        <p>Open-source project: software under <a href="license.html">GPLv3</a>, hardware under <a href="license.html">CERN-OHL-S</a>. Not certified indoor navigation.</p>        <nav class="footer-legal" aria-label="Legal notices"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="license.html">License</a><a href="accessibility.html">Accessibility</a></nav>
-      </div>
-      <a href="https://github.com/Lamdevelopper/Open-Braille_beacon" target="_blank" rel="noreferrer">GitHub</a>
+      <p>An aid for finding signs, not certified indoor navigation. It does not replace a cane, a guide dog, mobility training or your own judgment.</p>
+      <nav aria-label="Legal">
+        <a href="https://github.com/Lamdevelopper/Open-Braille_beacon">GitHub</a>
+        <a href="license.html">Licenses</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="accessibility.html">Accessibility</a>
+      </nav>
     </footer>
-
-    <script src="script.js"></script>
   </body>
 </html>

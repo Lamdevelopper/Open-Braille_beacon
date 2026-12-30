@@ -69,6 +69,8 @@ async function showTag() {
   $("rssi").value = config.rssi1m;
   tag.pair = config.pair;
   $("unlock").hidden = !info.pinSet;
+  $("air-update").hidden = !tag.canUpdate;
+  $("usb-update").hidden = tag.canUpdate;
   $("connected").hidden = false;
   status(info.pinSet ? "locked" : "connected", { version: info.version, battery: (info.batteryMv / 1000).toFixed(1) });
 }
@@ -159,6 +161,7 @@ try {
   if (reply.ok) {
     release = await reply.json();
     $("receiver-file").href = `firmware/${release.receiver}`;
+    $("xiao-tag-file").href = `firmware/${release.tagXiao}`;
     $("tag-file").href = `firmware/${release.tagFull}`;
     $("update").disabled = false;
     setLanguage(root.lang);

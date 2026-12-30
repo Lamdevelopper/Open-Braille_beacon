@@ -1,0 +1,129 @@
+title: Open Braille Beacon | {{Find Braille signs by vibration||Encuentra letreros en Braille por vibración}}
+description: {{An open-source tag for the wall and a clip that vibrates as you get closer to a Braille sign. Build it with free plans.||Un tag de código abierto para la pared y un clip que vibra al acercarte a un letrero en Braille. Constrúyelo con planos libres.}}
+scripts: home.js
+---
+      <section class="hero">
+        <h1>{{Feel when a Braille sign is close.||Siente cuándo hay un letrero en Braille cerca.}}</h1>
+        <p class="lead">{{A small tag goes on the wall beside the sign. A clip on your clothes vibrates faster as you get closer to it. It needs no phone or internet, and anyone can build it from the free plans.||Un tag pequeño va en la pared, junto al letrero. Un clip en tu ropa vibra más rápido conforme te acercas. No necesita teléfono ni internet, y cualquiera puede construirlo con los planos libres.}}</p>
+        <p class="actions"><a class="button" href="build.html">{{Build the prototype||Construir el prototipo}}</a> <a class="button button-quiet" href="#try">{{Try the vibrations||Probar las vibraciones}}</a></p>
+        <figure class="hero-image">
+          <img src="@/assets/wall.webp" width="2000" height="1125" alt="{{A black exit sign with raised yellow letters and Braille. The white tag, smaller than the sign, is on the wall to its right.||Un letrero negro de salida, en inglés, con letras amarillas en relieve y Braille. El tag blanco, algo más pequeño que el letrero, está en la pared a su derecha.}}" fetchpriority="high">
+        </figure>
+        <p class="status-line"><strong>{{Not built yet.||Todavía no se ha construido.}}</strong> {{The images show the real design files. The electronics and firmware work in simulation, and the first physical prototype comes next.||Las imágenes muestran los archivos reales de diseño. La electrónica y el firmware funcionan en simulación, y sigue el primer prototipo físico.}} <a href="#status">{{What is done and what is missing||Qué está hecho y qué falta}}</a></p>
+      </section>
+
+      <section class="split" id="how">
+        <div>
+          <h2>{{Braille signs are hard to find||Los letreros en Braille son difíciles de encontrar}}</h2>
+          <p>{{Many schools, hospitals, museums and libraries have Braille signs but no tactile paving that leads to them. A blind visitor has to search the wall by hand before reading anything.||Muchas escuelas, hospitales, museos y bibliotecas tienen letreros en Braille, pero no un piso podotáctil que lleve hasta ellos. Una persona ciega tiene que buscar en la pared con la mano antes de poder leer algo.}}</p>
+        </div>
+        <ol class="steps">
+          <li><h3>{{Press the button||Pulsa el botón}}</h3><p>{{The clip listens for nearby tags for 7 seconds.||El clip busca tags cercanos durante 7 segundos.}}</p></li>
+          <li><h3>{{Choose a place||Elige un lugar}}</h3><p>{{It vibrates the pattern of the closest one: exit, elevator, stairs. Press again for the next. Hold for a second to choose it.||Vibra con el patrón del más cercano: salida, elevador, escaleras. Pulsa otra vez para el siguiente. Mantén un segundo para elegirlo.}}</p></li>
+          <li><h3>{{Walk||Camina}}</h3><p>{{The pulses speed up as the signal gets stronger. A different pattern tells you the sign is within reach. The clip ignores every other tag until you finish.||Los pulsos se aceleran conforme la señal es más fuerte. Un patrón distinto avisa que el letrero está muy cerca. El clip ignora los demás tags hasta que termines.}}</p></li>
+        </ol>
+      </section>
+
+      <section class="try" id="try" aria-labelledby="try-title">
+        <div class="try-device">
+          <span class="ring" aria-hidden="true"></span>
+          <img id="try-device" src="@/assets/spin/receiver/turn-00.webp" width="960" height="720" alt="{{The receiver clip: a black case with a large yellow button that has a raised Braille cell.||El clip receptor: una caja negra con un botón amarillo grande que tiene una celda Braille en relieve.}}">
+        </div>
+        <div>
+          <h2 id="try-title">{{Try the vibrations||Prueba las vibraciones}}</h2>
+          <p>{{These are the patterns in the firmware, at their real speed. On an Android phone, the phone vibrates too.||Son los patrones del firmware, a su velocidad real. En un teléfono Android, también vibra el teléfono.}}</p>
+          <h3>{{What is nearby?||¿Qué hay cerca?}}</h3>
+          <ul class="patterns">
+            <li><button type="button" data-pattern="."><span>{{Braille sign||Letrero en Braille}}</span><span class="beats" aria-hidden="true"></span><span class="visually-hidden">{{one short||un pulso corto}}</span></button></li>
+            <li><button type="button" data-pattern=".."><span>{{Information||Información}}</span><span class="beats" aria-hidden="true"></span><span class="visually-hidden">{{two short||dos cortos}}</span></button></li>
+            <li><button type="button" data-pattern="..."><span>{{Door||Puerta}}</span><span class="beats" aria-hidden="true"></span><span class="visually-hidden">{{three short||tres cortos}}</span></button></li>
+            <li><button type="button" data-pattern="-"><span>{{Exit||Salida}}</span><span class="beats" aria-hidden="true"></span><span class="visually-hidden">{{one long||uno largo}}</span></button></li>
+            <li><button type="button" data-pattern="--"><span>{{Elevator||Elevador}}</span><span class="beats" aria-hidden="true"></span><span class="visually-hidden">{{two long||dos largos}}</span></button></li>
+            <li><button type="button" data-pattern="---"><span>{{Stairs||Escaleras}}</span><span class="beats" aria-hidden="true"></span><span class="visually-hidden">{{three long||tres largos}}</span></button></li>
+          </ul>
+          <h3 id="walk-label">{{Walk toward the sign||Camina hacia el letrero}}</h3>
+          <div class="walk">
+            <input id="walk" type="range" min="0" max="3" step="1" value="0" aria-labelledby="walk-label" data-zones="{{Far, one pulse every 2.2 seconds|Medium, one pulse per second|Near, two pulses per second|Very close, three groups of three||Lejos, un pulso cada 2.2 segundos|Medio, un pulso por segundo|Cerca, dos pulsos por segundo|Muy cerca, tres grupos de tres}}">
+            <output id="walk-zone" for="walk"></output>
+            <button id="walk-play" class="button button-quiet" type="button" data-stop="{{Stop||Detener}}">{{Start||Empezar}}</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="inside" id="inside" aria-labelledby="inside-title">
+        <div class="inside-head">
+          <h2 id="inside-title">{{Look inside||Mira por dentro}}</h2>
+          <p>{{Drag to turn it. Move the slider to take it apart.||Arrastra para girarlo. Mueve el control para desarmarlo.}}</p>
+        </div>
+        <div class="viewer" data-viewer data-base="@/assets/spin/">
+          <div class="segmented" role="radiogroup" aria-label="{{Device||Dispositivo}}">
+            <label><input type="radio" name="device" value="receiver" checked><span>{{Receiver clip||Clip receptor}}</span></label>
+            <label><input type="radio" name="device" value="tag"><span>{{Wall tag||Tag de pared}}</span></label>
+          </div>
+          <div class="stage"><canvas width="960" height="720" role="img" aria-label="{{3D view of the device. The parts are listed below.||Vista en 3D del dispositivo. Las piezas están en la lista de abajo.}}"></canvas></div>
+          <div class="viewer-controls">
+            <label>{{Turn||Girar}} <input type="range" data-turn min="0" max="35" step="1" value="0"></label>
+            <label>{{Take apart||Desarmar}} <input type="range" data-open min="0" max="100" step="1" value="0"></label>
+          </div>
+          <div class="viewer-parts">
+            <p data-parts="receiver">{{From front to back: braille button, front case, vibration motor, board with the power switch, XIAO nRF52840 computer with USB-C, battery, back case, belt clip and two screws. The case is 30 × 64 × 17 mm.||De adelante hacia atrás: botón en braille, tapa, motor de vibración, placa con el interruptor, computadora XIAO nRF52840 con USB-C, batería, base, clip y dos tornillos. La caja mide 30 × 64 × 17 mm.}}</p>
+            <p data-parts="tag" hidden>{{From front to back: two screws, cover, two AAA batteries, board with the Bluetooth module, and the plate that stays on the wall. The case is 35 × 87 × 22 mm.||De adelante hacia atrás: dos tornillos, tapa, dos pilas AAA, placa con el módulo Bluetooth y la base que se queda en la pared. La caja mide 35 × 87 × 22 mm.}}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="make" aria-labelledby="make-title">
+        <h2 id="make-title">{{Everything you need to make one||Todo lo que necesitas para hacer uno}}</h2>
+        <div class="make-grid">
+          <a class="make-main" href="build.html"><img src="@/assets/receiver-step-4.webp" width="1200" height="900" loading="lazy" alt=""><h3>{{Build guide||Guía de construcción}}</h3><p>{{Test the idea on a breadboard, print the cases, order the boards, solder, assemble and install.||Prueba la idea en protoboard, imprime las cajas, pide las placas, suelda, ensambla e instala.}}</p></a>
+          <a href="hardware.html"><img src="@/assets/receiver-board-back.webp" width="800" height="1000" loading="lazy" alt=""><h3>{{Boards and specs||Placas y especificaciones}}</h3><p>{{Both circuit boards, sizes, range and power.||Las dos placas, medidas, alcance y energía.}}</p></a>
+          <a href="parts.html"><h3>{{Parts and prices||Piezas y precios}}</h3><p>{{A list you can tick off, with shops in Mexico. The first prototype costs about 606 MXN plus shipping.||Una lista para ir marcando, con tiendas en México. El primer prototipo cuesta unos 606 MXN más envío.}}</p></a>
+          <a href="plan.html"><h3>{{Building planner||Planificador de edificios}}</h3><p>{{Work out how many tags your building needs, what they cost and how long the batteries last.||Calcula cuántos tags necesita tu edificio, cuánto cuestan y cuánto duran las pilas.}}</p></a>
+          <a href="@/setup.html"><h3>{{Set up a device||Configurar un dispositivo}}</h3><p>{{Load the firmware and choose what each tag marks, from your browser.||Carga el firmware y elige qué señala cada tag, desde tu navegador.}}</p></a>
+        </div>
+      </section>
+
+      <section id="status" aria-labelledby="status-title">
+        <h2 id="status-title">{{What is done and what is missing||Qué está hecho y qué falta}}</h2>
+        <div class="status">
+          <div><h3>{{Done||Hecho}}</h3><ul>
+            <li>{{Both boards are designed and pass the error checks of the design software.||Las dos placas están diseñadas y pasan las revisiones de error del programa de diseño.}}</li>
+            <li>{{Both cases are designed around the real boards.||Las dos cajas están diseñadas alrededor de las placas reales.}}</li>
+            <li>{{The firmware finds, guides, saves settings and updates in a simulator.||El firmware encuentra, guía, guarda ajustes y se actualiza en un simulador.}}</li>
+          </ul></div>
+          <div><h3>{{Next||Sigue}}</h3><ul>
+            <li>{{Connect two XIAO boards on a breadboard and walk a real corridor with them.||Conectar dos XIAO en protoboard y caminar con ellas por un pasillo real.}}</li>
+            <li>{{Print the cases and check that everything fits.||Imprimir las cajas y comprobar que todo encaja.}}</li>
+            <li>{{Order the first boards.||Pedir las primeras placas.}}</li>
+          </ul></div>
+          <div><h3>{{Not known yet||Aún no se sabe}}</h3><ul>
+            <li>{{The real range, and how much people and walls change it.||El alcance real, y cuánto lo cambian las personas y las paredes.}}</li>
+            <li>{{How long the batteries last in use.||Cuánto duran las baterías en uso.}}</li>
+            <li>{{If the patterns are easy to tell apart. No blind person has tried them.||Si los patrones se distinguen bien. Ninguna persona ciega los ha probado.}}</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section class="contribute" id="contribute" aria-labelledby="contribute-title">
+        <div>
+          <h2 id="contribute-title">{{Take one of these||Elige una de estas tareas}}</h2>
+          <p>{{Each one moves the project past a point where it is stuck today. You do not need to know the rest of it.||Cada una resuelve algo que hoy tiene detenido al proyecto. No hace falta que conozcas el resto.}}</p>
+        </div>
+        <ul class="tasks">
+          <li><h3>{{Build the first prototype||Construye el primer prototipo}}</h3><p>{{Two XIAO boards, a motor and a breadboard. Walk a corridor and write down where the rhythm changes. This is the test that decides everything else.||Dos XIAO, un motor y una protoboard. Camina por un pasillo y anota dónde cambia el ritmo. De esta prueba depende todo lo demás.}}</p><a href="%REPO%/issues/new?title={{Building%20the%20first%20prototype||Voy%20a%20construir%20el%20primer%20prototipo}}">{{I will build it||Yo lo construyo}}</a></li>
+          <li><h3>{{Tell us how it should feel||Dinos cómo debería sentirse}}</h3><p>{{For blind and low-vision people, and mobility instructors. Are six patterns too many? Where would you wear the clip?||Para personas ciegas o con baja visión e instructores de movilidad. ¿Seis patrones son demasiados? ¿Dónde llevarías el clip?}}</p><a href="%REPO%/issues/new?title={{Feedback%20on%20the%20patterns%20and%20the%20clip||Opinión%20sobre%20los%20patrones%20y%20el%20clip}}">{{Send my opinion||Dar mi opinión}}</a></li>
+          <li><h3>{{Print the cases||Imprime las cajas}}</h3><p>{{Any filament printer works. Start with the small test piece and tell us which fit was right.||Sirve cualquier impresora de filamento. Empieza por la pieza de prueba y dinos qué ajuste quedó bien.}}</p><a href="%REPO%/tree/main/cad/exports/stl">{{Get the STL files||Ver los archivos STL}}</a></li>
+          <li><h3>{{Design a case for the XIAO tag||Diseña una caja para el tag con XIAO}}</h3><p>{{For a few tags it is the cheapest option, and it has no case yet. The models are in CadQuery.||Para pocos tags es la opción más barata, y aún no tiene caja. Los modelos están en CadQuery.}}</p><a href="%REPO%/issues/new?title={{Case%20for%20the%20XIAO%20tag||Caja%20para%20el%20tag%20con%20XIAO}}">{{I will design it||Yo la diseño}}</a></li>
+          <li><h3>{{Review the boards||Revisa las placas}}</h3><p>{{A second pair of eyes before anyone pays for them. KiCad 10 files, two layers, few parts.||Otro par de ojos antes de que alguien las pague. Archivos de KiCad 10, dos capas, pocos componentes.}}</p><a href="%REPO%/tree/main/hardware">{{Open the board files||Abrir los archivos}}</a></li>
+          <li><h3>{{Offer a building||Ofrece un edificio}}</h3><p>{{A school, library or museum with Braille signs where we could test, once a prototype works.||Una escuela, biblioteca o museo con letreros en Braille donde podamos probar cuando funcione un prototipo.}}</p><a href="%REPO%/issues/new?title={{A%20building%20for%20testing||Un%20edificio%20para%20probar}}">{{Offer a place||Ofrecer un lugar}}</a></li>
+        </ul>
+      </section>
+
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">{{Questions||Preguntas}}</h2>
+        <details><summary>{{Does it tell me which way to go?||¿Me dice hacia dónde ir?}}</summary><p>{{No. It only tells you if the signal is getting stronger or weaker, so you know when you are getting closer. It does not know direction or exact distance, and it does not detect obstacles.||No. Solo indica si la señal sube o baja, para que sepas si te acercas. No conoce la dirección ni la distancia exacta, y no detecta obstáculos.}}</p></details>
+        <details><summary>{{Does it read the sign?||¿Lee el letrero?}}</summary><p>{{No. It helps you find it. You read the sign with your hand, as always.||No. Te ayuda a encontrarlo. El letrero lo lees con la mano, como siempre.}}</p></details>
+        <details><summary>{{Does the tag make noise or track people?||¿El tag hace ruido o rastrea a las personas?}}</summary><p>{{It is silent. It sends its number and type and does not record who passes by. The clip does not connect to the internet.||Es silencioso. Envía su número y su tipo, y no registra quién pasa. El clip no se conecta a internet.}}</p></details>
+        <details><summary>{{Can I buy one?||¿Puedo comprar uno?}}</summary><p>{{Not today. You can build it, and the licenses also let you make and sell it if you share your changes.||Hoy no. Puedes construirlo, y las licencias también te permiten fabricarlo y venderlo si compartes tus cambios.}}</p></details>
+        <details><summary>{{Can someone change what a tag says?||¿Alguien puede cambiar lo que dice un tag?}}</summary><p>{{Without a PIN, yes: anyone with a magnet could. Set a PIN on every tag you install, and sign the firmware with your own key.||Sin PIN, sí: bastaría con un imán. Pon un PIN en cada tag que instales y firma el firmware con tu propia clave.}}</p></details>
+      </section>

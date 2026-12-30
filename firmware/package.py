@@ -1,8 +1,8 @@
 """
 Collects the build results into the files people download.
 
-Run after building both images:
-    python firmware/package.py <tag build dir> <receiver build dir>
+Run after building the three images:
+    python firmware/package.py <tag build dir> <XIAO tag build dir> <receiver build dir>
 """
 
 import json
@@ -22,12 +22,13 @@ def version(app):
     return ".".join(re.search(rf"^{key} = (\d+)", text, re.M)[1] for key in ("VERSION_MAJOR", "VERSION_MINOR", "PATCHLEVEL"))
 
 
-def main(tag_build, receiver_build):
+def main(tag_build, xiao_tag_build, receiver_build):
     tag, receiver = version("tag"), version("receiver")
     names = {
         "version": tag,
         "tagUpdate": f"obb-tag-{tag}-update.bin",
         "tagFull": f"obb-tag-{tag}-full.hex",
+        "tagXiao": f"obb-tag-xiao-{tag}.uf2",
         "receiverVersion": receiver,
         "receiver": f"obb-receiver-{receiver}.uf2",
     }
@@ -41,6 +42,7 @@ def main(tag_build, receiver_build):
     full.write_hex_file(str(OUT / names["tagFull"]))
 
     shutil.copyfile(tag_build / "tag" / "zephyr" / "zephyr.signed.bin", OUT / names["tagUpdate"])
+    shutil.copyfile(xiao_tag_build / "zephyr" / "zephyr.uf2", OUT / names["tagXiao"])
     shutil.copyfile(receiver_build / "zephyr" / "zephyr.uf2", OUT / names["receiver"])
     (OUT / "latest.json").write_text(json.dumps(names, indent=2) + "\n")
     for path in sorted(OUT.iterdir()):
@@ -48,6 +50,6 @@ def main(tag_build, receiver_build):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) != 4:
         raise SystemExit(__doc__)
-    main(Path(sys.argv[1]), Path(sys.argv[2]))
+    main(*map(Path, sys.argv[1:]))

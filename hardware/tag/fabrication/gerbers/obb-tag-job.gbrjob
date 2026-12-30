@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "10.0.3"
     },
-    "CreationDate": "2026-12-29T16:30:57-06:00"
+    "CreationDate": "2026-12-29T18:24:21-06:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "obb-tag",
       "GUID": "6f62622d-7461-4672-9e6b-696361645f70",
-      "Revision": "0.2"
+      "Revision": "0.3"
     },
     "Size": {
       "X": 30.1,

@@ -18,7 +18,7 @@ class FakeCharacteristic extends EventTarget {
   }
 }
 
-function fakeTag({ pin = 0, loseAt = -1 } = {}) {
+function fakeTag({ pin = 0, loseAt = -1, xiao = false } = {}) {
   const tag = { flash: [], tested: null, restarted: false, config: [2, 0x34, 0x12, 7, 0, 3, 0, 0xd0, 0x07, 0xc4], unlocked: false, frames: 0 };
   const allowed = () => pin === 0 || tag.unlocked;
   const view = (a) => new DataView(Uint8Array.from(a).buffer);
@@ -84,7 +84,12 @@ function fakeTag({ pin = 0, loseAt = -1 } = {}) {
   };
   tag.device = {
     gatt: {
-      connect: async () => ({ getPrimaryService: async () => ({ getCharacteristic: async (id) => chars[id] }) }),
+      connect: async () => ({
+        getPrimaryService: async (service) => {
+          if (xiao && service === obb.SMP_SERVICE) throw new DOMException("No Services found", "NotFoundError");
+          return { getCharacteristic: async (id) => chars[id] };
+        },
+      }),
       disconnect() {},
     },
   };
@@ -133,6 +138,18 @@ test("a PIN protects settings and updates", async () => {
   await tag.unlock(4321);
   await tag.update(image(300));
   assert.equal(fake.flash.length, 300);
+});
+
+test("a XIAO tag can be set up but updates over USB", async () => {
+  const fake = fakeTag({ xiao: true });
+  const tag = new obb.ObbTag(fake.device);
+  await tag.connect();
+  assert.equal(tag.canUpdate, false);
+  await tag.writeConfig({ ...(await tag.readConfig()), type: 3 });
+  assert.equal(fake.config[0], 3);
+  const normal = new obb.ObbTag(fakeTag().device);
+  await normal.connect();
+  assert.equal(normal.canUpdate, true);
 });
 
 test("refuses files that are not tag updates", async () => {

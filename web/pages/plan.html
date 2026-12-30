@@ -1,0 +1,77 @@
+title: {{Building planner||Planificador de edificios}} | Open Braille Beacon
+description: {{Work out how many wall tags a building needs, what they cost and how long the batteries last.||Calcula cuántos tags necesita un edificio, cuánto cuestan y cuánto duran las pilas.}}
+scripts: planner.js
+---
+      <header class="page-head">
+        <h1>{{How many tags do you need?||¿Cuántos tags necesitas?}}</h1>
+        <p class="lead">{{Use one tag for each sign that someone should be able to find. Count what your building has.||Usa un tag por cada letrero que alguien deba poder encontrar. Cuenta lo que tiene tu edificio.}}</p>
+      </header>
+
+      <div class="planner">
+        <form id="planner">
+          <fieldset>
+            <legend>{{Start from an example||Empieza con un ejemplo}}</legend>
+            <div class="chips">
+              <button type="button" data-example="1,1,1,0,0,2,0">{{Small library||Biblioteca pequeña}}</button>
+              <button type="button" data-example="2,2,1,1,1,4,2">{{School||Escuela}}</button>
+              <button type="button" data-example="3,3,2,2,2,8,3">{{Clinic||Clínica}}</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>{{In the whole building||En todo el edificio}}</legend>
+            <div class="row"><label for="floors">{{Floors||Pisos}}</label><input id="floors" type="number" inputmode="numeric" min="1" max="50" value="2"></div>
+            <div class="row"><label for="exits">{{Exits||Salidas}}</label><input id="exits" type="number" inputmode="numeric" min="0" max="200" value="2"></div>
+            <div class="row"><label for="info">{{Information points||Puntos de información}}</label><input id="info" type="number" inputmode="numeric" min="0" max="200" value="1"></div>
+          </fieldset>
+          <fieldset>
+            <legend>{{On each floor||En cada piso}}</legend>
+            <div class="row"><label for="stairs">{{Staircases||Escaleras}}</label><input id="stairs" type="number" inputmode="numeric" min="0" max="200" value="1"></div>
+            <div class="row"><label for="elevators">{{Elevators||Elevadores}}</label><input id="elevators" type="number" inputmode="numeric" min="0" max="200" value="1"></div>
+            <div class="row"><label for="doors">{{Rooms and restrooms||Salas y baños}}</label><input id="doors" type="number" inputmode="numeric" min="0" max="200" value="4"></div>
+            <div class="row"><label for="signs">{{Other Braille signs||Otros letreros en Braille}}</label><input id="signs" type="number" inputmode="numeric" min="0" max="200" value="2"></div>
+          </fieldset>
+          <fieldset>
+            <legend>{{To lend to visitors||Para prestar a visitantes}}</legend>
+            <div class="row"><label for="receivers">{{Receiver clips||Clips receptores}}</label><input id="receivers" type="number" inputmode="numeric" min="0" max="200" value="2"></div>
+          </fieldset>
+        </form>
+
+        <div class="result" role="status">
+          <p class="big"><strong id="tags"></strong> <span>tags</span></p>
+          <div id="dots" class="dots" aria-hidden="true"></div>
+          <dl>
+            <div><dt>{{Tags with a XIAO||Tags con XIAO}}</dt><dd id="cost-xiao"></dd></div>
+            <div><dt>{{Tags with their own board||Tags con placa propia}}</dt><dd id="cost-board"></dd></div>
+            <div><dt>{{Receivers||Receptores}}</dt><dd id="cost-receivers"></dd></div>
+            <div><dt>{{AAA batteries||Pilas AAA}}</dt><dd id="cells"></dd></div>
+          </dl>
+          <p id="advice" data-xiao="{{For this amount, tags with a XIAO cost less. That version still needs a case.||Para esta cantidad cuestan menos los tags con XIAO. A esa versión aún le falta una caja.}}" data-board="{{For this amount, tags with their own board cost less.||Para esta cantidad cuestan menos los tags con placa propia.}}" data-none="{{Add at least one sign.||Añade al menos un letrero.}}"></p>
+          <p id="crowded" class="note" hidden>{{The receiver remembers up to 12 tags per search. If more can be heard from one spot, the extra ones may be missed.||El receptor recuerda hasta 12 tags por búsqueda. Si desde un punto se escuchan más, los que sobren pueden perderse.}}</p>
+          <p class="fine">{{Estimates in Mexican pesos, without tools, screws, receiver boards or local shipping.||Estimaciones en pesos mexicanos, sin herramientas, tornillos, placas del receptor ni envío nacional.}} <a href="parts.html">{{See the prices||Ver los precios}}</a></p>
+        </div>
+      </div>
+
+      <section id="battery" class="battery" aria-labelledby="battery-title">
+        <div>
+          <h2 id="battery-title">{{How long do the batteries last?||¿Cuánto duran las pilas?}}</h2>
+          <p>{{A tag sends a short signal and sleeps the rest of the time. If it waits longer between signals, the batteries last longer, but the clip takes longer to hear it.||Un tag envía una señal corta y duerme el resto del tiempo. Si espera más entre señales, las pilas duran más, pero el clip tarda más en escucharlo.}}</p>
+          <div class="slider"><label for="interval">{{Time between signals||Tiempo entre señales}}</label><output id="interval-out" for="interval"></output><input id="interval" type="range" min="0.5" max="5" step="0.5" value="2"></div>
+          <div class="slider"><label for="guiding">{{Time guiding someone, per day||Tiempo guiando a alguien, por día}}</label><output id="guiding-out" for="guiding"></output><input id="guiding" type="range" min="0" max="240" step="10" value="30"></div>
+        </div>
+        <div class="result" role="status">
+          <p class="big"><strong id="years"></strong> <span>{{years, with two AAA||años, con dos AAA}}</span></p>
+          <div class="meter" aria-hidden="true"><i id="years-bar"></i><b></b></div>
+          <p id="shelf" data-over="{{The batteries would age before they run out. An alkaline cell keeps for about 10 years, so check them once a year.||Las pilas envejecerían antes de gastarse. Una alcalina se conserva unos 10 años, así que revísalas una vez al año.}}" data-under="{{Average use:||Consumo promedio:}}"></p>
+          <p id="missed" class="note" hidden>{{A search lasts 7 seconds. With this much time between signals, the clip may hear the tag only once or miss it.||Una búsqueda dura 7 segundos. Con tanto tiempo entre señales, el clip puede escuchar el tag una sola vez o no encontrarlo.}}</p>
+          <p class="fine">{{Calculated for the project's own board, not measured: Nordic's current figures for the radio, 1000 mAh cells, and 30 % less for losses. A tag made with a XIAO has not been measured and will use more.||Calculado para la placa propia, no medido: cifras de consumo de radio de Nordic, pilas de 1000 mAh y 30 % menos por pérdidas. Un tag con XIAO no se ha medido y gastará más.}} <a href="https://devzone.nordicsemi.com/nordic/nordic-blog/b/blog/posts/nrf52-online-power-profiler">{{Source||Fuente}}</a></p>
+        </div>
+      </section>
+
+      <section class="measure">
+        <h2>{{Before you install||Antes de instalar}}</h2>
+        <ul>
+          <li>{{Walk the building with a blind person or a mobility instructor. They will know which signs matter most.||Recorre el edificio con una persona ciega o un instructor de movilidad. Sabrán qué letreros importan más.}}</li>
+          <li>{{Start with exits, stairs, elevators and restrooms. Too many tags make choosing slower.||Empieza por salidas, escaleras, elevadores y baños. Con demasiados tags, elegir se vuelve lento.}}</li>
+          <li>{{Keep the Braille signs. A tag marks a sign and never replaces it.||Conserva los letreros en Braille. Un tag señala un letrero y nunca lo sustituye.}}</li>
+        </ul>
+      </section>

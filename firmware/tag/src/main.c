@@ -7,7 +7,6 @@
  */
 #include <zephyr/bluetooth/bluetooth.h>
 #include <zephyr/bluetooth/conn.h>
-#include <zephyr/dfu/mcuboot.h>
 #include <zephyr/drivers/adc.h>
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/drivers/watchdog.h>
@@ -17,6 +16,10 @@
 #include "config.h"
 #include "obb_protocol.h"
 #include "setup_service.h"
+
+#if defined(CONFIG_BOOTLOADER_MCUBOOT)
+#include <zephyr/dfu/mcuboot.h>
+#endif
 
 #define FAST_INTERVAL_MS  250
 #define FAST_TIME         K_SECONDS(10)
@@ -275,9 +278,11 @@ static void measure_battery(struct k_work *work)
 /* A new firmware that got this far works. Until then MCUboot would roll back. */
 static void confirm_image(struct k_work *work)
 {
-	if (IS_ENABLED(CONFIG_BOOTLOADER_MCUBOOT) && !boot_is_img_confirmed()) {
+#if defined(CONFIG_BOOTLOADER_MCUBOOT)
+	if (!boot_is_img_confirmed()) {
 		(void)boot_write_img_confirmed();
 	}
+#endif
 }
 
 static void feed_watchdog(struct k_work *work)

@@ -8,7 +8,7 @@
 - **Battery holder:** Keystone 2468, 2x AAA, PCB mount — 1x
 - **Reverse-polarity MOSFET:** AO3401A SOT-23 — 1x
 - **DC/DC parts:** 10 uH and 15 nH inductors, 1 uF capacitor, 0603 — 1x each
-- **Magnetic reed switch:** Coto CT05-1535-G1 SMD, SPST-NO — 1x
+- **Magnetic reed switch:** generic glass, normally open, 2 × 14 mm (e.g. MKA-14103) — 1x
 - **Debug/status LED:** Low-current SMD LED, 0603, red — 1x
 - **Decoupling capacitor:** 100 nF ceramic, X7R/X5R, 0603/0805 — 1x
 - **Bulk capacitor:** 10–47 uF ceramic/tantalum, 0603/0805/1206 — 1x
