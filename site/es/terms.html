@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Términos de Uso | Open Braille Beacon</title>
     <meta name="description" content="Términos de Uso">
-    <meta name="theme-color" content="#f5f5f7">
+    <meta name="theme-color" content="#111111">
     <link rel="canonical" href="https://openbraillesystem.org/es/terms.html">
     <link rel="alternate" hreflang="en" href="https://openbraillesystem.org/terms.html">
     <link rel="alternate" hreflang="es" href="https://openbraillesystem.org/es/terms.html">
@@ -13,13 +13,17 @@
     <meta property="og:description" content="Términos de Uso">
     <meta property="og:image" content="https://openbraillesystem.org/assets/og.jpg">
     <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>document.documentElement.classList.add("js")</script>
     <link rel="stylesheet" href="../styles.css">
     <script src="../script.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Saltar al contenido</a>
     <header class="site-header" data-header>
-      <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#fc0"/><g fill="#1d1d1f"><circle cx="12.5" cy="9.5" r="2.3"/><circle cx="19.5" cy="9.5" r="2.3"/><circle cx="12.5" cy="16" r="2.3"/><circle cx="19.5" cy="16" r="2.3"/><circle cx="12.5" cy="22.5" r="2.3"/><circle cx="19.5" cy="22.5" r="2.3"/></g></svg><span>Open Braille Beacon</span></a>
+      <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22.2" fill="#f2f1ed" stroke="#111"/><g fill="#111"><circle cx="13.7" cy="17.5" r="2"/><circle cx="20" cy="23.6" r="2"/><circle cx="13.7" cy="29.8" r="2"/><circle cx="32.3" cy="17.5" r="2"/><circle cx="32.3" cy="23.6" r="2"/></g></svg><span class="brand-name"><span>Open</span> <span>Braille</span> <span>Beacon</span></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menú</button>
       <nav id="primary-nav" class="primary-nav" aria-label="Open Braille Beacon">
         <a href="build.html">Construir</a>
@@ -27,8 +31,8 @@
         <a href="hardware.html">Hardware</a>
         <a href="plan.html">Planificador</a>
         <a href="../setup.html?lang=es">Configurar</a>
-        <a href="../terms.html" lang="en" hreflang="en">English</a>
-        <a class="button button-small" href="index.html#contribute">Colaborar</a>
+        <a class="nav-contribute" href="index.html#contribute">Participar</a>
+        <a href="../terms.html" class="nav-lang" lang="en" hreflang="en" aria-label="English">EN</a>
       </nav>
     </header>
     <main id="main-content" class="page-terms">
@@ -36,7 +40,7 @@
         <h1>Términos de Uso</h1>
         <section>
           <h2>Alcance y propósito</h2>
-          <p>Open Braille Beacon es una <strong>ayuda asistiva de localización de código abierto</strong> diseñada para ayudar a personas ciegas y con baja visión a encontrar señalización Braille y táctil existente en edificios públicos.</p>
+          <p>Open Braille Beacon es una <strong>ayuda asistiva de localización de código abierto</strong> diseñada para ayudar a personas ciegas y con baja visión a encontrar señalización braille y táctil existente en edificios públicos.</p>
           <p><strong>No</strong> es navegación interior certificada. No reemplaza un bastón blanco, perro guía, entrenamiento en orientación y movilidad, señalética táctil física ni el criterio de seguridad del usuario.</p>
         </section>
         <section>
@@ -65,7 +69,7 @@
         </section>
         <section>
           <h2>Licencia aplicable</h2>
-          <p>El proyecto tiene doble licencia: el software está bajo <a href="license.html">GPLv3</a> y el hardware bajo <a href="license.html">CERN-OHL-S</a>. Consulta el <a href="https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/LICENSE">texto de la licencia de software</a> y el <a href="https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/License-harware">texto de la licencia de hardware</a> en el repositorio.</p>
+          <p>El proyecto tiene doble licencia: el software está bajo <a href="license.html">GPLv3</a> y el hardware bajo <a href="license.html">CERN-OHL-S</a>. Consulta el <a href="https://github.com/Lamdevelopper/Open-braille_beacon/blob/main/LICENSE">texto de la licencia de software</a> y el <a href="https://github.com/Lamdevelopper/Open-braille_beacon/blob/main/License-harware">texto de la licencia de hardware</a> en el repositorio.</p>
         </section>
         <section>
           <h2>Cambios</h2>
@@ -73,11 +77,12 @@
         </section>
         <section>
           <h2>Contacto</h2>
-          <p>Las preguntas pueden realizarse a través de <a href="https://github.com/Lamdevelopper/Open-Braille_beacon/issues">GitHub Issues</a>.</p>
+          <p>Las preguntas pueden realizarse a través de <a href="https://github.com/Lamdevelopper/Open-braille_beacon/issues">GitHub Issues</a>.</p>
         </section>
       </article>
     </main>
     <footer class="site-footer">
+      <strong>Open Braille Beacon</strong>
       <p>Una ayuda para encontrar letreros, no navegación interior certificada. No sustituye el bastón, el perro guía, el entrenamiento en movilidad ni tu propio criterio.</p>
       <nav aria-label="Legal">
         <a href="https://github.com/Lamdevelopper/Open-Braille_beacon">GitHub</a>

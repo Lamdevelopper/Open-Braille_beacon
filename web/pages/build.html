@@ -1,13 +1,16 @@
 title: {{Build guide||Guía de construcción}} | Open Braille Beacon
 description: {{How to make a wall tag and a receiver: breadboard test, 3D printing, boards, soldering, firmware, assembly and installation.||Cómo hacer un tag de pared y un receptor: prueba en protoboard, impresión 3D, placas, soldadura, firmware, ensamble e instalación.}}
 ---
-      <header class="page-head">
-        <h1>{{Build guide||Guía de construcción}}</h1>
-        <p class="lead">{{Start with the breadboard. It takes few parts, and it shows if the idea works in your corridor before you print or order anything.||Empieza por la protoboard. Lleva pocas piezas y muestra si la idea funciona en tu pasillo antes de imprimir o pedir algo.}}</p>
-        <p class="note">{{Nobody has built these devices yet, so you may find errors. If a step does not work, tell us and we will fix the guide.||Nadie ha construido estos dispositivos todavía, así que puedes encontrar errores. Si un paso no funciona, avísanos y corregimos la guía.}} <a href="%REPO%/issues/new?title={{Problem%20in%20the%20build%20guide||Problema%20en%20la%20guía}}">{{Report a problem||Reportar un problema}}</a></p>
-      </header>
+      <header class="page-head"><div class="inner">
+        <div class="words" data-reveal>
+          <h1>{{Build guide||Guía de construcción}}</h1>
+          <p class="lead">{{Start with the breadboard. It takes few parts, and it shows if the idea works in your corridor before you print or order anything.||Empieza por la protoboard. Lleva pocas piezas y muestra si la idea funciona en tu pasillo antes de imprimir o pedir algo.}}</p>
+          <p class="note">{{Nobody has built these devices yet, so you may find errors. If a step does not work, tell us and we will fix the guide.||Nadie ha construido estos dispositivos todavía, así que puedes encontrar errores. Si un paso no funciona, avísanos y corregimos la guía.}} <a href="%REPO%/issues/new?title={{Problem%20in%20the%20build%20guide||Problema%20en%20la%20guía}}">{{Report a problem||Reportar un problema}}</a></p>
+        </div>
+          <img src="@/assets/spin/receiver/scroll-39.webp" width="1200" height="750" alt="{{The receiver clip taken apart: button, front, motor, two boards, battery, back, clip and screws.||El clip receptor desarmado: botón, tapa, motor, dos placas, batería, base, clip y tornillos.}}" data-reveal style="--i:1">
+      </div></header>
 
-      <div class="guide">
+      <div class="section"><div class="inner guide">
         <nav class="toc" aria-label="{{Steps||Pasos}}">
           <ol>
             <li><a href="#prototype">{{Test on a breadboard||Probar en protoboard}}</a></li>
@@ -23,7 +26,7 @@ description: {{How to make a wall tag and a receiver: breadboard test, 3D printi
 
         <div class="guide-body">
           <section id="prototype">
-            <h2>1. {{Test on a breadboard||Probar en protoboard}}</h2>
+            <h2><span class="flow-number" aria-hidden="true">01</span>{{Test on a breadboard||Probar en protoboard}}</h2>
             <p>{{Two XIAO nRF52840 boards: one acts as the tag, the other as the receiver.||Dos placas XIAO nRF52840: una hace de tag y la otra de receptor.}} <a href="parts.html">{{Parts, about 606 MXN||Piezas, unos 606 MXN}}</a></p>
             <h3>{{Load the programs||Carga los programas}}</h3>
             <ol>
@@ -66,7 +69,7 @@ description: {{How to make a wall tag and a receiver: breadboard test, 3D printi
           </section>
 
           <section id="print">
-            <h2>2. {{Print the cases||Imprimir las cajas}}</h2>
+            <h2><span class="flow-number" aria-hidden="true">02</span>{{Print the cases||Imprimir las cajas}}</h2>
             <p>{{Any filament printer with a 0.4 mm nozzle. The files are already turned the right way up and need no supports.||Sirve cualquier impresora de filamento con boquilla de 0.4 mm. Los archivos ya vienen orientados y no necesitan soportes.}} <a href="%REPO%/tree/main/cad/exports/stl">{{Download the STL files||Descargar los archivos STL}}</a></p>
             <dl class="specs">
               <div><dt>{{Material||Material}}</dt><dd>{{PETG. ASA if it gets sun or heat. PLA only to test the fit||PETG. ASA si recibe sol o calor. PLA solo para probar el ajuste}}</dd></div>
@@ -85,7 +88,7 @@ description: {{How to make a wall tag and a receiver: breadboard test, 3D printi
           </section>
 
           <section id="boards">
-            <h2>3. {{Order the boards||Pedir las placas}}</h2>
+            <h2><span class="flow-number" aria-hidden="true">03</span>{{Order the boards||Pedir las placas}}</h2>
             <p>{{Any board maker works. Upload the zip file from each <code>fabrication</code> folder:||Sirve cualquier fabricante. Sube el zip que está en cada carpeta <code>fabrication</code>:}} <a href="%REPO%/tree/main/hardware/receiver/fabrication">{{receiver||receptor}}</a>, <a href="%REPO%/tree/main/hardware/tag/fabrication">tag</a>.</p>
             <dl class="specs">
               <div><dt>{{Layers||Capas}}</dt><dd>2</dd></div>
@@ -97,7 +100,7 @@ description: {{How to make a wall tag and a receiver: breadboard test, 3D printi
           </section>
 
           <section id="solder">
-            <h2>4. {{Solder the receiver||Soldar el receptor}}</h2>
+            <h2><span class="flow-number" aria-hidden="true">04</span>{{Solder the receiver||Soldar el receptor}}</h2>
             <figure class="step"><img src="@/assets/receiver-step-1.webp" width="1200" height="900" loading="lazy" alt="{{The XIAO above the back of the receiver board. Its USB port points to the side marked USB SIDE.||La XIAO sobre la parte de atrás de la placa. Su puerto USB apunta al lado marcado USB SIDE.}}"></figure>
             <ol>
               <li>{{Solder the small parts, the button and the switch on the front.||Suelda en el frente los componentes pequeños, el botón y el interruptor.}}</li>
@@ -111,7 +114,7 @@ description: {{How to make a wall tag and a receiver: breadboard test, 3D printi
           </section>
 
           <section id="assemble">
-            <h2>5. {{Assemble the receiver||Ensamblar el receptor}}</h2>
+            <h2><span class="flow-number" aria-hidden="true">05</span>{{Assemble the receiver||Ensamblar el receptor}}</h2>
             <ol class="picture-steps">
               <li><img src="@/assets/receiver-step-3.webp" width="1200" height="900" loading="lazy" alt="{{The battery above the back case, at the end without the screw holes.||La batería sobre la base, en el extremo sin agujeros de tornillo.}}"><p>{{Put the battery in the back case, with thin foam on top.||Pon la batería en la base, con espuma delgada encima.}}</p></li>
               <li><img src="@/assets/receiver-step-4.webp" width="1200" height="900" loading="lazy" alt="{{The board above the back case, button side up.||La placa sobre la base, con el botón hacia arriba.}}"><p>{{Lower the board in. The USB port and the switch line up with their openings.||Baja la placa. El puerto USB y el interruptor quedan en sus aberturas.}}</p></li>
@@ -122,7 +125,7 @@ description: {{How to make a wall tag and a receiver: breadboard test, 3D printi
           </section>
 
           <section id="tag">
-            <h2>6. {{Make the wall tag||Hacer el tag de pared}}</h2>
+            <h2><span class="flow-number" aria-hidden="true">06</span>{{Make the wall tag||Hacer el tag de pared}}</h2>
             <ol>
               <li>{{Solder the parts and trim the pins of the battery holder to 1.5 mm, or they will touch the case.||Suelda los componentes y corta las patas del portapilas a 1.5 mm, o tocarán la caja.}}</li>
               <li>{{Load the firmware the first time with a cable. A Raspberry Pi Pico works as the programmer. <strong>Take the batteries out first.</strong>||Carga el firmware la primera vez con cable. Una Raspberry Pi Pico sirve de programador. <strong>Quita antes las pilas.</strong>}} <a href="%REPO%/blob/main/firmware/README.md">{{Wiring and command||Conexiones y comando (en inglés)}}</a></li>
@@ -136,7 +139,7 @@ description: {{How to make a wall tag and a receiver: breadboard test, 3D printi
           </section>
 
           <section id="install">
-            <h2>7. {{Install it||Instalarlo}}</h2>
+            <h2><span class="flow-number" aria-hidden="true">07</span>{{Install it||Instalarlo}}</h2>
             <ol>
               <li>{{Open the set-up page. Choose what the tag marks, give it a number and <strong>set a PIN</strong>. Without a PIN, anyone with a magnet could change it.||Abre la página de configuración. Elige qué señala el tag, dale un número y <strong>pon un PIN</strong>. Sin PIN, cualquiera con un imán podría cambiarlo.}}</li>
               <li>{{Fix the back plate beside the sign, with 25 × 60 mm VHB tape or two M3 countersunk screws. Do not cover the text or the Braille, and leave room for a hand to read it.||Fija la base junto al letrero, con cinta VHB de 25 × 60 mm o dos tornillos M3 avellanados. No tapes el texto ni el Braille, y deja espacio para leerlo con la mano.}}</li>
@@ -146,7 +149,7 @@ description: {{How to make a wall tag and a receiver: breadboard test, 3D printi
           </section>
 
           <section id="check">
-            <h2>8. {{Check it||Comprobarlo}}</h2>
+            <h2><span class="flow-number" aria-hidden="true">08</span>{{Check it||Comprobarlo}}</h2>
             <ul class="checks">
               <li>{{The receiver runs on its battery alone, and the battery stays cool while charging.||El receptor funciona solo con su batería, y la batería no se calienta al cargar.}}</li>
               <li>{{The button clicks when pressed from any side.||El botón hace clic al pulsarlo desde cualquier lado.}}</li>
@@ -158,4 +161,4 @@ description: {{How to make a wall tag and a receiver: breadboard test, 3D printi
             <p class="actions"><a class="button" href="%REPO%/issues/new?title={{Prototype%20results||Resultados%20del%20prototipo}}">{{Send your results||Enviar tus resultados}}</a></p>
           </section>
         </div>
-      </div>
+      </div></div>

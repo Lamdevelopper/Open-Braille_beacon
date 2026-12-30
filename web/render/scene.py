@@ -63,8 +63,8 @@ def material(name, color, rough=0.5, metal=0.0, bevel=0.12, layers=None, coat=0.
 
 def mats():
     return {
-        "case": material("case", (0.018, 0.018, 0.02), 0.55, layers="Z"),
-        "clip": material("clip", (0.018, 0.018, 0.02), 0.55, layers="X"),
+        "case": material("case", (0.042, 0.042, 0.044), 0.5, layers="Z"),
+        "clip": material("clip", (0.042, 0.042, 0.044), 0.5, layers="X"),
         "button": material("button", MINT, 0.45, layers="Z"),
         "white": material("white", (0.86, 0.855, 0.84), 0.5, layers="Z"),
         "steel": material("steel", (0.62, 0.62, 0.64), 0.28, 1.0, 0.05),
@@ -81,9 +81,9 @@ def mats():
         "plastic": material("plastic", (0.012, 0.012, 0.013), 0.45, 0.0, 0.05),
         "ceramic": material("ceramic", (0.8, 0.78, 0.72), 0.4, 0.0, 0.05),
         "blue": material("blue", (0.008, 0.02, 0.05), 0.35, 0.0, 0, coat=0.5),
-        "sign": material("sign", (0.012, 0.012, 0.013), 0.5, 0.0, 0.3),
+        "sign": material("sign", (0.02, 0.02, 0.021), 0.42, 0.0, 0.3),
         "paint": material("paint", MINT, 0.5, 0.0, 0.1),
-        "wall": material("wall", (0.035, 0.036, 0.04), 0.8, 0.0, 0, grain=2.2),
+        "wall": material("wall", (0.045, 0.045, 0.046), 0.8, 0.0, 0, grain=2.2),
     }
 
 

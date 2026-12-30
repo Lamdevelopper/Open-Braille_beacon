@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Building planner | Open Braille Beacon</title>
     <meta name="description" content="Work out how many wall tags a building needs, what they cost and how long the batteries last.">
-    <meta name="theme-color" content="#f5f5f7">
+    <meta name="theme-color" content="#111111">
     <link rel="canonical" href="https://openbraillesystem.org/plan.html">
     <link rel="alternate" hreflang="en" href="https://openbraillesystem.org/plan.html">
     <link rel="alternate" hreflang="es" href="https://openbraillesystem.org/es/plan.html">
@@ -13,6 +13,10 @@
     <meta property="og:description" content="Work out how many wall tags a building needs, what they cost and how long the batteries last.">
     <meta property="og:image" content="https://openbraillesystem.org/assets/og.jpg">
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>document.documentElement.classList.add("js")</script>
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
     <script type="module" src="planner.js"></script>
@@ -20,7 +24,7 @@
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header" data-header>
-      <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#fc0"/><g fill="#1d1d1f"><circle cx="12.5" cy="9.5" r="2.3"/><circle cx="19.5" cy="9.5" r="2.3"/><circle cx="12.5" cy="16" r="2.3"/><circle cx="19.5" cy="16" r="2.3"/><circle cx="12.5" cy="22.5" r="2.3"/><circle cx="19.5" cy="22.5" r="2.3"/></g></svg><span>Open Braille Beacon</span></a>
+      <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22.2" fill="#f2f1ed" stroke="#111"/><g fill="#111"><circle cx="13.7" cy="17.5" r="2"/><circle cx="20" cy="23.6" r="2"/><circle cx="13.7" cy="29.8" r="2"/><circle cx="32.3" cy="17.5" r="2"/><circle cx="32.3" cy="23.6" r="2"/></g></svg><span class="brand-name"><span>Open</span> <span>Braille</span> <span>Beacon</span></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
       <nav id="primary-nav" class="primary-nav" aria-label="Open Braille Beacon">
         <a href="build.html">Build</a>
@@ -28,16 +32,19 @@
         <a href="hardware.html">Hardware</a>
         <a href="plan.html" aria-current="page">Planner</a>
         <a href="setup.html">Set up</a>
-        <a href="es/plan.html" lang="es" hreflang="es">Español</a>
-        <a class="button button-small" href="index.html#contribute">Contribute</a>
+        <a class="nav-contribute" href="index.html#contribute">Contribute</a>
+        <a href="es/plan.html" class="nav-lang" lang="es" hreflang="es" aria-label="Español">ES</a>
       </nav>
     </header>
     <main id="main-content" class="page-plan">
-      <header class="page-head">
-        <h1>How many tags do you need?</h1>
-        <p class="lead">Use one tag for each sign that someone should be able to find. Count what your building has.</p>
-      </header>
+      <header class="page-head"><div class="inner">
+        <div class="words" data-reveal>
+          <h1>How many tags do you need?</h1>
+          <p class="lead">Use one tag for each sign that someone should be able to find. Count what your building has.</p>
+        </div>
+      </div></header>
 
+      <div class="section"><div class="inner">
       <div class="planner">
         <form id="planner">
           <fieldset>
@@ -69,7 +76,8 @@
 
         <div class="result" role="status">
           <p class="big"><strong id="tags"></strong> <span>tags</span></p>
-          <div id="dots" class="dots" aria-hidden="true"></div>
+          <div class="building" aria-hidden="true"><div class="tower" id="tower"></div></div>
+          <p id="more-floors" class="fine" hidden>The drawing shows the first 8 floors.</p>
           <dl>
             <div><dt>Tags with a XIAO</dt><dd id="cost-xiao"></dd></div>
             <div><dt>Tags with their own board</dt><dd id="cost-board"></dd></div>
@@ -81,11 +89,15 @@
           <p class="fine">Estimates in Mexican pesos, without tools, screws, receiver boards or local shipping. <a href="parts.html">See the prices</a></p>
         </div>
       </div>
+      </div></div>
 
-      <section id="battery" class="battery" aria-labelledby="battery-title">
-        <div>
+      <section id="battery" class="section mint" aria-labelledby="battery-title"><div class="inner">
+        <div class="split-heading">
           <h2 id="battery-title">How long do the batteries last?</h2>
           <p>A tag sends a short signal and sleeps the rest of the time. If it waits longer between signals, the batteries last longer, but the clip takes longer to hear it.</p>
+        </div>
+        <div class="battery">
+        <div>
           <div class="slider"><label for="interval">Time between signals</label><output id="interval-out" for="interval"></output><input id="interval" type="range" min="0.5" max="5" step="0.5" value="2"></div>
           <div class="slider"><label for="guiding">Time guiding someone, per day</label><output id="guiding-out" for="guiding"></output><input id="guiding" type="range" min="0" max="240" step="10" value="30"></div>
         </div>
@@ -96,19 +108,21 @@
           <p id="missed" class="note" hidden>A search lasts 7 seconds. With this much time between signals, the clip may hear the tag only once or miss it.</p>
           <p class="fine">Calculated for the project's own board, not measured: Nordic's current figures for the radio, 1000 mAh cells, and 30 % less for losses. A tag made with a XIAO has not been measured and will use more. <a href="https://devzone.nordicsemi.com/nordic/nordic-blog/b/blog/posts/nrf52-online-power-profiler">Source</a></p>
         </div>
-      </section>
+        </div>
+      </div></section>
 
-      <section class="measure">
+      <section class="section"><div class="inner stack measure-left">
         <h2>Before you install</h2>
         <ul>
           <li>Walk the building with a blind person or a mobility instructor. They will know which signs matter most.</li>
           <li>Start with exits, stairs, elevators and restrooms. Too many tags make choosing slower.</li>
           <li>Keep the Braille signs. A tag marks a sign and never replaces it.</li>
         </ul>
-      </section>
+      </div></section>
 
     </main>
     <footer class="site-footer">
+      <strong>Open Braille Beacon</strong>
       <p>An aid for finding signs, not certified indoor navigation. It does not replace a cane, a guide dog, mobility training or your own judgment.</p>
       <nav aria-label="Legal">
         <a href="https://github.com/Lamdevelopper/Open-Braille_beacon">GitHub</a>

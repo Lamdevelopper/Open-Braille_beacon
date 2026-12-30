@@ -2,12 +2,16 @@ title: {{Parts and prices||Piezas y precios}} | Open Braille Beacon
 description: {{Shopping list with prices in Mexico, in three stages. The first prototype costs about 606 MXN.||Lista de compras con precios en México, en tres etapas. El primer prototipo cuesta unos 606 MXN.}}
 scripts: parts.js
 ---
-      <header class="page-head">
-        <h1>{{Parts and prices||Piezas y precios}}</h1>
-        <p class="lead">{{Buy in stages. About 600 pesos are enough to find out if the idea works, and you will reuse those parts. Do not order boards before that test.||Compra por etapas. Con unos 600 pesos compruebas si la idea funciona, y esas piezas se reutilizan. No pidas placas antes de esa prueba.}}</p>
-        <p class="fine">{{Prices in Mexican pesos, checked on 29 December 2026 at 19.91 pesos per dollar. Confirm them before you pay. Ticks are saved only in this browser.||Precios en pesos mexicanos, consultados el 29 de diciembre de 2026 a 19.91 pesos por dólar. Confírmalos antes de pagar. Las marcas se guardan solo en este navegador.}}</p>
-      </header>
+      <header class="page-head"><div class="inner">
+        <div class="words" data-reveal>
+          <h1>{{Parts and prices||Piezas y precios}}</h1>
+          <p class="lead">{{Buy in stages. About 600 pesos are enough to find out if the idea works, and you will reuse those parts. Do not order boards before that test.||Compra por etapas. Con unos 600 pesos compruebas si la idea funciona, y esas piezas se reutilizan. No pidas placas antes de esa prueba.}}</p>
+          <p class="fine">{{Prices in Mexican pesos, checked on 29 December 2026 at 19.91 pesos per dollar. Confirm them before you pay. Ticks are saved only in this browser.||Precios en pesos mexicanos, consultados el 29 de diciembre de 2026 a 19.91 pesos por dólar. Confírmalos antes de pagar. Las marcas se guardan solo en este navegador.}}</p>
+        </div>
+          <img src="@/assets/knoll.webp" width="1600" height="926" alt="{{Every part of the clip and the tag laid out on a dark table.||Todas las piezas del clip y del tag sobre una mesa oscura.}}" data-reveal style="--i:1">
+      </div></header>
 
+      <div class="section"><div class="inner">
       <section class="parts" data-stage="prototype" aria-labelledby="s1">
         <div class="parts-head"><h2 id="s1">{{1. Test the idea||1. Prueba la idea}}</h2><p>{{One tag and one receiver on a breadboard. Everything comes from one shop, and you need a soldering iron and two USB-C data cables.||Un tag y un receptor en protoboard. Todo sale de una sola tienda, y necesitas un cautín y dos cables USB-C de datos.}}</p></div>
         <div class="table-scroll" tabindex="0" role="region" aria-labelledby="s1"><table>
@@ -31,7 +35,7 @@ scripts: parts.js
         <p class="total" role="status"><strong data-total></strong> <span>{{left to buy, before boards, shipping and screws||por comprar, sin placas, envío ni tornillos}}</span></p>
       </section>
 
-      <section aria-labelledby="s3">
+      <section class="stack" aria-labelledby="s3">
         <h2 id="s3">{{3. Make tags for a building||3. Haz tags para un edificio}}</h2>
         <p class="measure">{{There are two ways to make a tag. Up to about 10, a XIAO is cheaper: it is sold in Mexico and needs no programmer. From there on, the project's own board costs 9 to 16 % less.||Hay dos formas de hacer un tag. Hasta unos 10, conviene la XIAO: se vende en México y no necesita programador. A partir de ahí, la placa propia cuesta entre 9 y 16 % menos.}}</p>
         <div class="table-scroll" tabindex="0" role="region" aria-labelledby="s3"><table>
@@ -48,4 +52,5 @@ scripts: parts.js
         <p class="actions"><a class="button" href="plan.html">{{Calculate your building||Calcular tu edificio}}</a> <a class="button button-quiet" href="%REPO%/blob/main/hardware/lista-de-compras.md">{{Where the prices come from (Spanish)||De dónde salen los precios}}</a></p>
       </section>
 
-      <aside class="warning"><h2>{{Do not save money on the battery||No ahorres en la batería}}</h2><p>{{Buy a LiPo with a protection circuit and check its polarity with a meter before soldering. The receiver has no protection against a reversed battery: it destroys the charger and can catch fire.||Compra una LiPo con circuito de protección y comprueba su polaridad con un multímetro antes de soldar. El receptor no tiene protección contra una batería invertida: destruye el cargador y puede incendiarse.}}</p></aside>
+      <aside class="warning" style="margin-top:var(--section)"><h2>{{Do not save money on the battery||No ahorres en la batería}}</h2><p>{{Buy a LiPo with a protection circuit and check its polarity with a meter before soldering. The receiver has no protection against a reversed battery: it destroys the charger and can catch fire.||Compra una LiPo con circuito de protección y comprueba su polaridad con un multímetro antes de soldar. El receptor no tiene protección contra una batería invertida: destruye el cargador y puede incendiarse.}}</p></aside>
+      </div></div>

@@ -1,4 +1,4 @@
-// Shared by every page: menu, header line and the marker of the build guide.
+// Shared by every page: menu, header, entrances and the marker of the build guide.
 {
   const header = document.querySelector("[data-header]");
   const toggle = document.querySelector(".menu-toggle");
@@ -23,6 +23,17 @@
       toggle.focus();
     }
   });
+
+  // Entrances: each block appears once, when it comes into view
+  const arrive = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("is-in");
+      entry.target.dispatchEvent(new Event("arrive"));
+      arrive.unobserve(entry.target);
+    }
+  }, { rootMargin: "0px 0px -8%", threshold: 0.05 });
+  document.querySelectorAll("[data-reveal], [data-wipe]").forEach((block) => arrive.observe(block));
 
   const links = [...document.querySelectorAll(".toc a")];
   if (links.length) {

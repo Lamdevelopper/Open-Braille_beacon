@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Build guide | Open Braille Beacon</title>
     <meta name="description" content="How to make a wall tag and a receiver: breadboard test, 3D printing, boards, soldering, firmware, assembly and installation.">
-    <meta name="theme-color" content="#f5f5f7">
+    <meta name="theme-color" content="#111111">
     <link rel="canonical" href="https://openbraillesystem.org/build.html">
     <link rel="alternate" hreflang="en" href="https://openbraillesystem.org/build.html">
     <link rel="alternate" hreflang="es" href="https://openbraillesystem.org/es/build.html">
@@ -13,13 +13,17 @@
     <meta property="og:description" content="How to make a wall tag and a receiver: breadboard test, 3D printing, boards, soldering, firmware, assembly and installation.">
     <meta property="og:image" content="https://openbraillesystem.org/assets/og.jpg">
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>document.documentElement.classList.add("js")</script>
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header" data-header>
-      <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#fc0"/><g fill="#1d1d1f"><circle cx="12.5" cy="9.5" r="2.3"/><circle cx="19.5" cy="9.5" r="2.3"/><circle cx="12.5" cy="16" r="2.3"/><circle cx="19.5" cy="16" r="2.3"/><circle cx="12.5" cy="22.5" r="2.3"/><circle cx="19.5" cy="22.5" r="2.3"/></g></svg><span>Open Braille Beacon</span></a>
+      <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22.2" fill="#f2f1ed" stroke="#111"/><g fill="#111"><circle cx="13.7" cy="17.5" r="2"/><circle cx="20" cy="23.6" r="2"/><circle cx="13.7" cy="29.8" r="2"/><circle cx="32.3" cy="17.5" r="2"/><circle cx="32.3" cy="23.6" r="2"/></g></svg><span class="brand-name"><span>Open</span> <span>Braille</span> <span>Beacon</span></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
       <nav id="primary-nav" class="primary-nav" aria-label="Open Braille Beacon">
         <a href="build.html" aria-current="page">Build</a>
@@ -27,18 +31,21 @@
         <a href="hardware.html">Hardware</a>
         <a href="plan.html">Planner</a>
         <a href="setup.html">Set up</a>
-        <a href="es/build.html" lang="es" hreflang="es">Español</a>
-        <a class="button button-small" href="index.html#contribute">Contribute</a>
+        <a class="nav-contribute" href="index.html#contribute">Contribute</a>
+        <a href="es/build.html" class="nav-lang" lang="es" hreflang="es" aria-label="Español">ES</a>
       </nav>
     </header>
     <main id="main-content" class="page-build">
-      <header class="page-head">
-        <h1>Build guide</h1>
-        <p class="lead">Start with the breadboard. It takes few parts, and it shows if the idea works in your corridor before you print or order anything.</p>
-        <p class="note">Nobody has built these devices yet, so you may find errors. If a step does not work, tell us and we will fix the guide. <a href="https://github.com/Lamdevelopper/Open-Braille_beacon/issues/new?title=Problem%20in%20the%20build%20guide">Report a problem</a></p>
-      </header>
+      <header class="page-head"><div class="inner">
+        <div class="words" data-reveal>
+          <h1>Build guide</h1>
+          <p class="lead">Start with the breadboard. It takes few parts, and it shows if the idea works in your corridor before you print or order anything.</p>
+          <p class="note">Nobody has built these devices yet, so you may find errors. If a step does not work, tell us and we will fix the guide. <a href="https://github.com/Lamdevelopper/Open-Braille_beacon/issues/new?title=Problem%20in%20the%20build%20guide">Report a problem</a></p>
+        </div>
+          <img src="assets/spin/receiver/scroll-39.webp" width="1200" height="750" alt="The receiver clip taken apart: button, front, motor, two boards, battery, back, clip and screws." data-reveal style="--i:1">
+      </div></header>
 
-      <div class="guide">
+      <div class="section"><div class="inner guide">
         <nav class="toc" aria-label="Steps">
           <ol>
             <li><a href="#prototype">Test on a breadboard</a></li>
@@ -54,7 +61,7 @@
 
         <div class="guide-body">
           <section id="prototype">
-            <h2>1. Test on a breadboard</h2>
+            <h2><span class="flow-number" aria-hidden="true">01</span>Test on a breadboard</h2>
             <p>Two XIAO nRF52840 boards: one acts as the tag, the other as the receiver. <a href="parts.html">Parts, about 606 MXN</a></p>
             <h3>Load the programs</h3>
             <ol>
@@ -97,7 +104,7 @@
           </section>
 
           <section id="print">
-            <h2>2. Print the cases</h2>
+            <h2><span class="flow-number" aria-hidden="true">02</span>Print the cases</h2>
             <p>Any filament printer with a 0.4 mm nozzle. The files are already turned the right way up and need no supports. <a href="https://github.com/Lamdevelopper/Open-Braille_beacon/tree/main/cad/exports/stl">Download the STL files</a></p>
             <dl class="specs">
               <div><dt>Material</dt><dd>PETG. ASA if it gets sun or heat. PLA only to test the fit</dd></div>
@@ -116,7 +123,7 @@
           </section>
 
           <section id="boards">
-            <h2>3. Order the boards</h2>
+            <h2><span class="flow-number" aria-hidden="true">03</span>Order the boards</h2>
             <p>Any board maker works. Upload the zip file from each <code>fabrication</code> folder: <a href="https://github.com/Lamdevelopper/Open-Braille_beacon/tree/main/hardware/receiver/fabrication">receiver</a>, <a href="https://github.com/Lamdevelopper/Open-Braille_beacon/tree/main/hardware/tag/fabrication">tag</a>.</p>
             <dl class="specs">
               <div><dt>Layers</dt><dd>2</dd></div>
@@ -128,7 +135,7 @@
           </section>
 
           <section id="solder">
-            <h2>4. Solder the receiver</h2>
+            <h2><span class="flow-number" aria-hidden="true">04</span>Solder the receiver</h2>
             <figure class="step"><img src="assets/receiver-step-1.webp" width="1200" height="900" loading="lazy" alt="The XIAO above the back of the receiver board. Its USB port points to the side marked USB SIDE."></figure>
             <ol>
               <li>Solder the small parts, the button and the switch on the front.</li>
@@ -142,7 +149,7 @@
           </section>
 
           <section id="assemble">
-            <h2>5. Assemble the receiver</h2>
+            <h2><span class="flow-number" aria-hidden="true">05</span>Assemble the receiver</h2>
             <ol class="picture-steps">
               <li><img src="assets/receiver-step-3.webp" width="1200" height="900" loading="lazy" alt="The battery above the back case, at the end without the screw holes."><p>Put the battery in the back case, with thin foam on top.</p></li>
               <li><img src="assets/receiver-step-4.webp" width="1200" height="900" loading="lazy" alt="The board above the back case, button side up."><p>Lower the board in. The USB port and the switch line up with their openings.</p></li>
@@ -153,7 +160,7 @@
           </section>
 
           <section id="tag">
-            <h2>6. Make the wall tag</h2>
+            <h2><span class="flow-number" aria-hidden="true">06</span>Make the wall tag</h2>
             <ol>
               <li>Solder the parts and trim the pins of the battery holder to 1.5 mm, or they will touch the case.</li>
               <li>Load the firmware the first time with a cable. A Raspberry Pi Pico works as the programmer. <strong>Take the batteries out first.</strong> <a href="https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/firmware/README.md">Wiring and command</a></li>
@@ -167,7 +174,7 @@
           </section>
 
           <section id="install">
-            <h2>7. Install it</h2>
+            <h2><span class="flow-number" aria-hidden="true">07</span>Install it</h2>
             <ol>
               <li>Open the set-up page. Choose what the tag marks, give it a number and <strong>set a PIN</strong>. Without a PIN, anyone with a magnet could change it.</li>
               <li>Fix the back plate beside the sign, with 25 × 60 mm VHB tape or two M3 countersunk screws. Do not cover the text or the Braille, and leave room for a hand to read it.</li>
@@ -177,7 +184,7 @@
           </section>
 
           <section id="check">
-            <h2>8. Check it</h2>
+            <h2><span class="flow-number" aria-hidden="true">08</span>Check it</h2>
             <ul class="checks">
               <li>The receiver runs on its battery alone, and the battery stays cool while charging.</li>
               <li>The button clicks when pressed from any side.</li>
@@ -189,10 +196,11 @@
             <p class="actions"><a class="button" href="https://github.com/Lamdevelopper/Open-Braille_beacon/issues/new?title=Prototype%20results">Send your results</a></p>
           </section>
         </div>
-      </div>
+      </div></div>
 
     </main>
     <footer class="site-footer">
+      <strong>Open Braille Beacon</strong>
       <p>An aid for finding signs, not certified indoor navigation. It does not replace a cane, a guide dog, mobility training or your own judgment.</p>
       <nav aria-label="Legal">
         <a href="https://github.com/Lamdevelopper/Open-Braille_beacon">GitHub</a>

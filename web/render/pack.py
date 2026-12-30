@@ -16,11 +16,11 @@ only = sys.argv[3] if len(sys.argv) > 3 else ""
 
 def pack(file):
     name = file.stem
-    size = (1200, 1500)
-    if "-turn-" in name or "-open-" in name:
+    size = (1600, 1500)
+    if "-turn-" in name or "-scroll-" in name:
         device, frame = name.split("-", 1)
-        out, size = dst / "spin" / device / f"{frame}.webp", (960, 720)
-    elif name == "wall" or "-step-" in name or "-board-" in name:
+        out, size = dst / "spin" / device / f"{frame}.webp", (1200, 750) if "scroll" in frame else (960, 720)
+    elif name in ("wall", "boards", "knoll") or "-step-" in name or "-board-" in name:
         out = dst / f"{name}.webp"
     else:
         return 0

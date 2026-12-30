@@ -12,6 +12,71 @@ const read = (id) => {
   return Math.min(Math.max(Math.round(Number(input.value) || 0), Number(input.min)), Number(input.max));
 };
 
+// --- 3D building: one slab per floor, one light per tag ---
+const tower = $("tower");
+const SHOWN = 8; // floors that fit in the drawing
+let spin = -38, spinSpeed = 0;
+const pose = () => { tower.style.transform = `translateY(3%) rotateX(62deg) rotateZ(${spin}deg)`; };
+
+function build(values, perFloor) {
+  const count = Math.min(values.floors, SHOWN);
+  while (tower.children.length > count) tower.lastElementChild.remove();
+  while (tower.children.length < count) {
+    const slab = Object.assign(document.createElement("div"), { className: "floor" });
+    slab.style.opacity = 0;
+    slab.style.transform = "translateZ(320px)";
+    tower.append(slab);
+    slab.getBoundingClientRect(); // start the transition from above
+  }
+  const gap = Math.min(64, 250 / Math.max(count, 1));
+  [...tower.children].forEach((slab, i) => {
+    slab.style.opacity = 1;
+    slab.style.transform = `translateZ(${(i - (count - 1) / 2) * gap}px)`;
+    const lights = Math.min(perFloor + (i ? 0 : values.exits + values.info), 48);
+    while (slab.children.length > lights) slab.lastElementChild.remove();
+    while (slab.children.length < lights) slab.append(document.createElement("i"));
+  });
+  $("more-floors").hidden = values.floors <= SHOWN;
+}
+
+{
+  const box = tower.parentElement;
+  let grab = null, last = 0;
+  const glide = (now) => {
+    if (grab) return;
+    const dt = Math.min(now - last, 50);
+    last = now;
+    spin += spinSpeed * dt;
+    spinSpeed *= Math.pow(0.996, dt);
+    pose();
+    if (Math.abs(spinSpeed) > 0.004) requestAnimationFrame(glide);
+  };
+  box.addEventListener("pointerdown", (event) => {
+    if (grab || event.button) return;
+    box.setPointerCapture(event.pointerId);
+    grab = { id: event.pointerId, x: event.clientX, t: event.timeStamp };
+    spinSpeed = 0;
+  });
+  box.addEventListener("pointermove", (event) => {
+    if (event.pointerId !== grab?.id) return;
+    const moved = (event.clientX - grab.x) * 0.4;
+    spinSpeed = moved / Math.max(event.timeStamp - grab.t, 1);
+    spin += moved;
+    Object.assign(grab, { x: event.clientX, t: event.timeStamp });
+    pose();
+  });
+  const release = (event) => {
+    if (event.pointerId !== grab?.id) return;
+    if (event.timeStamp - grab.t > 60 || matchMedia("(prefers-reduced-motion: reduce)").matches) spinSpeed = 0;
+    grab = null;
+    last = performance.now();
+    requestAnimationFrame(glide);
+  };
+  box.addEventListener("pointerup", release);
+  box.addEventListener("pointercancel", release);
+  pose();
+}
+
 function update() {
   const values = Object.fromEntries(FIELDS.map((id) => [id, read(id)]));
   const { total, perFloor } = countTags(values);
@@ -19,7 +84,7 @@ function update() {
   const cheaper = cost.xiao <= cost.board ? "xiao" : "board";
 
   $("tags").textContent = number(total);
-  $("dots").replaceChildren(...Array.from({ length: Math.min(total, 200) }, () => document.createElement("i")));
+  build(values, perFloor);
   $("cost-xiao").textContent = pesos(cost.xiao);
   $("cost-board").textContent = pesos(cost.board);
   $("cost-xiao").classList.toggle("best", total > 0 && cheaper === "xiao");
@@ -71,7 +136,7 @@ function updateBattery() {
   $("interval-out").textContent = `${number(interval, 1)} s`;
   $("guiding-out").textContent = guiding < 60 ? `${guiding} min` : `${number(guiding / 60, 1)} h`;
   $("years").textContent = over ? "10+" : `≈${number(years, years < 3 ? 1 : 0)}`;
-  $("years-bar").style.clipPath = `inset(0 ${100 - Math.min(years / 10, 1) * 100}% 0 0 round 9px)`;
+  $("years-bar").style.clipPath = `inset(0 ${100 - Math.min(years / 10, 1) * 100}% 0 0)`;
   $("shelf").textContent = over ? $("shelf").dataset.over : `${$("shelf").dataset.under} ${number(average, 0)} µA.`;
   $("missed").hidden = interval <= 3;
 }

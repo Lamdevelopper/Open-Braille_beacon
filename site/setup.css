@@ -31,13 +31,11 @@ html[lang="en"] option[lang="es"] {
 }
 
 .setup-button {
-  background: var(--yellow);
+  background: var(--signal);
   border: 0;
-  border-radius: 99px;
   color: var(--ink);
   cursor: pointer;
-  font: 600 1rem/1.2 inherit;
-  font-family: inherit;
+  font: 500 .85rem/1.4 var(--mono);
   min-height: 48px;
   padding: .8rem 1.5rem;
   transition: transform 140ms var(--ease-out);
@@ -83,7 +81,7 @@ html[lang="en"] option[lang="es"] {
 .setup-form select {
   background: #fff;
   border: 1px solid #6b6b6b;
-  border-radius: .75rem;
+  border-radius: 0;
   box-sizing: border-box;
   color: var(--ink);
   font: inherit;

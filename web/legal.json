@@ -80,8 +80,8 @@
       {
         "body": [
           [
-            "<p>The text, structure and design of this website are under <strong>GPLv3</strong>. The device images are made from the hardware files and are under <strong>CERN-OHL-S</strong>.</p>",
-            "<p>El texto, la estructura y el diseño de este sitio están bajo <strong>GPLv3</strong>. Las imágenes de los dispositivos se generan con los archivos del hardware y están bajo <strong>CERN-OHL-S</strong>.</p>"
+            "<p>The text, structure and design of this website are under <strong>GPLv3</strong>. The images of the current design are made from the hardware files. They and the concept images are under <strong>CERN-OHL-S</strong>.</p>",
+            "<p>El texto, la estructura y el diseño de este sitio están bajo <strong>GPLv3</strong>. Las imágenes del diseño actual se generan con los archivos del hardware. Esas y las de concepto están bajo <strong>CERN-OHL-S</strong>.</p>"
           ]
         ],
         "h2": [
@@ -148,8 +148,8 @@
       {
         "body": [
           [
-            "<p>The site uses the fonts already on your device. It does not load anything from other sites.</p>",
-            "<p>El sitio usa las fuentes que ya tiene tu dispositivo. No carga nada de otros sitios.</p>"
+            "<p>This site loads its fonts from <strong>Google Fonts</strong>. Google can see your IP address when it serves them. See <a href=\"https://policies.google.com/privacy\">Google's privacy policy</a>.</p>",
+            "<p>Este sitio carga sus fuentes de <strong>Google Fonts</strong>. Google puede ver tu dirección IP al servirlas. Consulta la <a href=\"https://policies.google.com/privacy\">política de privacidad de Google</a>.</p>"
           ],
           [
             "<p>Links to <strong>GitHub</strong> (github.com) redirect you to a third-party site. GitHub has its own privacy policy: <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement\">GitHub Privacy Statement</a>.</p>",

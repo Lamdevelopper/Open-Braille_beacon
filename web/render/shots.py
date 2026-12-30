@@ -91,11 +91,11 @@ def board(device, side):
 
 def night():
     """Dark studio: the outline is drawn by light from behind."""
-    world((0.6, 0.75, 0.9), 0.10)
+    world((0.9, 0.95, 1), 0.16)
     area("rim-left", (-17, 11, 9), (0, 0, 0), 4, 5200, (0.86, 0.95, 1), size_y=20)
     area("rim-right", (17, 9, 6), (0, 0, 0), 4, 5200, (1, 0.98, 0.95), size_y=20)
     area("top", (0, -2, 21), (0, 0, 0), 9, 1500)
-    area("front", (-11, -24, 9), (0, 0, 0), 12, 1050)
+    area("front", (-9, -25, 11), (0, 0, 0), 13, 3600, (1, 1, 1))
 
 
 SCROLL = 40
@@ -109,7 +109,7 @@ def scroll(device):
     root = stand(device, parts)
     night()
     cam = camera((0, -40, 9), (0, 0, 0), 85)
-    near, wide = {"receiver": (30, 47), "tag": (36, 42)}[device]
+    near, wide = {"receiver": (26, 43), "tag": (33, 40)}[device]
     for i in frames(SCROLL):
         t = i / (SCROLL - 1)
         amount = ease(max(0, (t - 0.12) / 0.88))
@@ -138,9 +138,9 @@ def hero():
     line([(-4.5, -1.9), (-3.4, -0.6), (-2.3, -1.9)], m["sign"])
     line([(-1.2, -5.0), (-0.3, -5.0), (-0.3, -4.0), (0.5, -4.0), (0.5, -3.0), (1.3, -3.0), (1.3, -2.0), (2.1, -2.0)], m["sign"])
     assembly("tag", load("tag", m), (64, 0, 11), (0, 0, 0), (15, 41, 10))
-    area("graze", (-34, 26, 13), (2, 0, 0), 5, 15500, (0.93, 0.96, 1))
-    area("side", (26, 6, 20), (3, 0, 0), 9, 1500, (1, 0.97, 0.92))
-    camera((17, -3, 40), (-4.5, -0.4, 0), 50, up=(0, 1, 0))
+    area("graze", (-30, 24, 15), (1, 0, 0), 6, 30000, (1, 0.985, 0.96))
+    area("side", (26, 6, 20), (3, 0, 0), 9, 3400, (1, 0.98, 0.95))
+    camera((21, -3.5, 50), (-4.2, -0.6, 0), 50, up=(0, 1, 0))
     bpy.context.scene.render.film_transparent = False
     render(OUT / "wall.png", 1672, 940, 256)
 
@@ -184,7 +184,7 @@ def knoll():
     area("window", (-16, 14, 22), (0, 0, 0), 9, 5200)
     area("fill", (18, -12, 20), (0, 0, 0), 14, 1500)
     spots = {
-        "receiver": {"front": (-66, 24), "back": (-30, 24), "clip": (4, 22), "button": (-66, -30), "board": (-36, -26), "xiao": (-6, -26), "battery": (16, -40), "motor": (-66, -52), "screws": (4, -52)},
+        "receiver": {"front": (-66, 24), "back": (-30, 24), "clip": (4, 22), "button": (-66, -32), "board": (-32, -36), "xiao": (4, -30), "battery": (22, -58), "motor": (-66, -58), "screws": (-8, -62)},
         "tag": {"cover": (42, 14), "backplate": (82, 14), "board": (122, 14), "cells": (62, -56), "screws": (112, -52)},
     }
     for device, places in spots.items():
@@ -204,7 +204,7 @@ def knoll():
             x, y = places[name]
             part.location = Vector((x * MM, y * MM, 0)) - Vector(((low.x + high.x) / 2, (low.y + high.y) / 2, low.z))
     floor(0)
-    camera((2.6, -3, 62), (2.6, -1.0, 0), 100, up=(0, 1, 0))
+    camera((2.9, -3, 78), (2.9, -1.0, 0), 100, up=(0, 1, 0))
     render(OUT / "knoll.png", 1900, 1100, 192)
 
 

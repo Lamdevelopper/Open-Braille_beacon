@@ -1,6 +1,6 @@
 # Website
 
-Source of [openbraillesystem.org](https://openbraillesystem.org/). It is static: no framework, trackers or requests to other sites.
+Source of [openbraillesystem.org](https://openbraillesystem.org/). It is static: no framework or trackers. The only outside request is Google Fonts.
 
 ```powershell
 node web/build.mjs
@@ -26,7 +26,7 @@ They are rendered from the real CAD and KiCad files with Blender's engine (`pip 
    ```
 
    The receiver uses `--user-origin 112.7x57.5mm`. `xiao.glb` comes from [Seeed's board file](https://github.com/Seeed-Studio/OPL_Kicad_Library), and `parts/usb-c.stl` from KiCad's GCT USB4105 model.
-3. `render/shots.py <work> <renders> <shot>`. Shots: `wall`, `pair`, `clip`, `button`, and `<device>-turn`, `-open`, `-board-front`, `-board-back` or `-step-<n>`.
+3. `render/shots.py <work> <renders> <shot>`. Shots: `wall`, `boards`, `knoll`, `pair`, `clip`, `button`, and `<device>-turn`, `-scroll`, `-board-front`, `-board-back` or `-step-<n>`.
 4. `render/pack.py <renders> site/assets`.
 
 Render again after changing a case or a board.
