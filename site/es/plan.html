@@ -4,20 +4,19 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Planificador de edificios | Open Braille Beacon</title>
-    <meta name="description" content="Calcula cuántos tags necesita un edificio, cuánto cuestan y cuánto duran las pilas.">
+    <meta name="description" content="Calcula cuántas balizas necesita un edificio, cuánto cuestan y cuánto duran las pilas.">
     <meta name="theme-color" content="#111111">
     <link rel="canonical" href="https://openbraillesystem.org/es/plan.html">
     <link rel="alternate" hreflang="en" href="https://openbraillesystem.org/plan.html">
     <link rel="alternate" hreflang="es" href="https://openbraillesystem.org/es/plan.html">
     <meta property="og:title" content="Planificador de edificios | Open Braille Beacon">
-    <meta property="og:description" content="Calcula cuántos tags necesita un edificio, cuánto cuestan y cuánto duran las pilas.">
+    <meta property="og:description" content="Calcula cuántas balizas necesita un edificio, cuánto cuestan y cuánto duran las pilas.">
     <meta property="og:image" content="https://openbraillesystem.org/assets/og.jpg">
     <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" href="../assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
     <script>document.documentElement.classList.add("js")</script>
     <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../design.css">
     <script src="../script.js" defer></script>
     <script type="module" src="../planner.js"></script>
   </head>
@@ -27,20 +26,19 @@
       <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22.2" fill="#f2f1ed" stroke="#111"/><g fill="#111"><circle cx="13.7" cy="17.5" r="2"/><circle cx="20" cy="23.6" r="2"/><circle cx="13.7" cy="29.8" r="2"/><circle cx="32.3" cy="17.5" r="2"/><circle cx="32.3" cy="23.6" r="2"/></g></svg><span class="brand-name"><span>Open</span> <span>Braille</span> <span>Beacon</span></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menú</button>
       <nav id="primary-nav" class="primary-nav" aria-label="Open Braille Beacon">
-        <a href="build.html">Construir</a>
         <a href="parts.html">Piezas</a>
-        <a href="hardware.html">Hardware</a>
-        <a href="plan.html" aria-current="page">Planificador</a>
-        <a href="../setup.html?lang=es">Configurar</a>
-        <a class="nav-contribute" href="index.html#contribute">Participar</a>
+        <a href="build.html">Ensamble</a>
+        <a href="hardware.html">Especificaciones</a>
+        <a class="nav-contribute" href="index.html#contribute">Colaborar</a>
+        <a class="nav-extra" href="build.html#firmware">Firmware</a><a class="nav-extra" href="../setup.html?lang=es">Configurar</a><a class="nav-extra" href="plan.html">Planificador</a>
         <a href="../plan.html" class="nav-lang" lang="en" hreflang="en" aria-label="English">EN</a>
       </nav>
     </header>
     <main id="main-content" class="page-plan">
       <header class="page-head"><div class="inner">
         <div class="words" data-reveal>
-          <h1>¿Cuántos tags necesitas?</h1>
-          <p class="lead">Usa un tag por cada letrero que alguien deba poder encontrar. Cuenta lo que tiene tu edificio.</p>
+          <h1>¿Cuántas balizas necesitas?</h1>
+          <p class="lead">Cuenta los letreros de cada piso. Calcula una baliza por letrero.</p>
         </div>
       </div></header>
 
@@ -75,17 +73,17 @@
         </form>
 
         <div class="result" role="status">
-          <p class="big"><strong id="tags"></strong> <span>tags</span></p>
+          <p class="big"><strong id="tags"></strong> <span>balizas</span></p>
           <div class="building" aria-hidden="true"><div class="tower" id="tower"></div></div>
           <p id="more-floors" class="fine" hidden>El dibujo muestra los primeros 8 pisos.</p>
           <dl>
-            <div><dt>Tags con XIAO</dt><dd id="cost-xiao"></dd></div>
-            <div><dt>Tags con placa propia</dt><dd id="cost-board"></dd></div>
+            <div><dt>Balizas con XIAO</dt><dd id="cost-xiao"></dd></div>
+            <div><dt>Balizas con placa propia</dt><dd id="cost-board"></dd></div>
             <div><dt>Receptores</dt><dd id="cost-receivers"></dd></div>
             <div><dt>Pilas AAA</dt><dd id="cells"></dd></div>
           </dl>
-          <p id="advice" data-xiao="Para esta cantidad cuestan menos los tags con XIAO. A esa versión aún le falta una caja." data-board="Para esta cantidad cuestan menos los tags con placa propia." data-none="Añade al menos un letrero."></p>
-          <p id="crowded" class="note" hidden>El receptor recuerda hasta 12 tags por búsqueda. Si desde un punto se escuchan más, los que sobren pueden perderse.</p>
+          <p id="advice" data-xiao="Para esta cantidad cuestan menos las balizas con XIAO. A esa versión aún le falta una caja." data-board="Para esta cantidad cuestan menos las balizas con placa propia." data-none="Añade al menos un letrero."></p>
+          <p id="crowded" class="note" hidden>El receptor recuerda hasta 12 balizas por búsqueda. Si desde un punto se escuchan más, las que sobren pueden perderse.</p>
           <p class="fine">Estimaciones en pesos mexicanos, sin herramientas, tornillos, placas del receptor ni envío nacional. <a href="parts.html">Ver los precios</a></p>
         </div>
       </div>
@@ -94,7 +92,7 @@
       <section id="battery" class="section mint" aria-labelledby="battery-title"><div class="inner">
         <div class="split-heading">
           <h2 id="battery-title">¿Cuánto duran las pilas?</h2>
-          <p>Un tag envía una señal corta y duerme el resto del tiempo. Si espera más entre señales, las pilas duran más, pero el clip tarda más en escucharlo.</p>
+          <p>Una baliza envía una señal corta y duerme el resto del tiempo. Si espera más entre señales, las pilas duran más, pero el clip tarda más en detectarla.</p>
         </div>
         <div class="battery">
         <div>
@@ -105,8 +103,8 @@
           <p class="big"><strong id="years"></strong> <span>años, con dos AAA</span></p>
           <div class="meter" aria-hidden="true"><i id="years-bar"></i><b></b></div>
           <p id="shelf" data-over="Las pilas envejecerían antes de gastarse. Una alcalina se conserva unos 10 años, así que revísalas una vez al año." data-under="Consumo promedio:"></p>
-          <p id="missed" class="note" hidden>Una búsqueda dura 7 segundos. Con tanto tiempo entre señales, el clip puede escuchar el tag una sola vez o no encontrarlo.</p>
-          <p class="fine">Calculado para la placa propia, no medido: cifras de consumo de radio de Nordic, pilas de 1000 mAh y 30 % menos por pérdidas. Un tag con XIAO no se ha medido y gastará más. <a href="https://devzone.nordicsemi.com/nordic/nordic-blog/b/blog/posts/nrf52-online-power-profiler">Fuente</a></p>
+          <p id="missed" class="note" hidden>Una búsqueda dura 7 segundos. Con tanto tiempo entre señales, el clip puede escuchar la baliza una sola vez o no encontrarla.</p>
+          <p class="fine">Estimación para la placa propia basada en cifras de consumo de radio de Nordic, pilas de 1000 mAh y 30 % menos por pérdidas. Falta medir el consumo de la versión con XIAO. <a href="https://devzone.nordicsemi.com/nordic/nordic-blog/b/blog/posts/nrf52-online-power-profiler">Fuente</a></p>
         </div>
         </div>
       </div></section>
@@ -115,22 +113,19 @@
         <h2>Antes de instalar</h2>
         <ul>
           <li>Recorre el edificio con una persona ciega o un instructor de movilidad. Sabrán qué letreros importan más.</li>
-          <li>Empieza por salidas, escaleras, elevadores y baños. Con demasiados tags, elegir se vuelve lento.</li>
-          <li>Conserva los letreros en braille. Un tag señala un letrero y nunca lo sustituye.</li>
+          <li>Empieza por salidas, escaleras, elevadores y baños. Con demasiadas balizas, elegir se vuelve lento.</li>
+          <li>Conserva los letreros en braille. Una baliza señala un letrero y nunca lo sustituye.</li>
         </ul>
       </div></section>
 
     </main>
     <footer class="site-footer">
-      <strong>Open Braille Beacon</strong>
-      <p>Una ayuda para encontrar letreros, no navegación interior certificada. No sustituye el bastón, el perro guía, el entrenamiento en movilidad ni tu propio criterio.</p>
-      <nav aria-label="Legal">
-        <a href="https://github.com/Lamdevelopper/Open-Braille_beacon">GitHub</a>
-        <a href="license.html">Licencias</a>
-        <a href="privacy.html">Privacidad</a>
-        <a href="terms.html">Términos</a>
-        <a href="accessibility.html">Accesibilidad</a>
-      </nav>
+      <p>Este prototipo ayuda a localizar letreros. No detecta obstáculos ni sustituye el bastón, el perro guía o el entrenamiento en movilidad.</p>
+      <div class="foot-grid">
+        <nav><strong>Fabricar</strong><a href="parts.html">Piezas</a><a href="build.html">Ensamble</a><a href="hardware.html">Especificaciones</a></nav>
+        <nav><strong>Herramientas</strong><a href="build.html#firmware">Firmware</a><a href="../setup.html?lang=es">Configurar</a><a href="plan.html">Planificador</a><a href="https://github.com/Lamdevelopper/Open-Braille_beacon">GitHub</a></nav>
+        <nav><strong>Legal</strong><a href="license.html">Licencias</a><a href="privacy.html">Privacidad</a><a href="terms.html">Términos</a><a href="accessibility.html">Accesibilidad</a></nav>
+      </div>
     </footer>
   </body>
 </html>

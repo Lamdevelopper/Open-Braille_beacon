@@ -20,17 +20,19 @@ const translate = (text, lang) =>
 // setup.html holds both languages in one file and switches them itself
 const both = (text) => text.replace(/\{\{([\s\S]*?)\|\|([\s\S]*?)\}\}/g, (_, en, es) => `<span lang="en">${en}</span><span lang="es">${lower(es)}</span>`);
 
+// Main tasks stay in the bar. The remaining tools live in the footer and in the mobile menu.
 const NAV = [
-  ["build", "{{Build||Construir}}"],
   ["parts", "{{Parts||Piezas}}"],
-  ["hardware", "{{Hardware||Hardware}}"],
-  ["plan", "{{Planner||Planificador}}"],
-  ["setup", "{{Set up||Configurar}}"],
+  ["build", "{{Assembly||Ensamble}}"],
+  ["hardware", "{{Specs||Especificaciones}}"],
+];
+const TOOLS = [
+  ["build.html#firmware", "Firmware"],
+  ["@/setup.html", "{{Set up||Configurar}}"],
+  ["plan.html", "{{Planner||Planificador}}"],
 ];
 
-const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">`;
+const FONTS = `<link rel="preload" href="@/assets/figtree.woff2" as="font" type="font/woff2" crossorigin>`;
 
 const MARK = `<svg class="brand-mark" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22.2" fill="#f2f1ed" stroke="#111"/><g fill="#111"><circle cx="13.7" cy="17.5" r="2"/><circle cx="20" cy="23.6" r="2"/><circle cx="13.7" cy="29.8" r="2"/><circle cx="32.3" cy="17.5" r="2"/><circle cx="32.3" cy="23.6" r="2"/></g></svg>`;
 
@@ -41,21 +43,19 @@ const header = (page, other) => `<header class="site-header" data-header>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">{{Menu||Menú}}</button>
       <nav id="primary-nav" class="primary-nav" aria-label="Open Braille Beacon">
         ${NAV.map(([id, label]) => `<a href="${link(id)}"${id === page ? ' aria-current="page"' : ""}>${label}</a>`).join("\n        ")}
-        <a class="nav-contribute" href="index.html#contribute">{{Contribute||Participar}}</a>
+        <a class="nav-contribute" href="index.html#contribute">{{Contribute||Colaborar}}</a>
+        ${TOOLS.map(([url, label]) => `<a class="nav-extra" href="${url}">${label}</a>`).join("")}
         ${other}
       </nav>
     </header>`;
 
 const footer = `<footer class="site-footer">
-      <strong>Open Braille Beacon</strong>
-      <p>{{An aid for finding signs, not certified indoor navigation. It does not replace a cane, a guide dog, mobility training or your own judgment.||Una ayuda para encontrar letreros, no navegación interior certificada. No sustituye el bastón, el perro guía, el entrenamiento en movilidad ni tu propio criterio.}}</p>
-      <nav aria-label="Legal">
-        <a href="${REPO}">GitHub</a>
-        <a href="license.html">{{Licenses||Licencias}}</a>
-        <a href="privacy.html">{{Privacy||Privacidad}}</a>
-        <a href="terms.html">{{Terms||Términos}}</a>
-        <a href="accessibility.html">{{Accessibility||Accesibilidad}}</a>
-      </nav>
+      <p>{{This prototype helps locate signs. It cannot detect obstacles or replace a cane, a guide dog or mobility training.||Este prototipo ayuda a localizar letreros. No detecta obstáculos ni sustituye el bastón, el perro guía o el entrenamiento en movilidad.}}</p>
+      <div class="foot-grid">
+        <nav><strong>{{Build||Fabricar}}</strong><a href="parts.html">{{Parts||Piezas}}</a><a href="build.html">{{Assembly||Ensamble}}</a><a href="hardware.html">{{Specs||Especificaciones}}</a></nav>
+        <nav><strong>{{Tools||Herramientas}}</strong>${TOOLS.map(([url, label]) => `<a href="${url}">${label}</a>`).join("")}<a href="${REPO}">GitHub</a></nav>
+        <nav><strong>Legal</strong><a href="license.html">{{Licenses||Licencias}}</a><a href="privacy.html">{{Privacy||Privacidad}}</a><a href="terms.html">{{Terms||Términos}}</a><a href="accessibility.html">{{Accessibility||Accesibilidad}}</a></nav>
+      </div>
     </footer>`;
 
 function page(name, { title, description, scripts = [], body }) {
@@ -81,6 +81,7 @@ function page(name, { title, description, scripts = [], body }) {
     ${FONTS}
     <script>document.documentElement.classList.add("js")</script>
     <link rel="stylesheet" href="@/styles.css">
+    <link rel="stylesheet" href="@/design.css">
     <script src="@/script.js" defer></script>
 ${scripts.map((s) => `    <script type="module" src="@/${s}"></script>\n`).join("")}  </head>
   <body>

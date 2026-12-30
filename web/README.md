@@ -1,6 +1,6 @@
 # Website
 
-Source of [openbraillesystem.org](https://openbraillesystem.org/). It is static: no framework or trackers. The only outside request is Google Fonts.
+Source of [openbraillesystem.org](https://openbraillesystem.org/). It is static: no framework, trackers or outside requests. Figtree is served from site/assets.
 
 ```powershell
 node web/build.mjs
@@ -30,3 +30,4 @@ They are rendered from the real CAD and KiCad files with Blender's engine (`pip 
 4. `render/pack.py <renders> site/assets`.
 
 Render again after changing a case or a board.
+5. `render/collect.py <renders>` copies everything to `recursos/`.

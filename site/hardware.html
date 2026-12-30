@@ -13,11 +13,10 @@
     <meta property="og:description" content="Circuit boards, sizes, range and power of the wall tag and the receiver clip.">
     <meta property="og:image" content="https://openbraillesystem.org/assets/og.jpg">
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" href="assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
     <script>document.documentElement.classList.add("js")</script>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="design.css">
     <script src="script.js" defer></script>
     <script type="module" src="hardware.js"></script>
   </head>
@@ -27,12 +26,11 @@
       <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22.2" fill="#f2f1ed" stroke="#111"/><g fill="#111"><circle cx="13.7" cy="17.5" r="2"/><circle cx="20" cy="23.6" r="2"/><circle cx="13.7" cy="29.8" r="2"/><circle cx="32.3" cy="17.5" r="2"/><circle cx="32.3" cy="23.6" r="2"/></g></svg><span class="brand-name"><span>Open</span> <span>Braille</span> <span>Beacon</span></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
       <nav id="primary-nav" class="primary-nav" aria-label="Open Braille Beacon">
-        <a href="build.html">Build</a>
         <a href="parts.html">Parts</a>
-        <a href="hardware.html" aria-current="page">Hardware</a>
-        <a href="plan.html">Planner</a>
-        <a href="setup.html">Set up</a>
+        <a href="build.html">Assembly</a>
+        <a href="hardware.html" aria-current="page">Specs</a>
         <a class="nav-contribute" href="index.html#contribute">Contribute</a>
+        <a class="nav-extra" href="build.html#firmware">Firmware</a><a class="nav-extra" href="setup.html">Set up</a><a class="nav-extra" href="plan.html">Planner</a>
         <a href="es/hardware.html" class="nav-lang" lang="es" hreflang="es" aria-label="Español">ES</a>
       </nav>
     </header>
@@ -40,7 +38,6 @@
       <header class="page-head"><div class="inner">
         <div class="words" data-reveal>
           <h1>Boards and specs</h1>
-          <p class="lead">Two small two-layer boards. Every file is open, and the values below come from the design. What has not been measured says so.</p>
         </div>
           <img src="assets/boards.webp" width="1600" height="1200" alt="The tag board with two batteries and the receiver board, floating over black." data-reveal style="--i:1">
       </div></header>
@@ -54,7 +51,7 @@
           <figure><img src="assets/receiver-board-back.webp" width="1200" height="1500" alt="Back of the receiver board, with the XIAO nRF52840 soldered flat and its USB-C port at the edge."><figcaption>Back</figcaption></figure>
         </div></div>
         <div class="stack">
-          <h2 id="rx">Receiver clip</h2>
+          <h2 id="rx">Receiver clip 0.1</h2>
           <p>The XIAO brings Bluetooth, USB-C and the battery charger, so the board only adds a button, a switch and the motor driver.</p>
           <dl class="specs">
             <div><dt>Computer</dt><dd>Seeed XIAO nRF52840</dd></div>
@@ -76,7 +73,7 @@
           <figure><img src="assets/tag-board-back.webp" width="675" height="1500" alt="Back of the tag board, without parts."><figcaption>Back</figcaption></figure>
         </div></div>
         <div class="stack">
-          <h2 id="tag">Wall tag</h2>
+          <h2 id="tag">Wall tag 0.3</h2>
           <p>It sends a short signal and sleeps the rest of the time. When a receiver is guiding someone to it, it sends four per second.</p>
           <dl class="specs">
             <div><dt>Bluetooth module</dt><dd>Raytac MDBT42Q (nRF52832)</dd></div>
@@ -120,15 +117,12 @@
 
     </main>
     <footer class="site-footer">
-      <strong>Open Braille Beacon</strong>
-      <p>An aid for finding signs, not certified indoor navigation. It does not replace a cane, a guide dog, mobility training or your own judgment.</p>
-      <nav aria-label="Legal">
-        <a href="https://github.com/Lamdevelopper/Open-Braille_beacon">GitHub</a>
-        <a href="license.html">Licenses</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-        <a href="accessibility.html">Accessibility</a>
-      </nav>
+      <p>This prototype helps locate signs. It cannot detect obstacles or replace a cane, a guide dog or mobility training.</p>
+      <div class="foot-grid">
+        <nav><strong>Build</strong><a href="parts.html">Parts</a><a href="build.html">Assembly</a><a href="hardware.html">Specs</a></nav>
+        <nav><strong>Tools</strong><a href="build.html#firmware">Firmware</a><a href="setup.html">Set up</a><a href="plan.html">Planner</a><a href="https://github.com/Lamdevelopper/Open-Braille_beacon">GitHub</a></nav>
+        <nav><strong>Legal</strong><a href="license.html">Licenses</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="accessibility.html">Accessibility</a></nav>
+      </div>
     </footer>
   </body>
 </html>

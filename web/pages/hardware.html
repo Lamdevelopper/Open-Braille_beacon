@@ -1,13 +1,12 @@
 title: {{Boards and specs||Placas y especificaciones}} | Open Braille Beacon
-description: {{Circuit boards, sizes, range and power of the wall tag and the receiver clip.||Placas, medidas, alcance y energía del tag de pared y del clip receptor.}}
+description: {{Circuit boards, sizes, range and power of the wall tag and the receiver clip.||Placas, medidas, alcance y energía de la baliza de pared y del clip receptor.}}
 scripts: hardware.js
 ---
       <header class="page-head"><div class="inner">
         <div class="words" data-reveal>
           <h1>{{Boards and specs||Placas y especificaciones}}</h1>
-          <p class="lead">{{Two small two-layer boards. Every file is open, and the values below come from the design. What has not been measured says so.||Dos placas pequeñas de dos capas. Todos los archivos son abiertos y los valores vienen del diseño. Lo que no se ha medido está indicado.}}</p>
         </div>
-          <img src="@/assets/boards.webp" width="1600" height="1200" alt="{{The tag board with two batteries and the receiver board, floating over black.||La placa del tag con dos pilas y la placa del receptor, flotando sobre negro.}}" data-reveal style="--i:1">
+          <img src="@/assets/boards.webp" width="1600" height="1200" alt="{{The tag board with two batteries and the receiver board, floating over black.||La placa de la baliza con dos pilas y la placa del receptor, flotando sobre negro.}}" data-reveal style="--i:1">
       </div></header>
 
       <div class="section"><div class="inner">
@@ -19,7 +18,7 @@ scripts: hardware.js
           <figure><img src="@/assets/receiver-board-back.webp" width="1200" height="1500" alt="{{Back of the receiver board, with the XIAO nRF52840 soldered flat and its USB-C port at the edge.||Parte de atrás de la placa del receptor, con la XIAO nRF52840 soldada plana y su puerto USB-C en el borde.}}"><figcaption>{{Back||Atrás}}</figcaption></figure>
         </div></div>
         <div class="stack">
-          <h2 id="rx">{{Receiver clip||Clip receptor}}</h2>
+          <h2 id="rx">{{Receiver clip 0.1||Clip receptor 0.1}}</h2>
           <p>{{The XIAO brings Bluetooth, USB-C and the battery charger, so the board only adds a button, a switch and the motor driver.||La XIAO trae el Bluetooth, el USB-C y el cargador, así que la placa solo añade un botón, un interruptor y el control del motor.}}</p>
           <dl class="specs">
             <div><dt>{{Computer||Computadora}}</dt><dd>Seeed XIAO nRF52840</dd></div>
@@ -37,11 +36,11 @@ scripts: hardware.js
         <div class="device-views">
           <div class="turner" data-turner="@/assets/spin/tag/turn-"><canvas width="960" height="720" role="img" aria-label="{{The wall tag in 3D. Drag to turn it.||El tag de pared en 3D. Arrastra para girarlo.}}"></canvas><input type="range" min="0" max="35" step="1" value="0" aria-label="{{Turn||Girar}}"></div>
           <div class="boards">
-          <figure><img src="@/assets/tag-board-front.webp" width="675" height="1500" alt="{{Front of the tag board: Bluetooth module at the top and a holder for two AAA batteries below.||Frente de la placa del tag: módulo Bluetooth arriba y portapilas para dos AAA abajo.}}"><figcaption>{{Front||Frente}}</figcaption></figure>
-          <figure><img src="@/assets/tag-board-back.webp" width="675" height="1500" alt="{{Back of the tag board, without parts.||Parte de atrás de la placa del tag, sin componentes.}}"><figcaption>{{Back||Atrás}}</figcaption></figure>
+          <figure><img src="@/assets/tag-board-front.webp" width="675" height="1500" alt="{{Front of the tag board: Bluetooth module at the top and a holder for two AAA batteries below.||Frente de la placa de la baliza: módulo Bluetooth arriba y portapilas para dos AAA abajo.}}"><figcaption>{{Front||Frente}}</figcaption></figure>
+          <figure><img src="@/assets/tag-board-back.webp" width="675" height="1500" alt="{{Back of the tag board, without parts.||Parte de atrás de la placa de la baliza, sin componentes.}}"><figcaption>{{Back||Atrás}}</figcaption></figure>
         </div></div>
         <div class="stack">
-          <h2 id="tag">{{Wall tag||Tag de pared}}</h2>
+          <h2 id="tag">{{Wall tag 0.3||Baliza de pared 0.3}}</h2>
           <p>{{It sends a short signal and sleeps the rest of the time. When a receiver is guiding someone to it, it sends four per second.||Envía una señal corta y duerme el resto del tiempo. Cuando un receptor guía a alguien hacia él, envía cuatro por segundo.}}</p>
           <dl class="specs">
             <div><dt>{{Bluetooth module||Módulo Bluetooth}}</dt><dd>Raytac MDBT42Q (nRF52832)</dd></div>
@@ -79,6 +78,6 @@ scripts: hardware.js
           <li><a href="%REPO%/tree/main/cad/exports/stl">{{Cases to print (STL)||Cajas para imprimir (STL)}}</a></li>
           <li><a href="%REPO%/tree/main/cad/exports/step">{{Cases to edit (STEP)||Cajas para editar (STEP)}}</a>, <a href="%REPO%/tree/main/cad/cadquery">{{or as code (CadQuery)||o como código (CadQuery)}}</a></li>
           <li><a href="%REPO%/tree/main/firmware">{{Firmware source||Código del firmware}}</a></li>
-          <li><a href="%REPO%/blob/main/protocol/protocol-v0.1.md">{{What the tag sends over Bluetooth||Qué envía el tag por Bluetooth}}</a></li>
+          <li><a href="%REPO%/blob/main/protocol/protocol-v0.1.md">{{What the tag sends over Bluetooth||Qué envía la baliza por Bluetooth}}</a></li>
         </ul>
       </div></section>

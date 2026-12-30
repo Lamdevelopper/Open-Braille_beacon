@@ -4,20 +4,19 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Placas y especificaciones | Open Braille Beacon</title>
-    <meta name="description" content="Placas, medidas, alcance y energía del tag de pared y del clip receptor.">
+    <meta name="description" content="Placas, medidas, alcance y energía de la baliza de pared y del clip receptor.">
     <meta name="theme-color" content="#111111">
     <link rel="canonical" href="https://openbraillesystem.org/es/hardware.html">
     <link rel="alternate" hreflang="en" href="https://openbraillesystem.org/hardware.html">
     <link rel="alternate" hreflang="es" href="https://openbraillesystem.org/es/hardware.html">
     <meta property="og:title" content="Placas y especificaciones | Open Braille Beacon">
-    <meta property="og:description" content="Placas, medidas, alcance y energía del tag de pared y del clip receptor.">
+    <meta property="og:description" content="Placas, medidas, alcance y energía de la baliza de pared y del clip receptor.">
     <meta property="og:image" content="https://openbraillesystem.org/assets/og.jpg">
     <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" href="../assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
     <script>document.documentElement.classList.add("js")</script>
     <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../design.css">
     <script src="../script.js" defer></script>
     <script type="module" src="../hardware.js"></script>
   </head>
@@ -27,12 +26,11 @@
       <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22.2" fill="#f2f1ed" stroke="#111"/><g fill="#111"><circle cx="13.7" cy="17.5" r="2"/><circle cx="20" cy="23.6" r="2"/><circle cx="13.7" cy="29.8" r="2"/><circle cx="32.3" cy="17.5" r="2"/><circle cx="32.3" cy="23.6" r="2"/></g></svg><span class="brand-name"><span>Open</span> <span>Braille</span> <span>Beacon</span></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menú</button>
       <nav id="primary-nav" class="primary-nav" aria-label="Open Braille Beacon">
-        <a href="build.html">Construir</a>
         <a href="parts.html">Piezas</a>
-        <a href="hardware.html" aria-current="page">Hardware</a>
-        <a href="plan.html">Planificador</a>
-        <a href="../setup.html?lang=es">Configurar</a>
-        <a class="nav-contribute" href="index.html#contribute">Participar</a>
+        <a href="build.html">Ensamble</a>
+        <a href="hardware.html" aria-current="page">Especificaciones</a>
+        <a class="nav-contribute" href="index.html#contribute">Colaborar</a>
+        <a class="nav-extra" href="build.html#firmware">Firmware</a><a class="nav-extra" href="../setup.html?lang=es">Configurar</a><a class="nav-extra" href="plan.html">Planificador</a>
         <a href="../hardware.html" class="nav-lang" lang="en" hreflang="en" aria-label="English">EN</a>
       </nav>
     </header>
@@ -40,9 +38,8 @@
       <header class="page-head"><div class="inner">
         <div class="words" data-reveal>
           <h1>Placas y especificaciones</h1>
-          <p class="lead">Dos placas pequeñas de dos capas. Todos los archivos son abiertos y los valores vienen del diseño. Lo que no se ha medido está indicado.</p>
         </div>
-          <img src="../assets/boards.webp" width="1600" height="1200" alt="La placa del tag con dos pilas y la placa del receptor, flotando sobre negro." data-reveal style="--i:1">
+          <img src="../assets/boards.webp" width="1600" height="1200" alt="La placa de la baliza con dos pilas y la placa del receptor, flotando sobre negro." data-reveal style="--i:1">
       </div></header>
 
       <div class="section"><div class="inner">
@@ -54,7 +51,7 @@
           <figure><img src="../assets/receiver-board-back.webp" width="1200" height="1500" alt="Parte de atrás de la placa del receptor, con la XIAO nRF52840 soldada plana y su puerto USB-C en el borde."><figcaption>Atrás</figcaption></figure>
         </div></div>
         <div class="stack">
-          <h2 id="rx">Clip receptor</h2>
+          <h2 id="rx">Clip receptor 0.1</h2>
           <p>La XIAO trae el Bluetooth, el USB-C y el cargador, así que la placa solo añade un botón, un interruptor y el control del motor.</p>
           <dl class="specs">
             <div><dt>Computadora</dt><dd>Seeed XIAO nRF52840</dd></div>
@@ -72,11 +69,11 @@
         <div class="device-views">
           <div class="turner" data-turner="../assets/spin/tag/turn-"><canvas width="960" height="720" role="img" aria-label="El tag de pared en 3D. Arrastra para girarlo."></canvas><input type="range" min="0" max="35" step="1" value="0" aria-label="Girar"></div>
           <div class="boards">
-          <figure><img src="../assets/tag-board-front.webp" width="675" height="1500" alt="Frente de la placa del tag: módulo Bluetooth arriba y portapilas para dos AAA abajo."><figcaption>Frente</figcaption></figure>
-          <figure><img src="../assets/tag-board-back.webp" width="675" height="1500" alt="Parte de atrás de la placa del tag, sin componentes."><figcaption>Atrás</figcaption></figure>
+          <figure><img src="../assets/tag-board-front.webp" width="675" height="1500" alt="Frente de la placa de la baliza: módulo Bluetooth arriba y portapilas para dos AAA abajo."><figcaption>Frente</figcaption></figure>
+          <figure><img src="../assets/tag-board-back.webp" width="675" height="1500" alt="Parte de atrás de la placa de la baliza, sin componentes."><figcaption>Atrás</figcaption></figure>
         </div></div>
         <div class="stack">
-          <h2 id="tag">Tag de pared</h2>
+          <h2 id="tag">Baliza de pared 0.3</h2>
           <p>Envía una señal corta y duerme el resto del tiempo. Cuando un receptor guía a alguien hacia él, envía cuatro por segundo.</p>
           <dl class="specs">
             <div><dt>Módulo Bluetooth</dt><dd>Raytac MDBT42Q (nRF52832)</dd></div>
@@ -114,21 +111,18 @@
           <li><a href="https://github.com/Lamdevelopper/Open-Braille_beacon/tree/main/cad/exports/stl">Cajas para imprimir (STL)</a></li>
           <li><a href="https://github.com/Lamdevelopper/Open-Braille_beacon/tree/main/cad/exports/step">Cajas para editar (STEP)</a>, <a href="https://github.com/Lamdevelopper/Open-Braille_beacon/tree/main/cad/cadquery">o como código (CadQuery)</a></li>
           <li><a href="https://github.com/Lamdevelopper/Open-Braille_beacon/tree/main/firmware">Código del firmware</a></li>
-          <li><a href="https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/protocol/protocol-v0.1.md">Qué envía el tag por Bluetooth</a></li>
+          <li><a href="https://github.com/Lamdevelopper/Open-Braille_beacon/blob/main/protocol/protocol-v0.1.md">Qué envía la baliza por Bluetooth</a></li>
         </ul>
       </div></section>
 
     </main>
     <footer class="site-footer">
-      <strong>Open Braille Beacon</strong>
-      <p>Una ayuda para encontrar letreros, no navegación interior certificada. No sustituye el bastón, el perro guía, el entrenamiento en movilidad ni tu propio criterio.</p>
-      <nav aria-label="Legal">
-        <a href="https://github.com/Lamdevelopper/Open-Braille_beacon">GitHub</a>
-        <a href="license.html">Licencias</a>
-        <a href="privacy.html">Privacidad</a>
-        <a href="terms.html">Términos</a>
-        <a href="accessibility.html">Accesibilidad</a>
-      </nav>
+      <p>Este prototipo ayuda a localizar letreros. No detecta obstáculos ni sustituye el bastón, el perro guía o el entrenamiento en movilidad.</p>
+      <div class="foot-grid">
+        <nav><strong>Fabricar</strong><a href="parts.html">Piezas</a><a href="build.html">Ensamble</a><a href="hardware.html">Especificaciones</a></nav>
+        <nav><strong>Herramientas</strong><a href="build.html#firmware">Firmware</a><a href="../setup.html?lang=es">Configurar</a><a href="plan.html">Planificador</a><a href="https://github.com/Lamdevelopper/Open-Braille_beacon">GitHub</a></nav>
+        <nav><strong>Legal</strong><a href="license.html">Licencias</a><a href="privacy.html">Privacidad</a><a href="terms.html">Términos</a><a href="accessibility.html">Accesibilidad</a></nav>
+      </div>
     </footer>
   </body>
 </html>

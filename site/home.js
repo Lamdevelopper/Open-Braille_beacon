@@ -1,4 +1,4 @@
-// Home page: vibration demo, 3D scene and image comparison.
+// Home page: vibration demo.
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 // --- Vibrations. Timing copied from firmware/receiver/src/haptics.c ---
@@ -27,7 +27,7 @@ function pulse(ms) {
 }
 
 // Each pulse of the walk leaves a bar that runs to the left, like a paper recorder
-function mark() {
+function recordPulse() {
   if (calm.matches) return;
   const bar = document.createElement("i");
   track.append(bar);
@@ -54,7 +54,7 @@ async function play(pattern, id, dots = [], record = false) {
     const dot = dots[i++];
     dot?.classList.add("on");
     pulse(ms);
-    if (record) mark();
+    if (record) recordPulse();
     await wait(ms);
     dot?.classList.remove("on");
     await wait(GAP);
@@ -105,111 +105,3 @@ playButton.addEventListener("click", () => (playButton.textContent === startLabe
 walk.addEventListener("input", showZone);
 document.addEventListener("visibilitychange", () => document.hidden && stop());
 
-// --- Signal rings on the first photo: three waves, once ---
-for (const spot of document.querySelectorAll("[data-rings]")) {
-  spot.closest("[data-wipe]").addEventListener("arrive", async () => {
-    await wait(1000);
-    for (let i = 0; i < 3; i++) {
-      wave(spot, 700);
-      await wait(700);
-    }
-  }, { once: true });
-}
-
-// --- Scene: the scroll position is the timeline ---
-{
-  const scene = document.querySelector("[data-scene]");
-  const canvas = scene.querySelector("canvas");
-  const context = canvas.getContext("2d");
-  const FRAMES = 40;
-  const sets = {};
-  let device = scene.querySelector('[name="device"]:checked').value;
-  let shown = 0; // progress on screen, follows the scroll
-  let running = false;
-
-  const progress = () => {
-    if (calm.matches) return 1;
-    const box = scene.getBoundingClientRect();
-    return Math.min(Math.max(-box.top / (box.height - innerHeight), 0), 1);
-  };
-
-  function load(name) {
-    sets[name] ??= Array.from({ length: FRAMES }, (_, i) => {
-      const image = new Image();
-      image.onload = wake;
-      image.src = `${scene.dataset.base}${name}/scroll-${String(i).padStart(2, "0")}.webp`;
-      return image;
-    });
-  }
-
-  function draw() {
-    const set = sets[device];
-    if (!set) return;
-    // While frames load, the nearest one that is ready stands in
-    const wanted = Math.round(shown * (FRAMES - 1));
-    let image;
-    for (let step = 0; step < FRAMES && !image; step++) image = [set[wanted - step], set[wanted + step]].find((i) => i?.complete && i.naturalWidth);
-    if (!image) return;
-    context.clearRect(0, 0, canvas.width, canvas.height);
-    context.drawImage(image, 0, 0, canvas.width, canvas.height);
-  }
-
-  function label() {
-    const items = [...scene.querySelectorAll(`[data-parts="${device}"] li`)];
-    const last = items.findLastIndex((item) => shown >= Number(item.dataset.at) - 0.02);
-    items.forEach((item, i) => item.classList.toggle("is-on", i === last));
-  }
-
-  function frame() {
-    const goal = progress();
-    shown = calm.matches || Math.abs(goal - shown) < 0.002 ? goal : shown + (goal - shown) * 0.2;
-    draw();
-    label();
-    running = shown !== goal;
-    if (running) requestAnimationFrame(frame);
-  }
-  function wake() {
-    if (running) return;
-    running = true;
-    requestAnimationFrame(frame);
-  }
-
-  const pick = (name) => {
-    device = name;
-    load(name);
-    for (const list of scene.querySelectorAll("[data-parts]")) list.hidden = list.dataset.parts !== name;
-    wake();
-  };
-  for (const input of scene.querySelectorAll('[name="device"]')) input.addEventListener("change", () => pick(input.value));
-
-  addEventListener("scroll", wake, { passive: true });
-  addEventListener("resize", wake);
-  // About 1 MB of frames: wait until the scene is near
-  new IntersectionObserver((entries, observer) => {
-    if (!entries.some((entry) => entry.isIntersecting)) return;
-    observer.disconnect();
-    pick(device);
-  }, { rootMargin: "1200px" }).observe(scene);
-}
-
-// --- Concept against current design ---
-{
-  const box = document.querySelector("[data-compare]");
-  const input = box.querySelector("input");
-  const cut = (value) => box.style.setProperty("--cut", `${value}%`);
-  let touched = false;
-  input.addEventListener("input", () => { touched = true; cut(input.value); });
-  // The first time, the bar moves by itself to show that it can be dragged
-  box.parentElement.addEventListener("arrive", () => {
-    if (calm.matches) return;
-    const from = performance.now() + 900;
-    const nudge = (now) => {
-      if (touched) return;
-      const t = Math.min(Math.max((now - from) / 1800, 0), 1);
-      cut(50 - 22 * Math.sin(t * Math.PI * 2) * (1 - t * 0.3));
-      if (t < 1) requestAnimationFrame(nudge);
-      else cut(50);
-    };
-    requestAnimationFrame(nudge);
-  }, { once: true });
-}

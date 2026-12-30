@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "device": "tag",
+  "revision": "0.3",
+  "designStatus": "design-only",
+  "designStatusText": {
+    "es": "Diseño verificado; montaje y pruebas físicas pendientes.",
+    "en": "Design checked; assembly and physical tests pending."
+  },
+  "tool": "KiCad 10.0.3",
+  "sources": {
+    "project": "hardware/tag/obb-tag.kicad_pro",
+    "board": "hardware/tag/obb-tag.kicad_pcb",
+    "schematic": "hardware/tag/obb-tag.kicad_sch",
+    "sha256": {
+      "project": "7fc2e83bea4ff514e0efd5e8bf2d002a9355ee73183b17bfc00fea653605c2d3",
+      "board": "ce2aabf6ea504e0694052084d9dbc1be570a4820a0315d12678c97b6a7ce459b",
+      "schematic": "db95c9932f23b96740b684fe9aac3ecd1c5d148e941dcabd7ad1ff2d4da335b6"
+    }
+  },
+  "packages": {
+    "full": {
+      "id": "full",
+      "name": {
+        "es": "Placa completamente soldada",
+        "en": "Fully populated board"
+      },
+      "zip": "full.zip",
+      "sha256": "86d5b05db1f9bba7d8c15f6ade28369f7a07d06ef2adf38c449187980461e7b3",
+      "bytes": 71385,
+      "bomRefs": [
+        "BT1",
+        "C1",
+        "C2",
+        "C3",
+        "D1",
+        "L1",
+        "L2",
+        "Q1",
+        "R1",
+        "R2",
+        "SW1",
+        "U1"
+      ],
+      "placedRefs": [
+        "BT1",
+        "C1",
+        "C2",
+        "C3",
+        "D1",
+        "L1",
+        "L2",
+        "Q1",
+        "R1",
+        "R2",
+        "SW1",
+        "U1"
+      ],
+      "remainingRefs": [],
+      "smdCount": 10,
+      "throughHoleCount": 2
+    },
+    "smt": {
+      "id": "smt",
+      "name": {
+        "es": "Montaje de superficie",
+        "en": "Surface-mount assembly"
+      },
+      "zip": "smt.zip",
+      "sha256": "d55bf87ef52857a21cd5ac07c5538200afc80a1f4bdaf1cb252aeb3552721768",
+      "bytes": 71260,
+      "bomRefs": [
+        "C1",
+        "C2",
+        "C3",
+        "D1",
+        "L1",
+        "L2",
+        "Q1",
+        "R1",
+        "R2",
+        "U1"
+      ],
+      "placedRefs": [
+        "C1",
+        "C2",
+        "C3",
+        "D1",
+        "L1",
+        "L2",
+        "Q1",
+        "R1",
+        "R2",
+        "U1"
+      ],
+      "remainingRefs": [
+        "BT1",
+        "SW1"
+      ],
+      "smdCount": 10,
+      "throughHoleCount": 2
+    },
+    "manual": {
+      "id": "manual",
+      "name": {
+        "es": "Placa desnuda",
+        "en": "Bare board"
+      },
+      "zip": "manual.zip",
+      "sha256": "99e5f95aeba4a2cf9d29d7e222ab85440884835fc815e841384ca31261197b69",
+      "bytes": 71133,
+      "bomRefs": [
+        "BT1",
+        "C1",
+        "C2",
+        "C3",
+        "D1",
+        "L1",
+        "L2",
+        "Q1",
+        "R1",
+        "R2",
+        "SW1",
+        "U1"
+      ],
+      "placedRefs": [],
+      "remainingRefs": [
+        "BT1",
+        "C1",
+        "C2",
+        "C3",
+        "D1",
+        "L1",
+        "L2",
+        "Q1",
+        "R1",
+        "R2",
+        "SW1",
+        "U1"
+      ],
+      "smdCount": 10,
+      "throughHoleCount": 2
+    }
+  },
+  "quotePending": true,
+  "throughHoleRefs": [
+    "BT1",
+    "SW1"
+  ],
+  "printTemplate": {
+    "file": "tag-1to1.pdf",
+    "url": "/fabrication/tag-1to1.pdf",
+    "bytes": 27225,
+    "sha256": "3fa981e9ff1ef2c85915dbd0c530a4a434af3795a0a577167ea9a70ecddc627a",
+    "scale": "1:1",
+    "paper": "A4",
+    "orientation": "landscape",
+    "outlineMm": {
+      "width": 30,
+      "height": 82
+    },
+    "layers": [
+      "Edge.Cuts",
+      "F.Fab",
+      "F.Silkscreen"
+    ],
+    "showsThroughHoles": true,
+    "holesMm": {
+      "bt1": [
+        3.45,
+        3.45,
+        1.02,
+        1.02
+      ]
+    },
+    "settings": {
+      "printerScale": "100% / Actual size",
+      "fitToPage": false,
+      "autoRotate": false,
+      "color": "black and white"
+    },
+    "instructions": {
+      "es": [
+        "Descarga tag-1to1.pdf y elige papel A4 horizontal.",
+        "Abre Imprimir y selecciona Tamaño real o 100 %. Desactiva Ajustar a la página, Reducir para caber y la rotación automática.",
+        "Mide el contorno impreso: debe medir 30 mm de ancho por 82 mm de alto. Si no coincide, corrige la escala y vuelve a imprimir antes de usarlo.",
+        "Coloca la PCB o el portapilas Keystone 2468 real sobre la impresión y compara el contorno y los cuatro orificios de BT1: dos de 3,45 mm y dos de 1,02 mm. Las impresoras pueden desplazar o escalar el papel; esta hoja sirve para comprobar el diseño antes de fabricar."
+      ],
+      "en": [
+        "Download tag-1to1.pdf and select A4 landscape paper.",
+        "Open Print and choose Actual size or 100%. Turn off Fit to page, Shrink to fit and automatic rotation.",
+        "Measure the printed outline: it must be 30 mm wide by 82 mm high. If it does not match, correct the scale and print again before using it.",
+        "Place the real PCB or Keystone 2468 holder over the print and compare the outline and BT1's four holes: two 3.45 mm and two 1.02 mm. Printers can shift or scale paper; use this sheet to check the design before fabrication."
+      ]
+    }
+  },
+  "notes": {
+    "es": "Los paquetes preparan la cotización. La aceptación de piezas y montaje depende del proveedor. No se ha montado una unidad física.",
+    "en": "Packages prepare a quote. Supplier acceptance of parts and assembly is still required. No physical unit has been assembled."
+  }
+}

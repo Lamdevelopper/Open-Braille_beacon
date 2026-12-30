@@ -109,7 +109,7 @@ def scroll(device):
     root = stand(device, parts)
     night()
     cam = camera((0, -40, 9), (0, 0, 0), 85)
-    near, wide = {"receiver": (26, 43), "tag": (33, 40)}[device]
+    near, wide = {"receiver": (31, 44), "tag": (37, 47)}[device]
     for i in frames(SCROLL):
         t = i / (SCROLL - 1)
         amount = ease(max(0, (t - 0.12) / 0.88))

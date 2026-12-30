@@ -136,8 +136,8 @@
       {
         "body": [
           [
-            "<ul><li>There are no analytics, ads or application cookies.</li><li>There are no accounts and no forms that send data.</li><li>The parts list remembers what you ticked, and the planner your numbers, in this browser only. Clear the site data to remove them.</li><li>The set-up page uses Bluetooth only when you press Connect and choose a tag. What it reads stays in your browser.</li></ul>",
-            "<ul><li>No hay analítica, publicidad ni cookies de aplicación.</li><li>No hay cuentas ni formularios que envíen datos.</li><li>La lista de piezas recuerda lo que marcaste, y el planificador tus números, solo en este navegador. Borra los datos del sitio para eliminarlos.</li><li>La página de configuración usa Bluetooth solo cuando pulsas Conectar y eliges un tag. Lo que lee se queda en tu navegador.</li></ul>"
+            "<ul><li>There are no analytics, ads or application cookies.</li><li>There are no accounts and no forms that send data.</li><li>Your quotes, assembly progress, checklist and building estimates are saved only in this browser. Clear the site data to remove them.</li><li>The set-up page uses Bluetooth only when you press Connect and choose a tag. What it reads stays in your browser.</li></ul>",
+            "<ul><li>No hay analítica, publicidad ni cookies de aplicación.</li><li>No hay cuentas ni formularios que envíen datos.</li><li>Tus cotizaciones, el avance del ensamble, la lista de compra y los cálculos del planificador se guardan solo en este navegador. Borra los datos del sitio para eliminarlos.</li><li>La página de configuración usa Bluetooth solo cuando pulsas Conectar y eliges una baliza. Lo que lee se queda en tu navegador.</li></ul>"
           ]
         ],
         "h2": [
@@ -148,8 +148,8 @@
       {
         "body": [
           [
-            "<p>This site loads its fonts from <strong>Google Fonts</strong>. Google can see your IP address when it serves them. See <a href=\"https://policies.google.com/privacy\">Google's privacy policy</a>.</p>",
-            "<p>Este sitio carga sus fuentes de <strong>Google Fonts</strong>. Google puede ver tu dirección IP al servirlas. Consulta la <a href=\"https://policies.google.com/privacy\">política de privacidad de Google</a>.</p>"
+            "<p>The Figtree font is served from this site. Opening a report takes you to GitHub, where you can review and publish it. Do not include private information.</p>",
+            "<p>La fuente Figtree se carga desde este sitio. Cuando abres un reporte, puedes revisarlo y publicarlo en GitHub. Evita incluir datos privados.</p>"
           ],
           [
             "<p>Links to <strong>GitHub</strong> (github.com) redirect you to a third-party site. GitHub has its own privacy policy: <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement\">GitHub Privacy Statement</a>.</p>",

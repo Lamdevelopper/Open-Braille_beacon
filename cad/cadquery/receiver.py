@@ -9,6 +9,8 @@ Run: python receiver.py
 Origin: center of the back face. +Y is up, +Z points to the front button.
 """
 
+import math
+
 import cadquery as cq
 
 import dimensions as d
@@ -16,8 +18,14 @@ from dimensions import cone, cylinder
 
 FIT = d.FIT
 WALL = 2.0
-OUT_X, OUT_Y, OUT_R = 30.0, 64.0, 7.0
-IN_X, IN_Y, IN_R = OUT_X - 2 * WALL, OUT_Y - 2 * WALL, OUT_R - WALL
+OUT_X, OUT_Y, OUT_R = 30.0, 64.0, 8.5
+IN_X, IN_Y, IN_R = OUT_X - 2 * WALL, OUT_Y - 2 * WALL, 5.0  # the board sets this corner
+
+# Soft edges that print on the bed without supports. A plain fillet starts flat
+# and droops. Here a small arc turns 40 degrees within the first layer, and a
+# large arc takes over from there, so nothing leans out more than 50 degrees.
+SOFT_ANGLE, SOFT_SMALL = math.radians(40), 0.9
+FRONT_SOFT, BACK_SOFT = 7.0, 4.0  # large arc
 
 # --- Electronics ------------------------------------------------------------
 PCB_STEP = d.ROOT / "hardware" / "receiver" / "obb-receiver.step"
@@ -49,6 +57,8 @@ FRONT_Z = FRONT_IN + WALL
 BUTTON = (0.0, -15.8)
 BUTTON_D, BUTTON_HOLE, BUTTON_FLANGE, BUTTON_RISE = 18.0, 18.7, 20.2, 1.0
 DOT_PITCH = 2.5  # standard braille cell
+DOT_H, DOT_D = 0.6, 1.6
+DOT_R = (DOT_H ** 2 + DOT_D ** 2 / 4) / (2 * DOT_H)  # sphere of the dome
 
 SCREWS = [(-10.1, -27.2), (10.1, -27.2)]  # M2x16 countersunk, through clip and board
 CLIP_X, CLIP_T, ARM_T, BELT_GAP = 26.0, 3.0, 2.8, 5.0
@@ -59,6 +69,33 @@ def body(x, y, r, z0, z1):
     return cq.Workplane("XY", origin=(0, 0, z0)).rect(x, y).extrude(z1 - z0).edges("|Z").fillet(r)
 
 
+def soft_curve(big):
+    """Points (inset, depth) of the soft edge, from the face on the bed to the wall."""
+    sin, cos = math.sin(SOFT_ANGLE), math.cos(SOFT_ANGLE)
+
+    def point(inset, depth, radius, angle):
+        return inset - radius * math.sin(angle), depth - radius * math.cos(angle)
+
+    small = big - (big - SOFT_SMALL) * sin, SOFT_SMALL
+    large = big, SOFT_SMALL * (1 - cos) + big * cos
+    return [point(*small, SOFT_SMALL, a) for a in (0, SOFT_ANGLE / 2)] + [
+        point(*large, big, a) for a in (SOFT_ANGLE, (SOFT_ANGLE + math.pi / 2) / 2, math.pi / 2)]
+
+
+def soft_cutter(plane, big, place):
+    """Face between the soft edge and the sharp corner it replaces; place maps (inset, depth) to the plane."""
+    p = [place(*q) for q in soft_curve(big)]
+    return (plane.moveTo(*p[0]).threePointArc(p[1], p[2]).threePointArc(p[3], p[4])
+            .lineTo(*place(-1, soft_curve(big)[4][1])).lineTo(*place(-1, -1)).lineTo(*place(soft_curve(big)[0][0], -1)).close())
+
+
+def soften(part, x, y, r, z, big, direction):
+    """Round the edge around a face at height z; direction is +1 for a top face."""
+    profile = soft_cutter(cq.Workplane("YZ"), big, lambda inset, depth: (y / 2 - inset, z - direction * depth))
+    path = cq.Workplane("XY", origin=(0, 0, z)).rect(x, y).extrude(1).edges("|Z").fillet(r).faces("<Z").wires()
+    return part.cut(profile.sweep(path))
+
+
 def block(x0, x1, y0, y1, z0, z1):
     return cq.Workplane("XY").box(x1 - x0, y1 - y0, z1 - z0, centered=False).translate((x0, y0, z0))
 
@@ -66,6 +103,28 @@ def block(x0, x1, y0, y1, z0, z1):
 def prism(points, width):
     """Extrude a YZ profile symmetrically along X."""
     return cq.Workplane("YZ", origin=(-width / 2, 0, 0)).polyline(points).close().extrude(width)
+
+
+def smooth_prism(corners, width):
+    """Like prism, but each corner is (y, z, radius)."""
+    points = []
+    for i, (y, z, r) in enumerate(corners):
+        here = cq.Vector(y, z)
+        before, after = ((cq.Vector(*corners[j][:2]) - here).normalized() for j in (i - 1, (i + 1) % len(corners)))
+        half = before.getAngle(after) / 2
+        middle = (before + after).normalized()
+        points.append((here + before * (r / math.tan(half)), here + middle * (r / math.sin(half) - r), here + after * (r / math.tan(half)), r))
+    sketch = cq.Workplane("YZ", origin=(-width / 2, 0, 0)).moveTo(*points[0][2].toTuple()[:2])
+    for start, middle, end, r in points[1:] + points[:1]:
+        sketch = sketch.lineTo(*start.toTuple()[:2])
+        if r:
+            sketch = sketch.threePointArc(middle.toTuple()[:2], end.toTuple()[:2])
+    return sketch.close().extrude(width)
+
+
+def slot(x, y, z, length, height):
+    """Pill shape on the right wall."""
+    return cq.Workplane("YZ", origin=(x, y, z)).slot2D(length, height)
 
 
 def ridge(y, z, depth, length, direction=1):
@@ -90,13 +149,36 @@ def switch_cut():
     tab = block(IN_X / 2 - 1, IN_X / 2 + 1.15, y0, y1, SPLIT_Z - 0.1, PCB_TOP + 1.9)
     lever = block(IN_X / 2, OUT_X, SWITCH_CY - 2.6, SWITCH_CY + 2.6, SPLIT_Z - 0.1, PCB_TOP + 1.9)  # open below: the front slides over it
     z = PCB_TOP + 0.8
-    pocket = cq.Workplane("YZ", origin=(OUT_X / 2 - 0.8, SWITCH_CY, z)).rect(10, 5.5).workplane(offset=0.9).rect(12, 7.5).loft()
+    pocket = slot(OUT_X / 2 - 0.8, SWITCH_CY, z, 10.5, 5).extrude(2).union(slot(OUT_X / 2 - 0.4, SWITCH_CY, z, 10.5, 5).extrude(1, taper=-45))
     return tab.union(lever).union(pocket)
 
 
+def power_mark():
+    """Power symbol sunk into the wall above the switch."""
+    x, y, z = OUT_X / 2 - 0.5, SWITCH_CY + 9.5, PCB_TOP + 0.8
+    ring = cq.Workplane("YZ", origin=(x, y, z)).circle(1.9).circle(1.2).extrude(1)
+    return ring.cut(block(0, 40, y, y + 3, z - 0.9, z + 0.9)).union(block(x, x + 1, y + 0.2, y + 2.4, z - 0.35, z + 0.35))
+
+
+# The inner edges are chamfered so the wall stays thick behind the soft edges
+def back_shell(z1=SPLIT_Z):
+    return soften(body(OUT_X, OUT_Y, OUT_R, 0, z1), OUT_X, OUT_Y, OUT_R, 0, BACK_SOFT, -1)
+
+
+def back_cavity(z1=SPLIT_Z + 1):
+    return body(IN_X, IN_Y, IN_R, WALL, z1).faces("<Z").edges().chamfer(1.2)
+
+
+def front_shell(z0=SPLIT_Z):
+    return soften(body(OUT_X, OUT_Y, OUT_R, z0, FRONT_Z), OUT_X, OUT_Y, OUT_R, FRONT_Z, FRONT_SOFT, 1)
+
+
+def front_cavity(z0=SPLIT_Z - 1):
+    return body(IN_X, IN_Y, IN_R, z0, FRONT_IN).faces(">Z").edges().chamfer(2.5)
+
+
 def build_back():
-    part = body(OUT_X, OUT_Y, OUT_R, 0, SPLIT_Z).faces("<Z").edges().chamfer(1.0)
-    part = part.cut(body(IN_X, IN_Y, IN_R, WALL, SPLIT_Z + 1))
+    part = back_shell().cut(back_cavity())
 
     # Inner ring: a shelf under the board, and above it a rim that locates the
     # front, with the hook on the top edge
@@ -123,8 +205,7 @@ def build_back():
 
 
 def build_front():
-    part = body(OUT_X, OUT_Y, OUT_R, SPLIT_Z, FRONT_Z).faces(">Z").edges().chamfer(WALL)
-    cavity = body(IN_X, IN_Y, IN_R, SPLIT_Z - 1, FRONT_IN)
+    part, cavity = front_shell(), front_cavity()
     part = part.cut(cavity)
     inside = part.union(cavity)
     top = FRONT_IN + 0.2
@@ -140,12 +221,12 @@ def build_front():
 
     for sx, sy in SCREWS:
         part = part.cut(cylinder(cq, sx, sy, SPLIT_Z - 1, FRONT_IN - 0.4, d.PILOT))
-    part = part.cut(cylinder(cq, *BUTTON, 0, 40, BUTTON_HOLE))
+    part = part.cut(cylinder(cq, *BUTTON, 0, 40, BUTTON_HOLE)).cut(cone(cq, *BUTTON, FRONT_Z - 0.5, FRONT_Z + 0.01, BUTTON_HOLE, BUTTON_HOLE + 1.02))
     # Six sunk dots: the project mark
     for x, y in braille_cell(0, 21):
         part = part.cut(cone(cq, x, y, FRONT_Z - 0.6, FRONT_Z + 0.01, 0.8, 1.8))
     part = part.cut(ridge(IN_Y / 2, SPLIT_Z + 0.9, HOOK_OUT + 0.3, HOOK_LEN + 1))
-    part = part.cut(usb_cut().cut(block(0, 40, -40, 40, SPLIT_Z, 40).cut(block(OUT_X / 2 - 1, 40, -40, 40, 0, 40)))).cut(switch_cut())
+    part = part.cut(usb_cut().cut(block(0, 40, -40, 40, SPLIT_Z, 40).cut(block(OUT_X / 2 - 1, 40, -40, 40, 0, 40)))).cut(switch_cut()).cut(power_mark())
     # Tongue that closes the USB slot above the port
     tongue = block(IN_X / 2 + 0.1, OUT_X / 2 - 1.1, XIAO_CY - USB_W / 2, XIAO_CY + USB_W / 2, USB_Z + USB_H / 2 + 0.4, SPLIT_Z + 0.3)
     return part.union(tongue)
@@ -153,11 +234,12 @@ def build_front():
 
 def build_button():
     x, y = BUTTON
-    part = cylinder(cq, x, y, CAP_Z, FRONT_Z + BUTTON_RISE, BUTTON_D).faces(">Z").edges().chamfer(0.8)
+    part = cylinder(cq, x, y, CAP_Z, FRONT_Z + BUTTON_RISE, BUTTON_D).faces(">Z").edges().fillet(1.2)
     part = part.union(cylinder(cq, x, y, CAP_Z, CAP_Z + CAP_FLANGE, BUTTON_FLANGE))
     # Raised full braille cell, so the button is found and read by touch
     for dx, dy in braille_cell(x, y):
-        part = part.union(cone(cq, dx, dy, FRONT_Z + BUTTON_RISE - 0.1, FRONT_Z + BUTTON_RISE + 0.6, 1.6, 0.9))
+        dome = cq.Workplane("XY", origin=(dx, dy, FRONT_Z + BUTTON_RISE + DOT_H - DOT_R)).sphere(DOT_R)
+        part = part.union(dome.intersect(block(-20, 20, -40, 0, FRONT_Z, 40)))
     return part
 
 
@@ -166,18 +248,21 @@ def build_clip():
     top = OUT_Y / 2 + FIT
     root, tip = 27.0, -14.0
     outer = -CLIP_T - BELT_GAP
-    part = prism([(-31, -CLIP_T), (-31, 0), (top, 0), (top, 4.8), (top + 2.2, 4.8), (top + 2.2, outer - ARM_T + 3),
-                  (top - 0.8, outer - ARM_T), (root, outer - ARM_T), (tip, -CLIP_T - 0.3 - ARM_T), (tip - 7, -CLIP_T - 3.3 - ARM_T),
-                  (tip - 7, -CLIP_T - 3.3), (tip, -CLIP_T - 0.3), (root - 2.0, outer), (root, outer + 1.6), (root, -CLIP_T - 1.6), (root - 1.6, -CLIP_T)], CLIP_X)
-    part = part.union(ridge(top, 3.0, HOOK_OUT + FIT, CLIP_X, -1))
-    part = part.faces("<X or >X").edges().chamfer(0.4)
-    # Corners cut at 45 degrees: nothing sticks out of the rounded case
-    for corner_y, size in ((top + 2.2, 5.5), (-31, 1.8)):
-        s = 1 if corner_y > 0 else -1
-        for x in (-CLIP_X / 2, CLIP_X / 2):
-            k = 1 if x > 0 else -1
-            triangle = [(x + k, corner_y + s), (x - k * (size + 1), corner_y + s), (x + k, corner_y - s * (size + 1))]
-            part = part.cut(cq.Workplane("XY", origin=(0, 0, -20)).polyline(triangle).close().extrude(40))
+    part = smooth_prism([
+        (-31, -CLIP_T, 1.2), (-31, 0, 0), (top, 0, 1.8), (top, 4.8, 1.1), (top + 2.4, 4.8, 1.2),
+        (top + 2.4, outer - ARM_T, 7.0), (tip, -CLIP_T - 0.1 - ARM_T, 8.0), (tip - 7, -CLIP_T - 3.3 - ARM_T, 1.2),
+        (tip - 7, -CLIP_T - 3.3, 1.2), (tip, -CLIP_T - 0.1, 6.0), (root, outer, 2.2), (root, -CLIP_T, 2.2)], CLIP_X)
+    part = part.faces("<X or >X").edges().fillet(0.9)
+    part = part.union(ridge(top, 3.0, HOOK_OUT + FIT, CLIP_X - 2, -1))
+    # Round corners, with the same soft curve because the sides go on the bed
+    for end, s, big in ((top + 2.4, 1, 12.0), (-31, -1, 7.0)):
+        for k in (-1, 1):
+            plane = cq.Workplane("XY", origin=(0, 0, -20))
+            part = part.cut(soft_cutter(plane, big, lambda inset, depth: (k * (CLIP_X / 2 - depth), end - s * inset)).extrude(40))
+    # The lip over the top narrows at 45 degrees towards the round corners of the case
+    for k in (-1, 1):
+        wedge = [(k * (CLIP_X / 2 - 1), 0), (k * (CLIP_X / 2 - 7), 6), (k * 20, 6), (k * 20, 0)]
+        part = part.cut(cq.Workplane("XZ", origin=(0, 40, 0)).polyline(wedge).close().extrude(20))
     for sx, sy in SCREWS:
         part = part.cut(cylinder(cq, sx, sy, -20, 1, 2.4))
         part = part.cut(cone(cq, sx, sy, -CLIP_T - 0.01, -CLIP_T + 1.2, 4.6, 2.2))
@@ -229,6 +314,9 @@ def check(printed, parts):
         moved = tilted.translate((0, shift, 0.15))
         hits = overlap(moved, back) + sum(overlap(moved, p) for p in parts.values() if p is not parts["motor"])
         report(f"tilted front, {shift} mm before the hook", hits < 0.01)
+    walls = [shell.val().Shells()[0].distance(cavity.val()) for shell, cavity in (
+        (front_shell(-20), front_cavity(SPLIT_Z)), (back_shell(40), back_cavity(SPLIT_Z)))]
+    report(f"thinnest wall {min(walls):.2f} mm", min(walls) > 1.2)
     if failed:
         raise SystemExit("Fit check failed")
     print(f"OK   no collisions between 4 printed parts and {len(parts)} components")

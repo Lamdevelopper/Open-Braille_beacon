@@ -69,9 +69,10 @@ The front edge is chamfered instead of rounded, and the tape area is an outline 
 
 Case: 30 x 64 x 17.2 mm, 28 mm with the clip. The original concept was 55 x 30 x 15 mm; it grew to fit a common 250 mAh battery and a button that works from any side. Board and assembly steps: [`hardware/receiver`](../../hardware/receiver/README.md).
 
-- **Button:** 18 mm, with a full braille cell in relief: 0.6 mm dots, 2.5 mm apart.
+- **Edges:** rounded all around, and still printed face down without supports. A small arc turns the first 40 degrees within one layer and a large arc (7 mm in front, 4 mm behind) does the rest, so nothing leans out more than 50 degrees. The corners are 8.5 mm. The thinnest wall is 1.28 mm, and the fit check fails below 1.2 mm.
+- **Button:** 18 mm with a rounded edge and a full braille cell in relief: domes 0.6 mm high, 2.5 mm apart.
 - **Clip:** a separate part, 26 mm wide with a 2.8 mm arm. It prints on its side, so the layers run along the arm and it does not split. A hook on top and two M2 x 16 countersunk screws hold it. The same screws close the case and clamp the board.
-- **USB-C:** on the right side, below the power switch.
+- **USB-C:** on the right side, below the power switch, which has a power symbol sunk 0.5 mm into the case.
 
 Print the clip in PETG with 5 walls. Do not print it standing up.
 
@@ -80,6 +81,7 @@ The fit check uses the real board. The battery and the XIAO are simple blocks: m
 ## Check on the first print
 
 - [ ] The clip bends 3 mm without cracking and springs back.
+- [ ] The rounded edges of the receiver look clean in the first three layers. If they droop, slow those layers down or raise the cooling.
 - [ ] The braille dots are smooth. Sand them lightly if not.
 - [ ] The hook engages and the cover does not rattle.
 - [ ] Screws hold after 10 open and close cycles.

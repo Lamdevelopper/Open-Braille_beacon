@@ -3,23 +3,23 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Open Braille Beacon | Vibraciones para encontrar letreros en braille</title>
-    <meta name="description" content="Un tag de código abierto para la pared y un clip que vibra al acercarte a un letrero en braille. Constrúyelo con planos libres.">
+    <title>Open Braille Beacon | Vibra cuando te acercas</title>
+    <meta name="description" content="Fabrica una baliza Bluetooth y un clip que vibra más rápido cerca del letrero en braille que elegiste. Placas y firmware abiertos.">
     <meta name="theme-color" content="#111111">
     <link rel="canonical" href="https://openbraillesystem.org/es/index.html">
     <link rel="alternate" hreflang="en" href="https://openbraillesystem.org/">
     <link rel="alternate" hreflang="es" href="https://openbraillesystem.org/es/index.html">
-    <meta property="og:title" content="Open Braille Beacon | Vibraciones para encontrar letreros en braille">
-    <meta property="og:description" content="Un tag de código abierto para la pared y un clip que vibra al acercarte a un letrero en braille. Constrúyelo con planos libres.">
+    <meta property="og:title" content="Open Braille Beacon | Vibra cuando te acercas">
+    <meta property="og:description" content="Fabrica una baliza Bluetooth y un clip que vibra más rápido cerca del letrero en braille que elegiste. Placas y firmware abiertos.">
     <meta property="og:image" content="https://openbraillesystem.org/assets/og.jpg">
     <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" href="../assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
     <script>document.documentElement.classList.add("js")</script>
     <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../design.css">
     <script src="../script.js" defer></script>
     <script type="module" src="../home.js"></script>
+    <script type="module" src="../explore.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Saltar al contenido</a>
@@ -27,89 +27,76 @@
       <a class="brand" href="index.html" aria-current="page"><svg class="brand-mark" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22.2" fill="#f2f1ed" stroke="#111"/><g fill="#111"><circle cx="13.7" cy="17.5" r="2"/><circle cx="20" cy="23.6" r="2"/><circle cx="13.7" cy="29.8" r="2"/><circle cx="32.3" cy="17.5" r="2"/><circle cx="32.3" cy="23.6" r="2"/></g></svg><span class="brand-name"><span>Open</span> <span>Braille</span> <span>Beacon</span></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menú</button>
       <nav id="primary-nav" class="primary-nav" aria-label="Open Braille Beacon">
-        <a href="build.html">Construir</a>
         <a href="parts.html">Piezas</a>
-        <a href="hardware.html">Hardware</a>
-        <a href="plan.html">Planificador</a>
-        <a href="../setup.html?lang=es">Configurar</a>
-        <a class="nav-contribute" href="index.html#contribute">Participar</a>
+        <a href="build.html">Ensamble</a>
+        <a href="hardware.html">Especificaciones</a>
+        <a class="nav-contribute" href="index.html#contribute">Colaborar</a>
+        <a class="nav-extra" href="build.html#firmware">Firmware</a><a class="nav-extra" href="../setup.html?lang=es">Configurar</a><a class="nav-extra" href="plan.html">Planificador</a>
         <a href="../index.html" class="nav-lang" lang="en" hreflang="en" aria-label="English">EN</a>
       </nav>
     </header>
     <main id="main-content" class="page-index">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-inner">
-          <div class="hero-content">
-            <p class="status-badge" data-reveal>En desarrollo</p>
-            <h1 id="hero-title" data-reveal style="--i:1">Vibraciones para encontrar letreros en braille.</h1>
-            <p class="hero-copy" data-reveal style="--i:2">Un tag pequeño va en la pared, junto al letrero. Un clip en tu ropa vibra más rápido conforme te acercas. No necesita teléfono ni internet, y cualquiera puede construirlo con los planos libres.</p>
-            <p class="actions" data-reveal style="--i:3"><a class="button" href="build.html">Construir el prototipo</a> <a class="button button-quiet" href="#haptics">Probar las vibraciones</a></p>
-          </div>
-          <div class="hero-visual">
-            <figure class="shot shot-wall" data-wipe><div><img src="../assets/tactile-sign-and-tag-concept.webp" width="1672" height="941" alt="Imagen de concepto: un tag blanco en una pared oscura, a la derecha de un letrero con braille, una flecha y escaleras." fetchpriority="high"><span class="rings" data-rings style="--x:78%;--y:44%;--d:46%" aria-hidden="true"></span></div><figcaption>Tag junto al letrero (concepto)</figcaption></figure>
-            <div class="hero-aside" data-reveal style="--i:4">
-              <dl>
-                <div><dt>Teléfono o app</dt><dd>No hace falta</dd></div>
-                <div><dt>Energía del tag</dt><dd>Dos AAA</dd></div>
-                <div><dt>Primer prototipo</dt><dd>unos 606 MXN</dd></div>
-                <div><dt>Unidades físicas</dt><dd>Ninguna aún</dd></div>
-              </dl>
-            </div>
-            <figure class="shot" data-wipe style="--i:2"><div><img src="../assets/receiver-render-concept.webp" width="1448" height="1086" alt="Imagen de concepto: el clip receptor negro, con un solo botón redondo y grande."></div><figcaption>Clip receptor (concepto)</figcaption></figure>
-          </div>
-        </div>
-      </section>
+<link rel="stylesheet" href="../cover.css">
+<section class="showroom" aria-label="Dispositivos" data-view="system">
+  <div class="show-grid">
+    <div class="studio">
+      <img class="sign" width="1672" height="940" src="../assets/wall.webp" fetchpriority="high" alt="Una baliza de pared junto a un letrero táctil de escaleras">
+      <img class="clip" width="1200" height="750" src="../assets/spin/receiver/scroll-00.webp" fetchpriority="high" alt="El clip negro y su botón verde redondo">
+      <img class="solo" width="1200" height="750" src="../assets/spin/tag/scroll-00.webp" alt="" aria-hidden="true">
+    </div>
+    <div class="brief" aria-live="polite">
+      <div data-copy="system"><h1>Vibra cuando te acercas.</h1>
+        <p>Una baliza junto al letrero en braille. Un clip en tu ropa.</p>
+        <div class="ctas"><a class="pill" href="parts.html?device=tag">Fabricar</a><a class="quiet" href="#inside">Ver por dentro</a></div></div>
+      <div data-copy="tag" aria-hidden="true"><h2>Marca el letrero.</h2>
+        <p>En silencio. Con dos pilas AAA.</p>
+        <div class="ctas"><a class="pill" href="parts.html?device=tag">Fabricar la baliza</a><a class="quiet" href="hardware.html#tag">Especificaciones</a></div></div>
+      <div data-copy="receiver" aria-hidden="true"><h2>Un solo botón.</h2>
+        <p>Sin teléfono. Sin internet.</p>
+        <div class="ctas"><a class="pill" href="build.html?device=receiver">Armar el clip</a><a class="quiet" href="#haptics">Probar las vibraciones</a></div></div>
+    </div>
+    <div class="dock">
+      <div class="gallery" role="group" aria-label="Vistas del producto">
+        <button data-scene-key="system" aria-pressed="true">Juntos</button>
+        <button data-scene-key="tag" aria-pressed="false">Baliza</button>
+        <button data-scene-key="receiver" aria-pressed="false">Clip</button>
+      </div>
+      <a class="prototype" href="#status">Prototipo sin probar aún</a>
+    </div>
+  </div>
+</section>
 
-      <section class="section" id="problem" aria-labelledby="problem-title">
-        <div class="inner split-heading">
-          <h2 id="problem-title" data-reveal>Antes de leer el braille, hay que encontrar el letrero.</h2>
-          <p data-reveal style="--i:1">Muchas escuelas, hospitales, museos y bibliotecas tienen letreros en braille, pero no un piso podotáctil que lleve hasta ellos. Una persona ciega tiene que buscar en la pared con la mano antes de poder leer algo.</p>
-        </div>
-      </section>
-
-      <section class="section deep" id="system" aria-labelledby="system-title">
-        <div class="inner">
-          <div class="split-heading">
-            <h2 id="system-title" data-reveal>Los dispositivos</h2>
-            <p data-reveal style="--i:1">Se comunican por Bluetooth, sin app ni servicios en la nube.</p>
-          </div>
-          <div class="grid two">
-            <article class="device-card" data-reveal>
-              <div class="pad"><h3>Tag de pared</h3><p>Va junto al letrero y envía su número y lo que señala: una puerta, una salida, un elevador. Es silencioso y no registra quién pasa.</p><p class="device-detail">Dos pilas AAA. Según el cálculo duran años; nadie lo ha medido todavía.</p></div>
-              <div data-wipe><img src="../assets/haptic-context-concept.webp" width="1672" height="941" loading="lazy" alt="Imagen de concepto: el clip receptor sobre una tela oscura, con el letrero y el tag blanco al fondo."></div>
-            </article>
-            <article class="device-card" data-reveal style="--i:1">
-              <div class="pad"><h3>Clip receptor</h3><p>Se sujeta a un cinturón, un bolsillo o la correa de una bolsa. Encuentra los tags a tu alrededor, te deja elegir uno y vibra más rápido conforme te acercas.</p><p class="device-detail">Un botón con puntos braille en relieve. Recargable por USB-C.</p></div>
-              <div data-wipe style="--i:1"><img src="../assets/haptic-feedback-concept.webp" width="1672" height="941" loading="lazy" alt="Imagen de concepto: el clip receptor de pie sobre un piso oscuro, con ondas de vibración alrededor."></div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section white" id="how" aria-labelledby="how-title">
-        <div class="inner">
-          <div class="split-heading">
-            <h2 id="how-title" data-reveal>Cómo se usa</h2>
-            <p data-reveal style="--i:1">Un ejemplo: encontrar el letrero del elevador en una biblioteca.</p>
-          </div>
-          <ol class="flow">
-            <li data-reveal><svg class="g-scan" viewBox="0 0 160 90" fill="none" aria-hidden="true"><circle class="wave" cx="80" cy="45" r="14"/><circle class="wave" cx="80" cy="45" r="27"/><circle class="wave" cx="80" cy="45" r="40"/><rect x="75" y="36" width="10" height="18" fill="#fff"/><circle class="found" cx="35" cy="24" r="4"/><circle class="found" cx="128" cy="35" r="4"/><circle class="found" cx="46" cy="72" r="4"/></svg><span class="flow-number" aria-hidden="true">01</span><h3>Pulsa</h3><p>El clip busca tags cercanos durante 7 segundos.</p></li>
-            <li data-reveal style="--i:1"><svg class="g-pick" viewBox="0 0 160 90" fill="none" aria-hidden="true"><rect x="14" y="27" width="36" height="36"/><rect x="62" y="27" width="36" height="36"/><rect x="110" y="27" width="36" height="36"/><rect class="mark" x="10" y="23" width="44" height="44"/><circle cx="32" cy="45" r="3.5"/><path d="M73 45h5M83 45h5"/><path d="M119 45h4M126 45h4M133 45h4"/></svg><span class="flow-number" aria-hidden="true">02</span><h3>Elige</h3><p>Vibra con el patrón del más cercano. Pulsa para el siguiente. Mantén un segundo para elegirlo.</p></li>
-            <li data-reveal style="--i:2"><svg class="g-near" viewBox="0 0 160 90" aria-hidden="true"><path d="M10 72h140" fill="none"/><g class="bars"><rect x="14" y="34" width="5" height="38"/><rect x="52" y="34" width="5" height="38"/><rect x="80" y="34" width="5" height="38"/><rect x="101" y="34" width="5" height="38"/><rect x="116" y="34" width="5" height="38"/><rect x="127" y="34" width="5" height="38"/><rect x="136" y="34" width="5" height="38"/><rect x="144" y="34" width="5" height="38"/></g></svg><span class="flow-number" aria-hidden="true">03</span><h3>Camina</h3><p>Los pulsos se aceleran conforme la señal es más fuerte. El clip ignora los demás tags.</p></li>
-            <li data-reveal style="--i:3"><svg class="g-read" viewBox="0 0 160 90" aria-hidden="true"><g class="dots"><circle cx="44" cy="25" r="6"/><circle cx="64" cy="45" r="6"/><circle cx="44" cy="45" r="6"/><circle cx="88" cy="25" r="6"/><circle cx="88" cy="45" r="6"/><circle cx="88" cy="65" r="6"/><circle cx="116" cy="25" r="6"/><circle cx="116" cy="45" r="6"/></g></svg><span class="flow-number" aria-hidden="true">04</span><h3>Lee</h3><p>Un patrón distinto avisa que el letrero está muy cerca. Lo encuentras con la mano y lo lees.</p></li>
-          </ol>
-          <p class="caption">Mantén el botón otra vez para detenerlo.</p>
-        </div>
-      </section>
+<section class="travel" id="inside" aria-label="Despiece">
+  <div class="sheet">
+    <div class="mast">
+      <h2 id="name">Baliza de pared <span>Rev. 0.3</span></h2>
+      <div class="seg" role="group" aria-label="Dispositivo"><button aria-pressed="true" data-device="tag">Baliza</button><button data-device="receiver" aria-pressed="false">Receptor</button></div>
+    </div>
+    <div class="views" role="group" aria-label="Vista"><button data-face="model" aria-pressed="true">Despiece</button><button data-face="front" aria-pressed="false">PCB frontal</button><button data-face="back" aria-pressed="false">PCB posterior</button><a href="#how">Saltar el modelo</a></div>
+    <figure class="drawing">
+      <div class="object"><div class="rotor"><img id="model" src="../assets/spin/tag/scroll-00.webp" alt="Baliza de pared"></div><svg id="numbered" aria-hidden="true"></svg></div>
+      <svg id="lines" aria-hidden="true"></svg>
+      <figcaption class="notes"></figcaption>
+    </figure>
+    <div class="control"><span id="hint"></span><div class="meter" aria-hidden="true"><i></i></div><a id="specs" href="hardware.html#tag">Especificaciones</a><a id="guide" href="build.html">Guía de ensamble</a></div>
+  </div>
+</section>
+<section class="band" id="how"><div>
+<h2>Todo con un solo botón</h2>
+<ul class="gestures" role="list" data-play>
+<li><div class="gesture" aria-hidden="true"><div class="knob tap"></div></div><strong>Pulsa</strong><span>Siguiente baliza cercana.</span></li>
+<li><div class="gesture" aria-hidden="true"><div class="knob hold"><svg viewBox="0 0 114 114"><circle pathLength="100" cx="57" cy="57" r="54"/></svg></div></div><strong>Mantén pulsado</strong><span>La eliges. Repite para cancelar.</span></li>
+<li><div class="gesture" aria-hidden="true"><i style="--t:0"></i><i style="--t:900"></i><i style="--t:1500"></i><i style="--t:1900"></i><i style="--t:2150"></i><i style="--t:2350"></i><i style="--t:2520"></i><i style="--t:2680"></i></div><strong>Camina</strong><span>Más rápido, más señal.</span></li>
+</ul></div></section>
 
       <section class="section mint" id="haptics" aria-labelledby="haptic-title">
         <div class="inner">
           <div class="split-heading">
-            <h2 id="haptic-title" data-reveal>Prueba las vibraciones</h2>
-            <p data-reveal style="--i:1">Son los patrones del firmware, a su velocidad real. En un teléfono Android, también vibra el teléfono.</p>
+            <h2 id="haptic-title" data-reveal>Cada letrero tiene su ritmo</h2>
+            <p data-reveal style="--i:1">Elige uno para probarlo. Tu teléfono también puede vibrar.</p>
           </div>
           <div class="feel" data-reveal>
-            <div class="feel-photo"><img id="feel-photo" src="../assets/haptic-feedback-concept.webp" width="1672" height="941" loading="lazy" alt=""><span class="rings" id="feel-rings" style="--x:75%;--y:50%;--d:22rem" aria-hidden="true"></span></div>
+            <div class="feel-photo"><img id="feel-photo" src="../assets/spin/receiver/scroll-00.webp" width="1672" height="941" loading="lazy" alt=""><span class="rings" id="feel-rings" style="--x:75%;--y:50%;--d:22rem" aria-hidden="true"></span></div>
             <div class="feel-panel">
               <h3>¿Qué hay cerca?</h3>
               <ul class="patterns">
@@ -120,7 +107,7 @@
                 <li><button type="button" data-pattern="--"><span>Elevador</span><span class="beats" aria-hidden="true"></span><span class="visually-hidden">dos largos</span></button></li>
                 <li><button type="button" data-pattern="---"><span>Escaleras</span><span class="beats" aria-hidden="true"></span><span class="visually-hidden">tres largos</span></button></li>
               </ul>
-              <h3 id="walk-label">Camina hacia el letrero</h3>
+              <h3 id="walk-label">Simular un acercamiento</h3>
               <div class="track" id="track" aria-hidden="true"></div>
               <div class="walk">
                 <input id="walk" type="range" min="0" max="3" step="1" value="0" aria-labelledby="walk-label" data-zones="Lejos, un pulso cada 2.2 segundos|Medio, un pulso por segundo|Cerca, dos pulsos por segundo|Muy cerca, tres grupos de tres">
@@ -129,127 +116,60 @@
               </div>
             </div>
           </div>
-          <p class="signal-note">La señal no da una distancia exacta ni una dirección, y no detecta obstáculos. No sustituye el bastón, el perro guía, el entrenamiento en movilidad ni tu propio criterio.</p>
+          <p class="signal-note">La señal no indica distancia exacta, dirección ni obstáculos.</p>
         </div>
       </section>
 
-      <section class="scene" id="inside" data-scene data-base="../assets/spin/" aria-labelledby="inside-title">
-        <div class="scene-stage">
-          <div class="scene-text">
-            <h2 id="inside-title">Mira por dentro</h2>
-            <div class="segmented" role="radiogroup" aria-label="Dispositivo">
-              <label><input type="radio" name="device" value="receiver" checked><span>Clip</span></label>
-              <label><input type="radio" name="device" value="tag"><span>Tag</span></label>
-            </div>
-            <ol class="scene-parts" data-parts="receiver">
-              <li data-at="0"><strong>El diseño actual</strong><span>Hecho con los mismos archivos que sirven para imprimir la caja y pedir la placa. 30 × 64 × 17 mm.</span></li>
-              <li data-at=".3"><strong>Botón y motor</strong><span>Un botón de 18 mm con puntos en relieve. El motor va pegado al frente, así vibra toda la caja.</span></li>
-              <li data-at=".55"><strong>Dos placas</strong><span>La nuestra lleva el botón, el interruptor y el control del motor. La XIAO nRF52840 trae Bluetooth y USB-C.</span></li>
-              <li data-at=".8"><strong>Batería, caja y clip</strong><span>Una batería de 250 mAh. Dos tornillos cierran la caja y sujetan el clip.</span></li>
-            </ol>
-            <ol class="scene-parts" data-parts="tag" hidden>
-              <li data-at="0"><strong>El diseño actual</strong><span>Una caja lisa de 35 × 87 × 22 mm. El imán que abre la configuración se acerca a la marca redonda del costado.</span></li>
-              <li data-at=".3"><strong>Tapa</strong><span>Se engancha arriba y la sujetan dos tornillos. Se quita para cambiar las pilas.</span></li>
-              <li data-at=".55"><strong>Dos pilas AAA</strong><span>Alcalinas o NiMH, de las que venden en cualquier lado.</span></li>
-              <li data-at=".8"><strong>Placa y base</strong><span>El módulo Bluetooth va arriba, lejos del metal. La base se queda en la pared.</span></li>
-            </ol>
-          </div>
-          <canvas width="1200" height="750" role="img" aria-label="Vista en 3D del dispositivo, que se desarma al bajar por la página. El texto de al lado describe las piezas."></canvas>
-        </div>
-      </section>
+<section class="band soft" id="make"><div>
+<h2>Fabrica el tuyo</h2>
+<div class="tiles">
+<article class="tile"><h3>La baliza</h3><p>12 componentes en una placa.</p><div class="ctas"><a class="pill dark" href="parts.html?device=tag">Piezas y costo</a><a class="quiet" href="build.html?device=tag">Ensamblar</a></div><img src="../assets/spin/tag/scroll-00.webp" width="1200" height="750" loading="lazy" alt=""></article>
+<article class="tile"><h3>El clip</h3><p>Se recarga por USB-C.</p><div class="ctas"><a class="pill dark" href="parts.html?device=receiver#receiver">Piezas y costo</a><a class="quiet" href="build.html?device=receiver">Ensamblar</a></div><img src="../assets/spin/receiver/scroll-00.webp" width="1200" height="750" loading="lazy" alt=""></article>
+</div>
+<nav class="more" aria-label="Más herramientas"><a href="build.html#firmware">Descargar firmware</a><a href="../setup.html?lang=es">Configurar un dispositivo</a><a href="plan.html">Planificar un edificio</a><a href="https://github.com/Lamdevelopper/Open-Braille_beacon">GitHub</a></nav>
+</div></section>
+<section class="band open" id="status">
+<h2>Hardware abierto para encontrar letreros en braille</h2>
+<p>Open Braille Beacon es una baliza y un clip que puedes fabricar. Publicamos las placas, las carcasas y el firmware para que los estudies, los armes y los mejores.</p>
+<img src="../assets/open-hardware.webp" width="2400" height="1200" loading="lazy" alt="La placa de la baliza y la del receptor sobre una superficie gris">
+<h2>Ahora está en tus manos.</h2>
+<p>Diseñamos las placas y probamos el firmware en un simulador. Aún no hemos armado la primera unidad.</p>
+<p>Ármalo. Mídelo. Dinos qué falla. Si lees braille, cuéntanos si te ayuda.</p>
+<a class="pill dark" href="#contribute">Elegir una tarea</a>
+</section>
+<section class="band" id="contribute"><div>
+<h2>Ayúdanos a probarlo</h2>
+<p class="sub">Cada tarea abre un borrador público en GitHub. Necesitas una cuenta.</p>
+<div class="tasks">
+<a href="https://github.com/Lamdevelopper/Open-Braille_beacon/issues/new" data-report="BT1 · Keystone 2468">Portapilas<small>¿Un Keystone 2468 coincide con el plano 1:1?</small></a>
+<a href="https://github.com/Lamdevelopper/Open-Braille_beacon/issues/new" data-report="CAD · 0.3">Carcasa<small>¿Cierra la tapa sin presionar la placa?</small></a>
+<a href="https://github.com/Lamdevelopper/Open-Braille_beacon/issues/new" data-report="Haptics · 0.1">Vibraciones<small>¿Qué señales cuesta distinguir?</small></a>
+</div>
+<div class="more"><a href="../fabrication/tag-1to1.pdf" download>Plano 1:1 (PDF)</a><a href="https://github.com/Lamdevelopper/Open-Braille_beacon/issues">Reportes existentes</a></div>
+</div></section>
 
-      <section class="section" aria-labelledby="compare-title">
-        <div class="inner">
-          <div class="split-heading">
-            <h2 id="compare-title" data-reveal>De la idea a un diseño que se puede construir</h2>
-            <p data-reveal style="--i:1">La primera imagen era un concepto. El tag tuvo que crecer para llevar pilas fáciles de conseguir y una placa que una persona pueda soldar. Arrastra para comparar.</p>
-          </div>
-          <div data-wipe><div class="compare" data-compare style="--cut:50%">
-            <img src="../assets/tactile-sign-and-tag-concept.webp" width="1672" height="941" loading="lazy" alt="Concepto: un tag blanco pequeño, de bordes redondeados.">
-            <img class="over" src="../assets/wall.webp" width="1600" height="900" loading="lazy" alt="Diseño actual: un tag blanco más alto, con dos tornillos abajo.">
-            <span class="bar" aria-hidden="true"></span><b>Concepto</b><b>Diseño actual</b>
-            <input type="range" min="0" max="100" value="50" aria-label="Comparar el concepto con el diseño actual">
-          </div></div>
-        </div>
-      </section>
-
-      <section class="section deep" aria-labelledby="make-title">
-        <div class="inner">
-          <h2 id="make-title" data-reveal>Todo lo que necesitas para hacer uno</h2>
-          <div class="grid make">
-            <a href="build.html" data-reveal><div class="pic"><img src="../assets/knoll.webp" width="1600" height="926" loading="lazy" alt=""></div><div class="pad"><h3>Guía de construcción</h3><p>Prueba la idea en protoboard, imprime las cajas, pide las placas, suelda, ensambla e instala.</p></div></a>
-            <a href="hardware.html" data-reveal style="--i:1"><div class="pic"><img src="../assets/boards.webp" width="1600" height="1200" loading="lazy" alt=""></div><div class="pad"><h3>Placas y especificaciones</h3><p>Las dos placas, medidas, alcance y energía.</p></div></a>
-            <a href="parts.html" class="pad" data-reveal><h3>Piezas y precios</h3><p>Una lista para ir marcando, con tiendas en México.</p></a>
-            <a href="plan.html" class="pad" data-reveal style="--i:1"><h3>Planificador de edificios</h3><p>Cuántos tags necesitas, cuánto cuestan y cuánto duran las pilas.</p></a>
-            <a href="../setup.html?lang=es" class="pad" data-reveal style="--i:2"><h3>Configurar un dispositivo</h3><p>Carga el firmware y elige qué señala cada tag, desde tu navegador.</p></a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="status" aria-labelledby="status-title">
-        <div class="inner">
-          <h2 id="status-title" data-reveal>Estado del proyecto</h2>
-          <div class="grid three">
-            <article class="pad" data-reveal><h3 class="stage-label">Hecho</h3><ul>
-              <li>Las dos placas están diseñadas y pasan las revisiones de error del programa de diseño.</li>
-              <li>Las dos cajas están diseñadas alrededor de las placas reales.</li>
-              <li>El firmware encuentra, guía, guarda ajustes y se actualiza en un simulador.</li>
-            </ul></article>
-            <article class="pad" data-reveal style="--i:1"><h3 class="stage-label">Sigue</h3><ul>
-              <li>Conectar dos XIAO en protoboard y caminar con ellas por un pasillo real.</li>
-              <li>Imprimir las cajas y comprobar que todo encaja.</li>
-              <li>Pedir las primeras placas.</li>
-            </ul></article>
-            <article class="pad" data-reveal style="--i:2"><h3 class="stage-label">Aún no se sabe</h3><ul>
-              <li>El alcance real, y cuánto lo cambian las personas y las paredes.</li>
-              <li>Cuánto duran las baterías en uso.</li>
-              <li>Si los patrones se distinguen bien. Ninguna persona ciega los ha probado.</li>
-            </ul></article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section deep" aria-labelledby="faq-title">
+      <section class="section deep" id="faq" aria-labelledby="faq-title">
         <div class="inner faq-layout">
           <h2 id="faq-title" data-reveal>Preguntas frecuentes</h2>
           <div class="faq-list">
             <details><summary>¿Me dice hacia dónde ir?</summary><p>No. Solo indica si la señal sube o baja, para que sepas si te acercas.</p></details>
             <details><summary>¿El clip lee el braille?</summary><p>No. Te ayuda a encontrar el letrero. Lo lees con la mano, como siempre.</p></details>
-            <details><summary>¿Funciona con cualquier letrero?</summary><p>Sí, si alguien instala un tag a su lado. El letrero no cambia.</p></details>
+            <details><summary>¿Funciona con cualquier letrero?</summary><p>Sí, si alguien instala una baliza a su lado. El letrero no cambia.</p></details>
             <details><summary>¿Puedo comprar uno?</summary><p>Hoy no. Puedes construirlo, y las licencias también te permiten fabricarlo y venderlo si compartes tus cambios.</p></details>
-            <details><summary>¿Alguien puede cambiar lo que dice un tag?</summary><p>Sin PIN, sí: bastaría con un imán. Pon un PIN en cada tag que instales y firma el firmware con tu propia clave.</p></details>
+            <details><summary>¿Alguien puede cambiar lo que dice una baliza?</summary><p>Sin PIN, sí: bastaría con un imán. Pon un PIN en cada baliza que instales y firma el firmware con tu propia clave.</p></details>
           </div>
         </div>
       </section>
 
-      <section class="section night contribute" id="contribute" aria-labelledby="contribute-title">
-        <div class="inner">
-          <div class="split-heading">
-            <h2 id="contribute-title" data-reveal>Elige una de estas tareas</h2>
-            <p data-reveal style="--i:1">Es lo que el proyecto necesita ahora. No hace falta conocer el resto para hacer una.</p>
-          </div>
-          <div class="grid three">
-            <article class="pad" data-reveal><h3>Construye el primer prototipo</h3><p>Dos XIAO, un motor y una protoboard. Camina por un pasillo y anota dónde cambia el ritmo. De esta prueba depende todo lo demás.</p><a href="https://github.com/Lamdevelopper/Open-Braille_beacon/issues/new?title=Voy%20a%20construir%20el%20primer%20prototipo">Yo lo construyo</a></article>
-            <article class="pad" data-reveal style="--i:1"><h3>Dinos cómo debería sentirse</h3><p>Para personas ciegas o con baja visión e instructores de movilidad. ¿Seis patrones son demasiados? ¿Dónde llevarías el clip?</p><a href="https://github.com/Lamdevelopper/Open-Braille_beacon/issues/new?title=Opinión%20sobre%20los%20patrones%20y%20el%20clip">Dar mi opinión</a></article>
-            <article class="pad" data-reveal style="--i:2"><h3>Imprime las cajas</h3><p>Sirve cualquier impresora de filamento. Empieza por la pieza de prueba y dinos qué ajuste quedó bien.</p><a href="https://github.com/Lamdevelopper/Open-Braille_beacon/tree/main/cad/exports/stl">Ver los archivos STL</a></article>
-            <article class="pad" data-reveal><h3>Diseña una caja para el tag con XIAO</h3><p>Para pocos tags es la opción más barata, y aún no tiene caja. Los modelos están en CadQuery.</p><a href="https://github.com/Lamdevelopper/Open-Braille_beacon/issues/new?title=Caja%20para%20el%20tag%20con%20XIAO">Yo la diseño</a></article>
-            <article class="pad" data-reveal style="--i:1"><h3>Revisa las placas</h3><p>Otro par de ojos antes de que alguien las pague. Archivos de KiCad 10, dos capas, pocos componentes.</p><a href="https://github.com/Lamdevelopper/Open-Braille_beacon/tree/main/hardware">Abrir los archivos</a></article>
-            <article class="pad" data-reveal style="--i:2"><h3>Ofrece un edificio</h3><p>Una escuela, biblioteca o museo con letreros en braille donde podamos probar cuando funcione un prototipo.</p><a href="https://github.com/Lamdevelopper/Open-Braille_beacon/issues/new?title=Un%20edificio%20para%20probar">Ofrecer un lugar</a></article>
-          </div>
-        </div>
-      </section>
 
     </main>
     <footer class="site-footer">
-      <strong>Open Braille Beacon</strong>
-      <p>Una ayuda para encontrar letreros, no navegación interior certificada. No sustituye el bastón, el perro guía, el entrenamiento en movilidad ni tu propio criterio.</p>
-      <nav aria-label="Legal">
-        <a href="https://github.com/Lamdevelopper/Open-Braille_beacon">GitHub</a>
-        <a href="license.html">Licencias</a>
-        <a href="privacy.html">Privacidad</a>
-        <a href="terms.html">Términos</a>
-        <a href="accessibility.html">Accesibilidad</a>
-      </nav>
+      <p>Este prototipo ayuda a localizar letreros. No detecta obstáculos ni sustituye el bastón, el perro guía o el entrenamiento en movilidad.</p>
+      <div class="foot-grid">
+        <nav><strong>Fabricar</strong><a href="parts.html">Piezas</a><a href="build.html">Ensamble</a><a href="hardware.html">Especificaciones</a></nav>
+        <nav><strong>Herramientas</strong><a href="build.html#firmware">Firmware</a><a href="../setup.html?lang=es">Configurar</a><a href="plan.html">Planificador</a><a href="https://github.com/Lamdevelopper/Open-Braille_beacon">GitHub</a></nav>
+        <nav><strong>Legal</strong><a href="license.html">Licencias</a><a href="privacy.html">Privacidad</a><a href="terms.html">Términos</a><a href="accessibility.html">Accesibilidad</a></nav>
+      </div>
     </footer>
   </body>
 </html>

@@ -7,6 +7,7 @@ Todos los renders y las placas en un solo lugar, para usarlos en el sitio, en pr
 | `renders/` | Imágenes en alta resolución. Casi todas tienen fondo transparente |
 | `ensamble/` | Los pasos para armar el clip y el tag |
 | `secuencias/` | Cuadros de las vistas en 3D: girar y desarmar |
+| `videos/` | Las mismas vistas en video, sobre negro |
 | `pcb/tag/`, `pcb/clip/` | Fotos de cada placa, esquema, modelo 3D, archivos de KiCad y carpeta `fabricacion/` con los Gerbers para pedirla |
 
 **Son copias.** Los originales de las placas están en [`hardware/`](../hardware) y ahí se editan. Los archivos de KiCad de esta carpeta sirven para consultar: les faltan las huellas y los modelos propios del proyecto.

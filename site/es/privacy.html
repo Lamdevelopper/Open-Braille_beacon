@@ -13,11 +13,10 @@
     <meta property="og:description" content="Política de privacidad">
     <meta property="og:image" content="https://openbraillesystem.org/assets/og.jpg">
     <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" href="../assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
     <script>document.documentElement.classList.add("js")</script>
     <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../design.css">
     <script src="../script.js" defer></script>
   </head>
   <body>
@@ -26,12 +25,11 @@
       <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22.2" fill="#f2f1ed" stroke="#111"/><g fill="#111"><circle cx="13.7" cy="17.5" r="2"/><circle cx="20" cy="23.6" r="2"/><circle cx="13.7" cy="29.8" r="2"/><circle cx="32.3" cy="17.5" r="2"/><circle cx="32.3" cy="23.6" r="2"/></g></svg><span class="brand-name"><span>Open</span> <span>Braille</span> <span>Beacon</span></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menú</button>
       <nav id="primary-nav" class="primary-nav" aria-label="Open Braille Beacon">
-        <a href="build.html">Construir</a>
         <a href="parts.html">Piezas</a>
-        <a href="hardware.html">Hardware</a>
-        <a href="plan.html">Planificador</a>
-        <a href="../setup.html?lang=es">Configurar</a>
-        <a class="nav-contribute" href="index.html#contribute">Participar</a>
+        <a href="build.html">Ensamble</a>
+        <a href="hardware.html">Especificaciones</a>
+        <a class="nav-contribute" href="index.html#contribute">Colaborar</a>
+        <a class="nav-extra" href="build.html#firmware">Firmware</a><a class="nav-extra" href="../setup.html?lang=es">Configurar</a><a class="nav-extra" href="plan.html">Planificador</a>
         <a href="../privacy.html" class="nav-lang" lang="en" hreflang="en" aria-label="English">EN</a>
       </nav>
     </header>
@@ -44,11 +42,11 @@
         </section>
         <section>
           <h2>Almacenamiento y datos del sitio</h2>
-          <ul><li>No hay analítica, publicidad ni cookies de aplicación.</li><li>No hay cuentas ni formularios que envíen datos.</li><li>La lista de piezas recuerda lo que marcaste, y el planificador tus números, solo en este navegador. Borra los datos del sitio para eliminarlos.</li><li>La página de configuración usa Bluetooth solo cuando pulsas Conectar y eliges un tag. Lo que lee se queda en tu navegador.</li></ul>
+          <ul><li>No hay analítica, publicidad ni cookies de aplicación.</li><li>No hay cuentas ni formularios que envíen datos.</li><li>Tus cotizaciones, el avance del ensamble, la lista de compra y los cálculos del planificador se guardan solo en este navegador. Borra los datos del sitio para eliminarlos.</li><li>La página de configuración usa Bluetooth solo cuando pulsas Conectar y eliges una baliza. Lo que lee se queda en tu navegador.</li></ul>
         </section>
         <section>
           <h2>Servicios de terceros</h2>
-          <p>Este sitio carga sus fuentes de <strong>Google Fonts</strong>. Google puede ver tu dirección IP al servirlas. Consulta la <a href="https://policies.google.com/privacy">política de privacidad de Google</a>.</p>
+          <p>La fuente Figtree se carga desde este sitio. Cuando abres un reporte, puedes revisarlo y publicarlo en GitHub. Evita incluir datos privados.</p>
           <p>Los enlaces a <strong>GitHub</strong> (github.com) llevan a un sitio de terceros. GitHub tiene su propia política de privacidad: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement">Declaración de privacidad de GitHub</a>.</p>
         </section>
         <section>
@@ -66,15 +64,12 @@
       </article>
     </main>
     <footer class="site-footer">
-      <strong>Open Braille Beacon</strong>
-      <p>Una ayuda para encontrar letreros, no navegación interior certificada. No sustituye el bastón, el perro guía, el entrenamiento en movilidad ni tu propio criterio.</p>
-      <nav aria-label="Legal">
-        <a href="https://github.com/Lamdevelopper/Open-Braille_beacon">GitHub</a>
-        <a href="license.html">Licencias</a>
-        <a href="privacy.html">Privacidad</a>
-        <a href="terms.html">Términos</a>
-        <a href="accessibility.html">Accesibilidad</a>
-      </nav>
+      <p>Este prototipo ayuda a localizar letreros. No detecta obstáculos ni sustituye el bastón, el perro guía o el entrenamiento en movilidad.</p>
+      <div class="foot-grid">
+        <nav><strong>Fabricar</strong><a href="parts.html">Piezas</a><a href="build.html">Ensamble</a><a href="hardware.html">Especificaciones</a></nav>
+        <nav><strong>Herramientas</strong><a href="build.html#firmware">Firmware</a><a href="../setup.html?lang=es">Configurar</a><a href="plan.html">Planificador</a><a href="https://github.com/Lamdevelopper/Open-Braille_beacon">GitHub</a></nav>
+        <nav><strong>Legal</strong><a href="license.html">Licencias</a><a href="privacy.html">Privacidad</a><a href="terms.html">Términos</a><a href="accessibility.html">Accesibilidad</a></nav>
+      </div>
     </footer>
   </body>
 </html>
